@@ -2088,7 +2088,7 @@ ACT.comedit=b=>{
 
 /* ---- buscar palavras no resumo aberto ---- */
 const FND={hits:[],i:-1,op:[]};
-function nxScrollTo(m){const go=()=>{if(!m||!m.isConnected)return;let p=m.parentElement;while(p&&p!==document.body&&p!==document.documentElement){const cs=getComputedStyle(p);if(/(auto|scroll)/.test(cs.overflowY)&&p.scrollHeight>p.clientHeight+2)break;p=p.parentElement}const r=m.getBoundingClientRect();if(p&&p!==document.body&&p!==document.documentElement){const pr=p.getBoundingClientRect();p.scrollTo({top:p.scrollTop+(r.top-pr.top)-p.clientHeight*0.35,behavior:'auto'})}else{window.scrollTo({top:window.scrollY+r.top-window.innerHeight*0.35,behavior:'auto'})}};requestAnimationFrame(()=>{go();requestAnimationFrame(go)});setTimeout(go,260)}
+let _nxT=[];function nxScrollTo(m){_nxT.forEach(clearTimeout);_nxT=[];const go=()=>{if(!m||!m.isConnected)return;const r=m.getBoundingClientRect(),vh=window.innerHeight||document.documentElement.clientHeight;if(r.top>vh*0.15&&r.bottom<vh*0.7&&r.height>0&&r.top>=0)return;try{m.scrollIntoView({block:'center',inline:'nearest',behavior:'auto'})}catch(e){m.scrollIntoView(true)}};requestAnimationFrame(()=>{go();requestAnimationFrame(go)});[120,350,700,1200].forEach(t=>_nxT.push(setTimeout(go,t)))}
 function nxOpenAnc(el){const o=[];let d=el&&el.closest?el.closest('details'):null;while(d){if(!d.open){d.open=true;o.push(d)}d=d.parentElement?d.parentElement.closest('details'):null}return o}
 function fndClear(){document.querySelectorAll('mark.fnd').forEach(m=>{const p=m.parentNode;if(!p)return;p.replaceChild(document.createTextNode(m.textContent),m);p.normalize()});FND.hits=[];FND.i=-1}
 function fndCount(){const e=document.getElementById('fndn');if(e)e.textContent=FND.hits.length?(FND.i+1)+'/'+FND.hits.length:'0'}
