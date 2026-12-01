@@ -183,6 +183,7 @@ button.item:hover{border-color:var(--accent)}
 .md{overflow-wrap:anywhere}
 .md>:first-child{margin-top:0}
 .md h1{background:linear-gradient(90deg,#0A0A0A,#232b08 70%,#4f6410);color:#C6F432;border:1px solid #C6F432;padding:.5em .8em;border-radius:12px;font-size:22px;margin:.4em 0 .8em}
+.md a[href^="#blk-"]{color:inherit;font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent,#C6F432);padding-bottom:1px}.md h2{scroll-margin-top:72px}.stback{position:fixed;left:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);z-index:59;display:flex;align-items:center;gap:8px;padding:0 16px;height:40px;border-radius:999px;background:#161616;color:#fff;border:1px solid #ffffff40;box-shadow:0 4px 16px #0006;font-size:14px;font-weight:700}.stback[hidden]{display:none}.stback svg{width:18px;height:18px;flex:none}
 .md h2{font-size:20px;margin:1.8em 0 .7em;padding:.35em .8em;border-left:8px solid var(--info);border-radius:4px 12px 12px 4px;background:var(--info-soft)}
 .md h3{font-size:17px;margin:1.4em 0 .6em;padding:.25em .7em;border-left:5px solid var(--warn);border-radius:3px 10px 10px 3px;background:var(--warn-soft)}
 .md h4{font-size:15px;margin:1.2em 0 .5em;color:var(--violet);border-bottom:2px dashed var(--violet)}
@@ -7133,6 +7134,17 @@ render();
 })();
 })();
 
+/* história prática: links internos (#blk-N) que abrem o bloco do resumo, com botão para voltar */
+let STRET=null;
+function stHide(){STRET=null;const b=document.getElementById('stback');if(b)b.hidden=true}
+function stBtn(){let b=document.getElementById('stback');if(!b){b=document.createElement('button');b.id='stback';b.type='button';b.className='stback';b.hidden=true;b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg><span>Voltar à história</span>';b.addEventListener('click',()=>{const r=STRET;stHide();if(r)window.scrollTo({top:r.y,behavior:'smooth'})});document.body.appendChild(b)}return b}
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('.md a[href^="#blk-"]');if(!a)return;e.preventDefault();e.stopPropagation();
+  const n=a.getAttribute('href').slice(5),re=new RegExp('^\\s*'+n+'\\s*·');
+  const h=[...document.querySelectorAll('#main .md h2')].find(x=>re.test((x.firstChild&&x.firstChild.textContent)||x.textContent));
+  if(!h){toast('Esse bloco ainda está carregando. Tente de novo.');return}
+  STRET={y:window.scrollY};const d=h.nextElementSibling;if(d&&d.tagName==='DETAILS')d.open=true;
+  h.scrollIntoView({behavior:'smooth',block:'start'});const b=stBtn();b.hidden=false},true);
+window.addEventListener('scroll',()=>{if(!STRET)return;const df=Math.abs(window.scrollY-STRET.y);if(df>250)STRET.far=1;else if(STRET.far&&df<40)stHide()},{passive:true});
 </script>
 
 </body></html>
