@@ -1722,6 +1722,107 @@ pec:{t:'Processo da emenda constitucional',f:vzPec,d:{m8:'ini'}},
 lmt:{t:'Limites ao poder de reforma',f:vzLmt,d:{m9:'mat'}},
 pcn:{t:'Poder constituinte, revisão e mutação',f:vzPcn,d:{m0:'ori'}}});
 
+/* ---------- Direito Constitucional (PMDF) aula 12: Poder Executivo ---------- */
+function vzSgv(){
+  const S={rep:['República',true,'Forma de governo do Brasil',['Temporariedade, eletividade e responsabilidade do governante.','Monarquia: vitaliciedade, hereditariedade e irresponsabilidade.','Forma de governo não se confunde com forma de Estado (federação) nem com sistema de governo.']],
+  pre:['Presidencialismo',true,'Sistema adotado pelo Brasil',['Chefia do Executivo unipessoal: o Presidente acumula chefia de Estado e de governo.','Independência entre Executivo e Legislativo: o Presidente não depende da confiança do Congresso.','Mandato fixo (4 anos, uma reeleição). A única perda do cargo por ato do Legislativo é o impeachment.']],
+  par:['Parlamentarismo',false,'Sistema que o Brasil não adota (exceto 1961 a 1963)',['Chefia dual: chefe de Estado (rei ou presidente) e chefe de governo (Primeiro-Ministro).','Interdependência: o Gabinete sai do Parlamento e cai se perder o apoio dele.','Mandato por prazo indeterminado; o Parlamento pode ser dissolvido.']],
+  fun:['Funções do Executivo',true,'Típica e atípicas',['Típica: função executiva (governo, Estado e administração).','Atípicas: legislar (MP, lei delegada, decreto autônomo) e julgar no contencioso administrativo.','A doutrina majoritária nega ao Executivo a função jurisdicional.']]};
+  return vzGen('n1','pre',S,'<b>Forma</b> e <b>sistema</b> de governo são coisas diferentes. Compare.',['Brasil: <b>república</b> e <b>presidencialismo</b>.','<b>Um só</b> é chefe de Estado e de governo.','Ministros <b>não</b> são chefes de governo.']);
+}
+function vzInv(){
+  const S={req:['Requisitos',true,'Condições para ser Presidente',['Brasileiro nato, alistamento eleitoral, pleno gozo dos direitos políticos, filiação partidária.','Mínimo de 35 anos, comprovados na data da posse.','Sem inelegibilidade.']],
+  ele:['Eleição',true,'Majoritário de dois turnos',['Primeiro domingo de outubro (1º turno) e último domingo de outubro (2º turno), no ano anterior ao fim do mandato.','Eleito no 1º turno quem tiver maioria absoluta dos votos válidos (sem brancos e nulos).','A eleição do Presidente importa a do Vice registrado com ele.']],
+  seg:['Segundo turno',true,'Os dois mais votados',['Se um candidato morrer, desistir ou ficar impedido, é convocado o remanescente de maior votação, e não o seu Vice.','Empate: qualifica-se o mais idoso.','No 2º turno, vence quem tiver a maioria dos votos válidos.']],
+  pos:['Posse',true,'Em 5 de janeiro (EC 111/2021)',['Posse em sessão conjunta do Congresso Nacional, com compromisso de manter, defender e cumprir a Constituição.','O mandato dura 4 anos e começa em 5 de janeiro do ano seguinte à eleição.','Passados 10 dias da data da posse sem assumir, salvo força maior, o cargo é declarado vago.']],
+  ree:['Reeleição',false,'Um único período subsequente',['Admitida uma reeleição para o período seguinte.','Pode haver mais de dois mandatos, desde que não consecutivos.','No máximo dois mandatos consecutivos.']]};
+  return vzGen('n2','req',S,'Do <b>registro</b> à <b>posse</b>: veja cada etapa da investidura.',['<b>35 anos</b>, na data da posse.','Posse em <b>5 de janeiro</b>.','Vagou o Presidente: <b>não</b> entra o Vice do candidato, entra o <b>3º colocado</b>.']);
+}
+function vzVac(){
+  const S={imp:['Impedimento',true,'Afastamento temporário',['O Vice substitui o Presidente.','Exemplo: viagem ao exterior.','Ausência do País por mais de 15 dias exige licença do Congresso, sob pena de perda do cargo (também para o Vice).']],
+  vag:['Vacância',true,'Afastamento definitivo',['O Vice sucede o Presidente.','Hipóteses: morte, renúncia, perda ou suspensão dos direitos políticos, condenação, não comparecimento à posse e ausência sem licença.','Só o Vice sucede em caráter definitivo.']],
+  lin:['Linha sucessória',true,'Presidente e Vice impedidos ou vagos',['Chamados sucessivamente: Presidente da Câmara, do Senado e do STF.','Exercem a Presidência apenas interinamente.','Quem é réu em ação penal não pode exercer a Presidência da República (ADPF 402), embora possa continuar à frente da sua Casa.']],
+  dir:['Dupla vacância: 2 primeiros anos',true,'Eleição direta',['Eleição 90 dias depois de aberta a última vaga.','Voto popular.','Os eleitos completam o período dos antecessores (mandato-tampão).']],
+  ind:['Dupla vacância: 2 últimos anos',true,'Eleição indireta',['Eleição 30 dias depois da última vaga, pelo Congresso Nacional, na forma da lei.','Os eleitos completam o período dos antecessores.','Estados e Municípios têm autonomia para regular a dupla vacância (ADI 3549).']]};
+  return vzGen('n3','imp',S,'<b>Impedimento</b> é temporário; <b>vacância</b> é definitiva. Escolha o caso.',['<b>Substitui</b> (impedimento) × <b>sucede</b> (vaga).','Ordem: <b>Câmara, Senado, STF</b>.','Dois primeiros anos: <b>direta, 90 dias</b>. Dois últimos: <b>indireta, 30 dias</b>.']);
+}
+function vzAtr(){
+  const S={adm:['Direção da administração',true,'Chefe da Administração Federal',['Nomear e exonerar Ministros de Estado e dirigir a administração federal com o auxílio deles.','Prover e extinguir cargos públicos federais, na forma da lei.','Sancionar, promulgar e publicar leis e expedir decretos e regulamentos.']],
+  leg:['Relação com o Congresso',true,'Processo legislativo e contas',['Iniciar o processo legislativo, sancionar e vetar projetos, editar medidas provisórias.','Enviar o plano plurianual, as diretrizes e o orçamento; remeter mensagem na abertura da sessão legislativa.','Prestar contas em 60 dias da abertura da sessão; se não prestar, a Câmara toma as contas.']],
+  ext:['Relações internacionais',true,'Chefia de Estado',['Manter relações com Estados estrangeiros e acreditar diplomatas.','Celebrar tratados, sujeitos a referendo do Congresso.','Declarar guerra e celebrar a paz com autorização ou referendo; permitir trânsito de forças estrangeiras.']],
+  seg:['Segurança e ordem institucional',true,'Crises e Forças Armadas',['Decretar estado de defesa, estado de sítio e intervenção federal.','Exercer o comando supremo das Forças Armadas e nomear os Comandantes.','Suspender essas medidas é competência do Congresso Nacional.']],
+  nom:['Nomeações',true,'Autoridades da República',['Ministros do STF e dos Tribunais Superiores, PGR, presidente e diretores do Banco Central e Governadores de Territórios, após aprovação do Senado.','Advogado-Geral da União e magistrados, nos casos da Constituição.','Ministros do TCU: todos nomeados pelo Presidente, que escolhe 1/3 (aprovados pelo Senado).']],
+  rol:['Natureza do rol',false,'O art. 84 não é taxativo',['Há competências privativas fora dele, como editar lei delegada.','Competência privativa pode ser delegada nos casos do parágrafo único.','Competência exclusiva do Congresso (art. 49) não se confunde com a do Presidente.']]};
+  return vzGen('n4','adm',S,'O <b>art. 84</b> reúne as atribuições do Presidente. Veja por grupos.',['Rol <b>não taxativo</b>.','<b>Promulgar emendas</b> não é do Presidente: é das Mesas.','<b>Suspender</b> estado de sítio, defesa ou intervenção: Congresso.']);
+}
+function vzDcr(){
+  const S={reg:['Decreto regulamentar',true,'Executa a lei (art. 84, IV)',['Ato normativo secundário, infralegal: não inova a ordem jurídica.','Pode explicitar e suprir lacunas técnicas, sem extrapolar a lei.','Se extrapolar, o Congresso pode sustar o ato (art. 49, V).']],
+  aut:['Decreto autônomo',true,'Art. 84, VI (EC 32/2001)',['Ato normativo primário, com fundamento direto na Constituição.','Organização e funcionamento da administração federal, sem aumento de despesa e sem criar ou extinguir órgãos.','Extinção de funções ou cargos públicos, quando vagos.']],
+  lei:['Só por lei',false,'O que o decreto não faz',['Criar ou extinguir órgãos públicos.','Criar cargos, ou extinguir cargos ocupados.','Aumentar despesa na organização administrativa.']],
+  del:['Delegação',true,'Quem edita',['Decreto regulamentar: indelegável.','Decreto autônomo: delegável a Ministros, ao Advogado-Geral da União e ao Procurador-Geral da República.','Ministros expedem instruções e portarias, não decretos.']],
+  sim:['Simetria',true,'Estados e Municípios',['O limite ao decreto autônomo se aplica a Governadores e Prefeitos.','A delegação legislativa para criar cargos por decreto é inconstitucional: cargos se criam por lei.','Decreto pode ser normativo (geral) ou individual.']]};
+  return vzGen('n5','reg',S,'<b>Decreto regulamentar</b> executa a lei; <b>autônomo</b> tira força da Constituição. Compare.',['Autônomo: <b>vagos</b>, sem <b>despesa</b>, sem <b>órgão novo</b>.','Cargo <b>ocupado</b> ou <b>órgão</b>: só por <b>lei</b>.','Regulamentar: <b>indelegável</b>.']);
+}
+function vzDlg(){
+  const S={ok:['O que se delega',true,'Parágrafo único do art. 84',['VI: decretos autônomos.','XII: indulto e comutação de penas.','XXV, primeira parte: prover (e desprover) cargos públicos federais.']],
+  quem:['A quem se delega',true,'Três autoridades',['Ministros de Estado.','Procurador-Geral da República.','Advogado-Geral da União. Defensor Público-Geral Federal e outros não entram.']],
+  no:['O que não se delega',false,'Todo o resto',['Vetar, sancionar, iniciar o processo legislativo, editar MP, decretar estados de crise.','Extinguir cargos ocupados (XXV, segunda parte).','Decreto regulamentar do inciso IV.']],
+  lim:['Limites',true,'Respeito à delegação',['Os delegados observam os limites traçados na delegação.','O Presidente delega por juízo discricionário.','A delegação é feita por decreto.']],
+  ind:['Indulto e anistia',true,'Perdão da pena × esquecimento do crime',['Indulto e comutação: Presidente, por decreto, delegável.','Anistia: Congresso Nacional, por lei, com sanção.','Indulto é ato discricionário, limitado pela Constituição.']]};
+  return vzGen('n6','ok',S,'Só <b>três</b> competências do Presidente são <b>delegáveis</b>. Veja quais, e a quem.',['<b>VI, XII e XXV</b> (primeira parte).','Delegados: <b>Ministros, PGR e AGU</b>.','<b>Anistia</b>: Congresso.']);
+}
+function vzRin(){
+  const S={rel:['Relações e diplomacia',true,'Chefe de Estado',['Mantém relações com Estados estrangeiros.','Acredita os representantes diplomáticos.','Confere condecorações e distinções honoríficas.']],
+  tra:['Tratados',true,'Assinatura, aprovação e ratificação',['O Presidente assina (consentimento provisório).','O Congresso aprova por decreto legislativo (referendo).','O Presidente ratifica, ato discricionário, e promulga por decreto executivo.']],
+  gue:['Guerra e paz',true,'Agressão estrangeira',['Declarar guerra: o Presidente, autorizado pelo Congresso ou referendado por ele, se ocorrida no intervalo das sessões.','Celebrar a paz: autorizado ou com referendo do Congresso.','A mobilização nacional segue as mesmas condições.']],
+  frc:['Forças estrangeiras',true,'Trânsito e permanência',['Permitir que forças estrangeiras transitem ou permaneçam, nos casos previstos em lei complementar.','Comando supremo das Forças Armadas é do Presidente.','O Conselho de Defesa Nacional opina sobre guerra e paz.']]};
+  return vzGen('n7','tra',S,'Na <b>chefia de Estado</b>, o Presidente representa o Brasil. Veja as competências.',['Tratado: <b>assina, Congresso aprova, Presidente ratifica</b>.','Guerra e paz: com <b>autorização ou referendo</b>.','O Congresso não obriga a ratificação.']);
+}
+function vzImu(){
+  const S={mat:['Imunidade material',false,'O Presidente não tem',['Responde civil e penalmente por palavras e opiniões.','Só tem imunidades formais.','Quem tem imunidade material são parlamentares.']],
+  irr:['Irresponsabilidade penal relativa',true,'Art. 86, § 4º',['Na vigência do mandato, só responde por atos do exercício da função ou em razão dela.','Crimes estranhos ou anteriores ao mandato: processo suspenso, e prescrição suspensa, até o fim do mandato.','Só alcança infrações penais: a responsabilidade civil, fiscal e administrativa permanece.']],
+  pri:['Prisão',true,'Art. 86, § 3º',['Só há prisão após sentença penal condenatória, nas infrações comuns.','Não cabe prisão em flagrante, temporária ou preventiva.','Prerrogativa exclusiva do Presidente: a Constituição estadual não pode estendê-la ao Governador.']],
+  cam:['Autorização da Câmara',true,'2/3, votação nominal',['Necessária para processar o Presidente, por crime comum ou de responsabilidade.','Vale também para o Vice e, nos crimes conexos, para os Ministros.','Codenunciados sem foro são processados em 1ª instância, sem depender da Câmara.']],
+  gov:['Governador',true,'Entendimento do STF (2017)',['Estado não pode condicionar a ação penal contra Governador à licença da Assembleia.','O STJ recebe a denúncia e decide fundamentadamente sobre afastamento.','Não há afastamento automático.']],
+  com:['Crime comum',true,'STF',['Julgamento no STF, após autorização da Câmara.','Recebida a denúncia, o Presidente fica suspenso por até 180 dias.','Passados 180 dias sem julgamento, volta ao cargo, e o processo segue.']]};
+  return vzGen('n8','irr',S,'As <b>imunidades</b> do Presidente são <b>formais</b>. Veja cada uma.',['<b>Sem</b> imunidade material.','Prisão: só após <b>sentença condenatória</b>.','Suspensão por <b>180 dias</b> no máximo.']);
+}
+function vzCrm(){
+  const S={cr:['Crimes de responsabilidade',true,'Infração político-administrativa (art. 85)',['Atos contra a Constituição e, especialmente, contra a existência da União, o livre exercício dos Poderes, os direitos políticos, individuais e sociais, a segurança interna, a probidade, a lei orçamentária e o cumprimento das leis e decisões judiciais.','Lista exemplificativa. Definidos em lei especial (Lei 1.079/50), de competência privativa da União (SV 46).','Os de Governadores e Prefeitos também são definidos por lei federal.']],
+  den:['Câmara',true,'Denúncia popular e admissibilidade',['Qualquer cidadão denuncia, na Câmara dos Deputados.','Admissão da acusação por 2/3, em votação nominal.','Ao Presidente é assegurada ampla defesa nessa fase (ADPF 378).']],
+  sen:['Senado',true,'Tribunal político',['Novo juízo de admissibilidade, por maioria simples (ADPF 378): o Senado não está vinculado à Câmara.','Instaurado o processo, o Presidente fica suspenso, até 180 dias.','Julgamento presidido pelo Presidente do STF, com condenação por 2/3, em votação nominal.']],
+  pen:['Penas',true,'Sem pena de prisão',['Perda do cargo.','Inabilitação por 8 anos para qualquer função pública.','A renúncia durante o julgamento não paralisa o processo (caso Collor).']],
+  jud:['Controle judicial',true,'Só quanto ao processo',['Não cabe recurso quanto ao mérito da decisão do Senado.','Devem ser respeitados o devido processo legal, o contraditório e a ampla defesa.','Não se aplicam aos Senadores as regras de impedimento e suspeição do Código de Processo Penal.']],
+  sus:['Quando suspende',false,'Marco da suspensão',['Crime comum: suspenso desde o recebimento da denúncia pelo STF.','Crime de responsabilidade: suspenso desde a instauração do processo pelo Senado.','Receber a denúncia na Câmara não suspende o Presidente.']]};
+  return vzGen('n9','cr',S,'O <b>impeachment</b> corre em duas Casas. Siga as etapas.',['Câmara <b>admite</b> (2/3), Senado <b>julga</b> (2/3).','Suspensão: <b>Senado instaura</b>.','Penas: <b>cargo</b> e <b>8 anos</b>.']);
+}
+function vzVmn(){
+  const S={vp:['Vice-Presidente',true,'Funções próprias e impróprias',['Próprias: substituir, suceder e integrar os Conselhos da República e de Defesa Nacional.','Impróprias: auxiliar o Presidente em missões especiais, quando convocado.','Outras atribuições dependem de lei complementar.']],
+  req:['Ministros: requisitos',true,'Livre nomeação e exoneração',['Brasileiros natos ou naturalizados, maiores de 21 anos, no exercício dos direitos políticos.','Ministro da Defesa: brasileiro nato.','Não há concurso público.']],
+  atr:['Ministros: atribuições',true,'Art. 87, parágrafo único',['Orientar, coordenar e supervisionar órgãos da área e referendar atos e decretos do Presidente.','Expedir instruções para a execução de leis, decretos e regulamentos (portarias), e não decretos.','Apresentar relatório anual e praticar os atos delegados.']],
+  ref:['Referendo',true,'Não é requisito de validade',['O STF entende que o referendo ministerial não é requisito indispensável de validade do decreto.','Ministros são demissíveis ad nutum.','O Presidente não precisa aprovar previamente todos os atos dos Ministros.']],
+  jul:['Julgamento',true,'Foro dos Ministros',['STF: crimes comuns e crimes de responsabilidade autônomos.','Senado: crimes de responsabilidade conexos com os do Presidente.','A Câmara autoriza o processo nos conexos.']]};
+  return vzGen('n0','vp',S,'<b>Vice</b> e <b>Ministros</b> auxiliam o Presidente. Veja o que cada um faz.',['Ministros: <b>instruções</b>, não decretos.','<b>Maiores de 21</b> anos.','Conexos com o Presidente: <b>Senado</b>.']);
+}
+function vzCdr(){
+  const S={cr:['Conselho da República',true,'Órgão superior de consulta',['Pronuncia-se sobre intervenção federal, estado de defesa, estado de sítio e questões relevantes para a estabilidade das instituições democráticas.','Parecer meramente opinativo, sem efeito vinculante.','Convocado e presidido pelo Presidente.']],
+  crm:['Membros do Conselho da República',true,'Art. 89',['Vice-Presidente, Presidentes da Câmara e do Senado, líderes da maioria e da minoria nas duas Casas e Ministro da Justiça.','Seis cidadãos brasileiros natos, maiores de 35 anos: 2 nomeados pelo Presidente, 2 eleitos pela Câmara e 2 pelo Senado.','Mandato de três anos, vedada a recondução.']],
+  cd:['Conselho de Defesa Nacional',true,'Soberania e defesa do Estado democrático',['Opina sobre guerra e paz, estado de defesa, estado de sítio e intervenção federal.','Propõe critérios para áreas indispensáveis à segurança do território, como a faixa de fronteira.','Também de natureza consultiva, sem efeito vinculante.']],
+  cdm:['Membros do Conselho de Defesa',true,'Art. 91',['Vice-Presidente, Presidentes da Câmara e do Senado e Ministros da Justiça, da Defesa e das Relações Exteriores.','Ministro do Planejamento e Comandantes da Marinha, do Exército e da Aeronáutica.','Os seis cidadãos natos participam apenas do Conselho da República.']]};
+  return vzGen('n0b','cr',S,'Os <b>Conselhos</b> só <b>opinam</b>. Compare quem os integra.',['Parecer <b>não vincula</b>.','Em comum: Vice, Presidentes das Casas e Ministro da Justiça.','Seis cidadãos: <b>só</b> Conselho da República.']);
+}
+Object.assign(VZ_DEF,{sgv:{t:'Forma e sistema de governo',f:vzSgv,d:{n1:'pre'}},
+inv:{t:'Investidura, eleição e posse',f:vzInv,d:{n2:'req'}},
+vac:{t:'Impedimento, vacância e sucessão',f:vzVac,d:{n3:'imp'}},
+atr:{t:'Atribuições do Presidente (art. 84)',f:vzAtr,d:{n4:'adm'}},
+dcr:{t:'Decretos regulamentar e autônomo',f:vzDcr,d:{n5:'reg'}},
+dlg:{t:'Delegação de competências',f:vzDlg,d:{n6:'ok'}},
+rin:{t:'Relações internacionais e tratados',f:vzRin,d:{n7:'tra'}},
+imu:{t:'Imunidades do Presidente',f:vzImu,d:{n8:'irr'}},
+crm:{t:'Crimes de responsabilidade e impeachment',f:vzCrm,d:{n9:'cr'}},
+vmn:{t:'Vice-Presidente e Ministros de Estado',f:vzVmn,d:{n0:'vp'}},
+cdr:{t:'Conselho da República e de Defesa Nacional',f:vzCdr,d:{n0b:'cr'}}});
+
 function vzPaint(){const el=$('#vz');if(!el||!VZ.k)return;const d=VZ_DEF[VZ.k];el.innerHTML=(VZ.quiz==='1'&&VZ.k==='card')?vzQuiz():d.f();}
 ACT.viz=b=>{const k=b.dataset.t,d=VZ_DEF[k];if(!d)return;Object.keys(VZ).forEach(x=>delete VZ[x]);Object.assign(VZ,d.d,{k});sheet(d.t,'<div id="vz" class="vz"></div>',()=>{},{save:'Fechar',noSave:true,nofocus:true});vzPaint()};
 ACT.vzset=b=>{VZ[b.dataset.k]=b.dataset.v;VZ.last=b.dataset.k;vzPaint()};
