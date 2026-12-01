@@ -6839,9 +6839,13 @@ function hlBlockAt(root,off){const {list}=hlNodes(root);const x=list.find(y=>off
 function hlApply(){const root=hlRoot();if(!hlOk(root))return;const d=hlDoc(root.dataset.c,root.dataset.id);if(!d||!(d.items||[]).length)return;
   const {text}=hlNodes(root);
   d.items.forEach(it=>{const s=hlFind(text,it);if(s<0)return;if(it.t==='p'){const el=hlBlockAt(root,s);if(el){el.classList.add('hlp');el.dataset.hid=it.id}}else hlWrap(root,s,s+it.q.length,it.id,it.col)})}
-async function hlSave(c,did,items){const id=rdId(c,did),d=get(c,did);const doc={c,did,title:d?titleOf(c,d):'',items,at:Date.now()};
+const HPEND={};let HST=0;
+function hlRepaint(){const root=hlRoot();if(!root)return;root.querySelectorAll('mark.hl').forEach(m=>{const q=m.parentNode;while(m.firstChild)q.insertBefore(m.firstChild,m);q.removeChild(m);q.normalize()});root.querySelectorAll('.hlp').forEach(e=>{e.classList.remove('hlp');delete e.dataset.hid});hlApply()}
+async function hlFlush(){clearTimeout(HST);const ks=Object.keys(HPEND);for(const id of ks){const doc=HPEND[id];delete HPEND[id];try{await put('hls',id,doc)}catch(e){HPEND[id]=HPEND[id]||doc;console.error(e)}}}
+function hlSave(c,did,items){const id=rdId(c,did),d=get(c,did);const doc={c,did,title:d?titleOf(c,d):'',items,at:Date.now()};
   const cur=get('hls',id);if(cur)Object.assign(cur,doc);else S.hls=[...S.hls,Object.assign({id},doc)];
-  V.keepScroll=true;try{scheduleRender()}catch(e){};await put('hls',id,doc)}
+  HPEND[id]=doc;hlRepaint();clearTimeout(HST);HST=setTimeout(hlFlush,8000)}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)hlFlush()});window.addEventListener('pagehide',()=>{hlFlush()});
 /* seleção */
 let HSEL=null;
 function hlHeadOf(root,node){let h='';root.querySelectorAll('h1,h2,h3,h4,h5,h6').forEach(x=>{if(x.compareDocumentPosition(node)&Node.DOCUMENT_POSITION_FOLLOWING)h=x.firstChild?x.firstChild.textContent:x.textContent});return clip((h||'').trim(),60)}
@@ -6860,7 +6864,7 @@ let HMODE=(()=>{try{return localStorage.getItem('nx-hlmode')||'1'}catch(e){retur
 const hlSetMode=m=>{HMODE=m;try{localStorage.setItem('nx-hlmode',m)}catch(e){}HOPEN=false;hlPal()};
 const HLI='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 11-6 6v3h9l3-3"/><path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/></svg>';
 function hlPal(){const root=hlRoot(),on=V.view==='kb'&&hlOk(root);let p=document.getElementById('hlpal');
-  if(!on){if(p)p.hidden=true;return}
+  if(!on){if(p)p.hidden=true;if(Object.keys(HPEND).length)hlFlush();return}
   if(!p){p=document.createElement('div');p.id='hlpal';p.className='hlpal';document.body.appendChild(p);
     p.addEventListener('pointerdown',ev=>{ev.preventDefault()});
     p.addEventListener('click',ev=>{const t=ev.target.closest('button');if(!t)return;ev.preventDefault();const k=t.dataset.k;if(k==='open'){HOPEN=!HOPEN;hlPal();return}hlSetMode(k)})}
