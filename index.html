@@ -257,6 +257,7 @@ kbd.kk{display:inline-block;font:600 11px/1 ui-monospace,monospace;padding:3px 6
 #fndbar{position:fixed;left:8px;right:8px;top:8px;z-index:90;display:flex;gap:6px;align-items:center;padding:8px;border-radius:14px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}#fndbar input{flex:1;min-width:0}mark.fnd{background:#facc15;color:#000;border-radius:3px}mark.fnd.cur{background:#f97316;outline:2px solid #f97316}
 .cm-head{display:flex;align-items:center;gap:10px;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--line)}.cm-lbl{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.75}.cm-chip{padding:4px 14px;border-radius:999px;font-weight:800;font-size:16px;background:var(--accent-soft,rgba(108,140,255,.18));border:1px solid var(--accent,#6c8cff);color:var(--accent,#6c8cff)}.cmx p{margin:0 0 10px}.cmx p:last-child{margin-bottom:0}.cm-ok{color:var(--ok,#2fb344)}.cm-er{color:var(--bad,#ef4444)}.cm-gb{background:var(--accent-soft,rgba(108,140,255,.18));padding:1px 6px;border-radius:6px}
 .hlflash{animation:hlf 1.8s}@keyframes hlf{0%,60%{outline:3px solid #f59e0b;outline-offset:3px}100%{outline:3px solid transparent;outline-offset:3px}}
+.hlpal{position:fixed;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);z-index:59;display:flex;align-items:center;gap:6px;padding:5px;border-radius:999px;background:var(--card,#fff);color:var(--fg);border:1px solid var(--line,#8886);box-shadow:0 4px 16px #0004;user-select:none;-webkit-user-select:none}.hlpal[hidden]{display:none}.hlpal button{min-width:34px;height:34px;border-radius:999px;border:1px solid #0003;padding:0 10px;font-size:13px;font-weight:700;background:transparent;color:inherit;display:inline-flex;align-items:center;justify-content:center}.hlpal button.dot{width:34px;padding:0}.hlpal button.on{outline:2px solid var(--accent,#C6F432);outline-offset:1px}.hlpal .off{opacity:.55}mark.hl.c4{background:rgba(96,165,250,.45)}
 .hlbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 16px);z-index:60;display:flex;gap:6px;padding:8px;border-radius:16px;background:var(--card,#fff);color:var(--fg);border:1px solid var(--line,#8886);box-shadow:0 8px 28px #0005;user-select:none;-webkit-user-select:none}.hlbar[hidden]{display:none}.hlbar .hld{display:inline-block;width:22px;height:22px;border-radius:50%;vertical-align:middle;border:1px solid #0003}.hlbar button{font-size:14px!important;font-weight:600;min-height:40px}.hlbar button{font-size:18px;padding:8px 12px;border-radius:10px;border:1px solid var(--line,#8884);background:transparent;color:inherit;cursor:pointer;white-space:nowrap}
 </style>
 <div class="app">
@@ -1394,7 +1395,7 @@ function render(){
   let f=VIEWS[V.view]||VIEWS.dash;{const st=subTabs(V.view);if(st){const g=f;f=()=>st+g()}}
   const sc=window.scrollY,rk=V.view+'|'+((V.p&&(V.p.subject||V.p.id||V.p.c||V.p.sid))||''),same=V._rk===rk,hadA=!!(V.p&&(V.p.anchor||V.p.q));V._rk=rk;
   $('#main').innerHTML=f();
-  try{hlApply()}catch(e){console.error(e)}try{nzApply()}catch(e){console.error(e)}
+  try{hlApply()}catch(e){console.error(e)}try{hlPal()}catch(e){}try{nzApply()}catch(e){console.error(e)}
   if(V.p&&(V.p.anchor||V.p.q)){const k=norm(V.p.anchor||''),q=V.p.q||'';V.p.anchor='';V.p.q='';
     const words=[...new Set(norm(q).split(/[^a-z0-9]+/).filter(w=>w.length>=5))];
     const els=$$('#main .md h1,#main .md h2,#main .md h3,#main .md h4,#main .md p,#main .md li,#main .md td,#main .md blockquote');
@@ -2368,7 +2369,7 @@ function mdMore(st){
   const d=get(st.c,st.id);if(!d){return}
   const t=st.ch[st.i];el.insertAdjacentHTML('beforebegin',mdTools(st.c,d,md(t),st.k,st.n,st.ctx));
   st.k+=mdSecs(t).secs.length-1;st.n+=(t.match(/^\s*>\s*💬/gm)||[]).length;st.i++;
-  if(st.i>=st.ch.length){el.remove();try{hlApply()}catch(e){}try{nzApply()}catch(e){}return}
+  if(st.i>=st.ch.length){el.remove();try{hlApply()}catch(e){}try{hlPal()}catch(e){}try{nzApply()}catch(e){}return}
   el.textContent='⏳ Carregando o restante do resumo… '+st.i+'/'+st.ch.length;
   setTimeout(()=>mdMore(st),40)}
 function mdTools(c,d,html,k0,n0,ctx){
@@ -6825,7 +6826,7 @@ ACT.tabwin=()=>{
 })();
 
 /* ---- marca-texto e parágrafos de destaque no resumo ---- */
-const HLC={1:'🟡',2:'🟢',3:'🩷'};
+const HLC={1:'🟡',2:'🟢',3:'🩷',4:'🔵'};
 const hlRoot=()=>document.querySelector('#main article.md[data-c][data-id]');
 const hlOk=r=>r&&(r.dataset.c==='summaries'||r.dataset.c==='notes');
 const hlDoc=(c,id)=>get('hls',rdId(c,id));
@@ -6853,19 +6854,37 @@ function hlBar(){let b=document.getElementById('hlbar');if(!b){b=document.create
   b.addEventListener('pointerdown',ev=>{const t=ev.target.closest('button');if(!t)return;ev.preventDefault();hlDo(t.dataset.k)});}
   return b}
 function hlShow(sel,rm){const b=hlBar();if(!sel&&!rm){b.hidden=true;return}HSEL=sel||HSEL;b.innerHTML=rm?`<button data-k="rm" aria-label="Remover destaque">Remover</button>`:`<button data-k="1" aria-label="Marca-texto amarelo"><i class="hld" style="background:#facc15"></i></button><button data-k="2" aria-label="Marca-texto verde"><i class="hld" style="background:#4ade80"></i></button><button data-k="3" aria-label="Marca-texto rosa"><i class="hld" style="background:#f472b6"></i></button><button data-k="p" aria-label="Guardar parágrafo como destaque">Parágrafo</button><button data-k="rm" aria-label="Remover destaque">Remover</button>`;b.hidden=false}
-document.addEventListener('selectionchange',()=>{if(V.view!=='kb'){const b=document.getElementById('hlbar');if(b)b.hidden=true;return}const s=hlCapture();if(s)hlShow(s);else if(!(HSEL&&HSEL.rmOnly)){const b=document.getElementById('hlbar');if(b)b.hidden=true}});
+/* marcação automática: ao soltar a seleção, o trecho já fica marcado com a cor escolhida */
+const HCOLS={1:'#facc15',2:'#4ade80',3:'#f472b6',4:'#60a5fa'};
+let HMODE=(()=>{try{return localStorage.getItem('nx-hlmode')||'1'}catch(e){return '1'}})(),HOPEN=false,HTIM=0,HDOWN=false;
+const hlSetMode=m=>{HMODE=m;try{localStorage.setItem('nx-hlmode',m)}catch(e){}HOPEN=false;hlPal()};
+function hlPal(){const root=hlRoot(),on=V.view==='kb'&&hlOk(root);let p=document.getElementById('hlpal');
+  if(!on){if(p)p.hidden=true;return}
+  if(!p){p=document.createElement('div');p.id='hlpal';p.className='hlpal';document.body.appendChild(p);
+    p.addEventListener('pointerdown',ev=>{ev.preventDefault()});
+    p.addEventListener('click',ev=>{const t=ev.target.closest('button');if(!t)return;ev.preventDefault();const k=t.dataset.k;if(k==='open'){HOPEN=!HOPEN;hlPal();return}hlSetMode(k)})}
+  p.hidden=false;
+  const cur=HMODE==='off'?`<span class="off">Marca-texto desligado</span>`:HMODE==='rm'?'Apagar':HMODE==='p'?'Parágrafo':`<i class="hld" style="display:inline-block;width:20px;height:20px;border-radius:50%;background:${HCOLS[HMODE]||HCOLS[1]}"></i>`;
+  if(!HOPEN){p.innerHTML=`<button type="button" data-k="open" aria-label="Escolher cor do marca-texto" class="${HMODE==='off'?'':'dot'}">${HMODE==='off'?'Marcar':cur}</button>`;return}
+  p.innerHTML=Object.keys(HCOLS).map(k=>`<button type="button" class="dot ${HMODE===k?'on':''}" data-k="${k}" aria-label="Cor ${k}"><i style="display:inline-block;width:20px;height:20px;border-radius:50%;background:${HCOLS[k]}"></i></button>`).join('')+`<button type="button" data-k="p" class="${HMODE==='p'?'on':''}">Parágrafo</button><button type="button" data-k="rm" class="${HMODE==='rm'?'on':''}">Apagar</button><button type="button" data-k="off" class="${HMODE==='off'?'on':''}">Desligar</button>`}
+document.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')HDOWN=true},true);
+document.addEventListener('pointerup',()=>{HDOWN=false;clearTimeout(HTIM);HTIM=setTimeout(hlAuto,250)},true);
+document.addEventListener('selectionchange',()=>{if(V.view!=='kb'){const b=document.getElementById('hlbar');if(b)b.hidden=true;const p=document.getElementById('hlpal');if(p)p.hidden=true;return}
+  const b0=document.getElementById('hlbar');if(b0&&!(HSEL&&HSEL.rmOnly))b0.hidden=true;
+  clearTimeout(HTIM);HTIM=setTimeout(hlAuto,HDOWN?9999:700)});
+function hlAuto(){if(HMODE==='off'||HDOWN||V.view!=='kb')return;const s=hlCapture();if(!s)return;HSEL=s;hlDo(HMODE,true)}
 document.addEventListener('click',e=>{const m=e.target.closest&&e.target.closest('#main mark.hl');if(!m||V.view!=='kb')return;const sel=window.getSelection();if(sel&&!sel.isCollapsed)return;HSEL={rmOnly:true,hid:m.dataset.hid,c:hlRoot().dataset.c,did:hlRoot().dataset.id};hlShow(null,true);setTimeout(()=>{if(HSEL&&HSEL.rmOnly){const b=document.getElementById('hlbar');if(b)b.hidden=true;HSEL=null}},4000)},true);
-async function hlDo(k){const s=HSEL;if(!s)return;const root=s.rmOnly?hlRoot():s.root;if(!root)return;const c=s.c,did=s.did,cur=(hlDoc(c,did)||{}).items||[];
+async function hlDo(k,auto){const s=HSEL;if(!s)return;const root=s.rmOnly?hlRoot():s.root;if(!root)return;const c=s.c,did=s.did,cur=(hlDoc(c,did)||{}).items||[];
   if(s.rmOnly){await hlSave(c,did,cur.filter(x=>x.id!==s.hid));toast('Destaque removido');HSEL=null;hlShow(null);return}
   const {text}=hlNodes(root);
-  if(k==='rm'){const keep=cur.filter(it=>{const o=hlFind(text,it);if(o<0)return true;const a=o,b=o+it.q.length;return !(a<s.e&&b>s.s)});if(keep.length===cur.length){toast('Nada marcado aqui');return}await hlSave(c,did,keep);toast('Destaque removido');window.getSelection().removeAllRanges();hlShow(null);return}
+  if(k==='rm'){const keep=cur.filter(it=>{const o=hlFind(text,it);if(o<0)return true;const a=o,b=o+it.q.length;return !(a<s.e&&b>s.s)});if(keep.length===cur.length){if(!auto)toast('Nada marcado aqui');window.getSelection().removeAllRanges();return}await hlSave(c,did,keep);toast('Destaque removido');window.getSelection().removeAllRanges();hlShow(null);return}
   let add=[];const now=Date.now();
   if(k==='p'){const els=[...root.querySelectorAll('p,li,td,blockquote')].filter(x=>!x.querySelector('p,li,td,blockquote')&&!x.closest('.sec-tools'));
     const {list}=hlNodes(root);
     els.forEach(el=>{const ns=list.filter(y=>el.contains(y.n));if(!ns.length)return;const a=ns[0].s,b=ns[ns.length-1].e;if(a<s.e&&b>s.s){const q=text.slice(a,b).trim();if(q.length>=3&&!cur.some(it=>it.t==='p'&&it.o===a))add.push({id:'p'+now+'_'+a,t:'p',o:a,q:q.slice(0,600),h:hlHeadOf(root,el),at:now})}});
     if(!add.length){toast('Selecione um trecho dentro de um parágrafo');return}}
   else{const q=text.slice(s.s,s.e).slice(0,2000);add=[{id:'m'+now,t:'m',col:+k||1,o:s.s,q,h:hlHeadOf(root,s.node),at:now}]}
-  await hlSave(c,did,cur.concat(add));toast(k==='p'?'⭐ Parágrafo guardado':'Marcado');window.getSelection().removeAllRanges();hlShow(null)}
+  await hlSave(c,did,cur.concat(add));if(!auto||k==='p')toast(k==='p'?'Parágrafo guardado':'Marcado');window.getSelection().removeAllRanges();hlShow(null)}
 /* lista de destaques */
 function hlBtn(c,d){if(c!=='summaries'&&c!=='notes')return '';const n=((hlDoc(c,d.id)||{}).items||[]).length;return `<button class="btn sm" data-act="hllist" data-c="${c}" data-id="${d.id}">Destaques (${n})</button>`}
 ACT.hllist=b=>{const c=b.dataset.c,id=b.dataset.id,it=((hlDoc(c,id)||{}).items||[]).slice().sort((x,y)=>x.o-y.o);
