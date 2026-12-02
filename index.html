@@ -2266,6 +2266,81 @@ dsp:{t:"Empresa pública e sociedade de economia mista",f:vzDsp,d:{u6:'for'}},
 fpc:{t:"Fundações públicas: conceito e criação",f:vzFpc,d:{u7:'con'}},
 fpr:{t:"Fundações públicas: regime jurídico",f:vzFpr,d:{u8:'imu'}}});
 
+/* ---------- Direito Administrativo (PMDF) aula 03: Poderes da Administração Pública ---------- */
+function vzPdv(){
+  const S={pod:["Poder-dever",true,"Meirelles",["Poder de agir vira dever de agir.", "Competência irrenunciável (Lei 9.784, art. 11).", "Bandeira de Mello: deveres-poderes."]],
+  omi:["Omissão",true,"Abuso",["Omissão ilegal caracteriza abuso de poder.", "Pode gerar responsabilidade civil da Administração.", "O agente responde nas esferas penal, civil e administrativa."]],
+  efi:["Dever de eficiência",true,"Boa administração",["Qualidade, celeridade, economicidade e atuação técnica.", "Aspectos quantitativos e qualitativos.", "Princípio constitucional desde a EC 19/1998."]],
+  pro:["Dever de probidade",true,"Moralidade",["Padrões éticos de comportamento.", "Improbidade é conceito mais amplo que imoralidade.", "Lei 8.429/1992: arts. 9º, 10 e 11."]],
+  con:["Dever de prestar contas",false,"Art. 70",["Vale para quem gerir dinheiros, bens e valores públicos.", "Publicidade é a regra; sigilo, a exceção (Lei 12.527/2011).", "DL 200, art. 93, e Decreto 93.872, art. 66."]]};
+  return vzGen('v1','pod',S,"Por que os poderes são <b>poderes-deveres</b> e quais são os <b>três deveres</b>.",["Poder no Direito Público é <b>dever</b>.", "Omissão ilegal é <b>abuso de poder</b>.", "Deveres: <b>eficiência, probidade e prestar contas</b>."]);
+}
+function vzVdc(){
+  const S={vin:["Poder vinculado",true,"Sem margem",["A lei não deixa liberdade ao agente.", "Exemplo: multa de exatos R$ 500,00.", "Ato vinculado: todos os elementos vinculados."]],
+  dis:["Poder discricionário",true,"Mérito",["Há margem de conveniência e oportunidade.", "Surge quando a lei prevê expressamente a liberdade ou usa conceito jurídico indeterminado.", "Exemplo: suspensão de um a noventa dias."]],
+  ele:["Elementos do ato",true,"Ato discricionário",["Competência, finalidade e forma são vinculadas.", "Motivo e objeto podem ser discricionários.", "Há poder vinculado e discricionário no mesmo ato."]],
+  lim:["Limites",true,"Lei e princípios",["A lei fixa mínimo e máximo.", "Razoabilidade e proporcionalidade.", "Ato desproporcional é arbitrário e anulável pelo Judiciário."]],
+  dpi:["Di Pietro",false,"Atributos",["Não são poderes autônomos, mas atributos de outros poderes.", "A discricionariedade inclui a ideia de prerrogativa.", "Presente na edição e na revogação do ato."]]};
+  return vzGen('v2','vin',S,"O que muda entre o poder <b>vinculado</b> e o <b>discricionário</b>.",["Vinculado: <b>única solução</b>.", "Discricionário: <b>mérito</b>, com limites.", "<b>Motivo e objeto</b> podem ser livres."]);
+}
+function vzHie(){
+  const S={ord:["Ordens e atos internos",true,"Obediência",["Subordinado deve obedecer, salvo ordem manifestamente ilegal.", "Atos ordinatórios: portarias, ofícios, circulares.", "Exceções de Furtado: competência exclusiva, consultoria e órgão decisório."]],
+  fis:["Fiscalização e revisão",true,"Controle",["Acompanhamento permanente dos atos dos subordinados.", "Superior anula, revoga, convalida ou mantém.", "De ofício ou por provocação."]],
+  del:["Delegação",true,"Exercício",["Ato discricionário, temporário e revogável.", "Não vale para atos normativos, recursos e competência exclusiva (Lei 9.784, art. 13).", "Possível sem hierarquia, por ato bilateral."]],
+  avo:["Avocação",true,"Excepcional",["Chamar para si função do subordinado.", "Motivos relevantes, justificados e por tempo determinado.", "Pressupõe hierarquia."]],
+  sem:["Sem hierarquia",false,"Vinculação",["Entre direta e indireta há vinculação, não hierarquia.", "Também entre Poderes e entre Administração e administrados.", "Sanção é consequência mediata e só alcança servidores."]]};
+  return vzGen('v3','ord',S,"As <b>faces</b> da hierarquia e onde ela <b>não existe</b>.",["Hierarquia: <b>mesma pessoa jurídica</b>.", "Delegação sem hierarquia, avocação <b>com</b>.", "Direta e indireta: <b>vinculação</b>."]);
+}
+function vzDis(){
+  const S={con:["Conceito",true,"Punir internamente",["Poder-dever de punir infrações funcionais.", "Alcança servidores e outras pessoas sujeitas à disciplina da Administração.", "Poder punitivo é o gênero; disciplinar e polícia são espécies."]],
+  alc:["Alcance",true,"Vínculo especial",["Servidores públicos.", "Particulares: contratado, aluno da rede pública e detento.", "Polícia atua com vínculo geral; aqui o vínculo é específico."]],
+  pod:["Relação com a hierarquia",true,"Direto e mediato",["Servidor: disciplinar imediato e hierárquico mediato.", "Particulares: só o poder disciplinar.", "Não há total convergência entre os dois."]],
+  lib:["Liberdade de ação",true,"Vinculado e discricionário",["Vinculado: apurar e punir se comprovado.", "Discricionário, em regra: tipificar e graduar a pena.", "Exagero é arbitrariedade e pode ser invalidado."]],
+  req:["Requisitos",false,"Garantias",["Contraditório e ampla defesa sempre.", "Não se admite a verdade sabida.", "Toda penalidade deve ser motivada."]]};
+  return vzGen('v4','con',S,"Quem se sujeita ao <b>poder disciplinar</b> e como se pune.",["Vínculo <b>específico</b>.", "Apurar é <b>vinculado</b>; graduar, em regra, discricionário.", "Defesa e <b>motivação</b> sempre."]);
+}
+function vzReg(){
+  const S={con:["Conceito",true,"Normativo e regulamentar",["Atos gerais para complementar leis.", "Normativo é gênero; regulamentar, em sentido estrito, é espécie do chefe do Executivo.", "Normas secundárias não inovam na ordem jurídica."]],
+  dec:["Decreto regulamentar",true,"Art. 84, IV",["Competência privativa do chefe do Executivo.", "Indelegável.", "Cria apenas obrigações secundárias."]],
+  aut:["Decreto autônomo",true,"EC 32/2001",["Organização e funcionamento sem aumento de despesa nem criação ou extinção de órgãos.", "Extinção de funções ou cargos vagos.", "Delegável a ministros, PGR e AGU."]],
+  rga:["Regulamento autorizado",true,"Deslegalização",["Lei dá diretrizes e autoriza matéria técnica.", "Constitucionalidade duvidosa.", "Exemplos: CVM, Contran e agências reguladoras."]],
+  ctl:["Controle",false,"Três vias",["Legislativo: sustar atos que exorbitem (art. 49, V).", "Judiciário: legalidade e, por ADI, atos normativos e autônomos.", "Administração: autotutela."]]};
+  return vzGen('v5','con',S,"As <b>espécies de normas</b> do poder regulamentar e seus limites.",["Regulamento: <b>não inova</b>.", "Decreto autônomo: <b>art. 84, VI</b>.", "Congresso pode <b>sustar</b> excessos."]);
+}
+function vzPol(){
+  const S={con:["Conceito",true,"Meirelles",["Condicionar e restringir uso e gozo de bens, atividades e direitos.", "Fundamento: supremacia do interesse público.", "Aspecto negativo: limita, não presta."]],
+  com:["Competência",true,"Predominância do interesse",["Nacional: União; regional: Estados; local: Municípios.", "DF: competências estaduais e municipais.", "Súmula 19 do STJ e Súmula Vinculante 38."]],
+  pol:["Administrativa e judiciária",true,"Diferenças",["Administrativa: bens e atividades, ilícito administrativo, em regra preventiva.", "Judiciária: pessoas, ilícito penal, em regra repressiva.", "A administrativa se exaure em si mesma."]],
+  atr:["Atributos",true,"DAC",["Discricionariedade, autoexecutoriedade e coercibilidade.", "Nem todo ato tem todos: a licença é vinculada.", "Autoexecutoriedade: sem ordem judicial."]],
+  mei:["Meios de atuação",false,"Atos de polícia",["Normativos ou concretos; preventivos ou repressivos.", "Licença: vinculada. Autorização: discricionária e precária.", "Alvará formaliza o consentimento."]]};
+  return vzGen('v6','con',S,"Conceito, <b>atributos</b> e <b>meios</b> do poder de polícia.",["Atributos: <b>DAC</b>.", "Licença vinculada; autorização <b>precária</b>.", "Vínculo <b>geral</b> com o particular."]);
+}
+function vzCdp(){
+  const S={cic:["Ciclo de polícia",true,"Quatro fases",["Ordem ou legislação, consentimento, fiscalização e sanção.", "O consentimento nem sempre existe.", "Exemplo do STJ: CTB, CNH, radar e multa."]],
+  ori:["Originário e delegado",true,"Quem exerce",["Originário: entes políticos, pela administração direta.", "Delegado: entidades da indireta, por outorga legal.", "Autarquias e fundações públicas: todas as fases."]],
+  t53:["Tema 532",true,"RE 633.782",["Lei, indireta, capital majoritariamente público.", "Serviço exclusivo do Estado em regime não concorrencial.", "Consentimento, fiscalização e sanção; a ordem não."]],
+  nao:["Quem não pode",true,"Limites",["Estatais exploradoras de atividade econômica.", "Estatais prestadoras em regime concorrencial.", "Particulares: só atividades materiais ou preparatórias."]],
+  san:["Sanções, prescrição e taxa",false,"Complementos",["Sanções exigem lei, devido processo e proporcionalidade.", "Prescrição federal: 5 anos.", "Taxa de polícia: basta órgão e estrutura competentes."]]};
+  return vzGen('v7','cic',S,"As <b>quatro fases</b> do ciclo e o que o STF permite <b>delegar</b>.",["Ciclo: <b>ordem, consentimento, fiscalização, sanção</b>.", "Só a <b>ordem</b> é indelegável.", "Particulares: <b>não</b>."]);
+}
+function vzAbu(){
+  const S={gen:["Abuso de poder",true,"Gênero",["Exercício ilegítimo das prerrogativas da Administração.", "É espécie de ilegalidade.", "Ato arbitrário e ilícito."]],
+  exc:["Excesso de poder",true,"Competência",["Agente atua fora dos limites de sua competência.", "Exemplo: aplicar sanção além da alçada.", "Exemplo: conceder licença sem competência ou delegação."]],
+  des:["Desvio de poder",true,"Finalidade",["Agente atua dentro da competência, contra a finalidade da lei.", "Exemplo: remover servidor para puni-lo.", "Exemplo: desapropriar para beneficiar ou prejudicar alguém."]],
+  for:["Forma",true,"Ação ou omissão",["Pode ser comissivo (fazer).", "Pode ser omissivo (não fazer).", "Em ambos há afronta à lei."]],
+  res:["Responsabilização e remédios",false,"Controle",["Responsabilidade civil, penal e administrativa.", "Direito de petição (art. 5º, XXXIV).", "Mandado de segurança contra autoridade pública."]]};
+  return vzGen('v8','gen',S,"O <b>abuso de poder</b> e suas duas <b>espécies</b>.",["Gênero: <b>abuso de poder</b>.", "<b>Excesso</b>: competência.", "<b>Desvio</b>: finalidade."]);
+}
+Object.assign(VZ_DEF,{
+vpd:{t:"Poder-dever e deveres administrativos",f:vzPdv,d:{v1:'pod'}},
+vvd:{t:"Vinculado e discricionário",f:vzVdc,d:{v2:'vin'}},
+vhi:{t:"Poder hierárquico",f:vzHie,d:{v3:'ord'}},
+vdi:{t:"Poder disciplinar",f:vzDis,d:{v4:'con'}},
+vre:{t:"Poder regulamentar",f:vzReg,d:{v5:'con'}},
+vpo:{t:"Poder de polícia",f:vzPol,d:{v6:'con'}},
+vcd:{t:"Ciclo e delegação do poder de polícia",f:vzCdp,d:{v7:'cic'}},
+vab:{t:"Uso e abuso de poder",f:vzAbu,d:{v8:'gen'}}});
+
 function vzPaint(){const el=$('#vz');if(!el||!VZ.k)return;const d=VZ_DEF[VZ.k];el.innerHTML=(VZ.quiz==='1'&&VZ.k==='card')?vzQuiz():d.f();}
 ACT.viz=b=>{const k=b.dataset.t,d=VZ_DEF[k];if(!d)return;Object.keys(VZ).forEach(x=>delete VZ[x]);Object.assign(VZ,d.d,{k});sheet(d.t,'<div id="vz" class="vz"></div>',()=>{},{save:'Fechar',noSave:true,nofocus:true});vzPaint()};
 ACT.vzset=b=>{VZ[b.dataset.k]=b.dataset.v;VZ.last=b.dataset.k;vzPaint()};
