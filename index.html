@@ -2648,6 +2648,81 @@ hpr:{t:"Proteção do sigilo e informações pessoais",f:vzHpr,d:{h6:'sig'}},
 hrs:{t:"Responsabilidade",f:vzHrs,d:{h7:'ili'}},
 hdf:{t:"Disposições finais e transitórias",f:vzHdf,d:{h8:'cmr'}}});
 
+/* ---------- Direito Administrativo (PMDF) aula 10: Responsabilidade civil do Estado ---------- */
+function vzYev(){
+  const S={irr:["Irresponsabilidade",true,"Teoria regaliana",["Absolutismo: o rei não pode errar (The king can do no wrong).", "Totalmente superada; EUA (1946) e Inglaterra (1947) foram os últimos a abandoná-la.", "Estado Democrático de Direito não admite irresponsabilidade."]],
+  civ:["Teorias civilistas",true,"Direito privado",["Estado equiparado ao indivíduo, com as regras do Direito Civil.", "Distinguia atos de império e atos de gestão; só respondia pelos de gestão.", "Culpa civil: dolo ou culpa do agente, com ônus do particular."]],
+  cul:["Culpa administrativa",true,"Faute du service",["Primeira teoria publicista; culpa do serviço, anônima.", "Serviço não existiu, funcionou mal ou atrasou.", "Responsabilidade subjetiva do Estado; o particular comprova a falta."]],
+  adm:["Risco administrativo",true,"Adotada no Brasil",["Basta conduta, dano e nexo causal; presume-se a responsabilidade.", "Fundamento: igualdade e repartição dos encargos (Bandeira de Mello).", "Admite excludentes; o ônus da prova é da Administração."]],
+  int:["Risco integral",false,"Sem excludentes",["O Estado como segurador universal.", "Hipóteses: acidente nuclear (art. 21, XXIII, d), atos terroristas contra aeronaves e dano ambiental.", "Criticada pela doutrina: só em casos raríssimos."]]};
+  return vzGen('y1','irr',S,"Da <b>irresponsabilidade</b> ao <b>risco administrativo</b>: o que cada teoria exige.",["Brasil: <b>risco administrativo</b>.", "Culpa administrativa: <b>culpa anônima</b> do serviço.", "Risco integral: <b>sem excludentes</b>, só em casos excepcionais."]);
+}
+function vzYar(){
+  const S={pub:["Pessoas de direito público",true,"Sempre objetiva",["Administração direta, autarquias e fundações públicas de direito público.", "Independe da atividade que realizam.", "Responde pelo dano que o agente causar nessa qualidade."]],
+  est:["Empresas estatais",true,"Depende da atividade",["Empresa pública e SEM prestadoras de serviço público: objetiva.", "Exploradoras de atividade econômica: Direito Civil e Comercial, subjetiva.", "Exemplo: Banco do Brasil."]],
+  del:["Delegatárias",true,"Concessão, permissão, autorização",["Pessoas privadas que prestam serviço público por delegação respondem objetivamente.", "Só na atividade delegada, não em atividades estranhas.", "Não aplicar risco integral às concessionárias."]],
+  usu:["Usuários e não usuários",true,"RE 591.874/MS",["A responsabilidade da pessoa privada prestadora é objetiva perante ambos.", "Basta o nexo entre o ato administrativo e o dano.", "Exemplo: ônibus delegado que atinge ciclista."]],
+  reg:["Regresso",false,"Dolo ou culpa",["Estado e delegatária respondem objetivamente perante o terceiro.", "O agente responde subjetivamente, em regresso.", "Dolo ou culpa autorizam o direito de regresso."]]};
+  return vzGen('y2','pub',S,"As pessoas que respondem <b>objetivamente</b> pelos danos de seus agentes.",["Público: <b>sempre</b> objetiva.", "Privado: só se <b>prestar serviço público</b>.", "Usuário e <b>não usuário</b> protegidos."]);
+}
+function vzYpr(){
+  const S={dan:["Dano",true,"Jurídico",["Deve violar direito juridicamente tutelado, não apenas prejuízo econômico.", "Pode ser patrimonial ou moral.", "Mudança de escola que afeta o comércio: sem dano jurídico; represa que inunda propriedades: há."]],
+  con:["Conduta oficial",true,"Qualidade de agente",["Exige atuação na qualidade de agente público, e não só no exercício da função.", "RE 160.401: soldado com arma da corporação; há responsabilidade.", "RE 363.423: disparo por sentimento pessoal; não há."]],
+  age:["Agente de fato",true,"Consentimento",["Investido irregularmente: o Estado responde se consentiu ou permitiu a atuação.", "Exemplo: particular que ajuda os Bombeiros numa catástrofe.", "Se não podia impedir quem se passa por servidor, falta nexo."]],
+  nex:["Nexo causal",true,"Relação direta",["A conduta estatal deve ter causado o dano.", "Dispensa dolo ou culpa, mas o lesado prova o nexo.", "Queda da maca sem relação com a morte: sem nexo."]],
+  lic:["Licitude",false,"Irrelevante",["O ato lícito também gera o dever de indenizar.", "RE 113.587: obra de viaduto; ação regular ou irregular.", "Fundamento: igualdade dos ônus e encargos sociais."]]};
+  return vzGen('y3','dan',S,"<b>Dano, conduta e nexo causal</b>: o que o lesado precisa provar.",["Dano <b>jurídico</b>, patrimonial ou moral.", "Conduta na <b>qualidade</b> de agente público.", "Licitude do ato é <b>irrelevante</b>."]);
+}
+function vzYex(){
+  const S={for:["Caso fortuito e força maior",true,"Excluem a objetiva",["Eventos imprevisíveis ou inevitáveis, humanos ou da natureza.", "Admitem responsabilidade subjetiva se houver omissão culposa.", "Omissão somada ao fato imprevisível: concausas, só atenua."]],
+  int:["Fortuito interno e externo",true,"Relação com a atividade",["Interno: inerente à atividade; não exclui (poça de água na estação).", "Externo: sem relação direta; exclui (assalto armado no ônibus).", "REsp 1.936.743: mal súbito do passageiro no metrô é fortuito externo."]],
+  vit:["Culpa da vítima",true,"Exclusiva ou concorrente",["Exclusiva: o Estado se exime, provando que o particular deu causa.", "Concorrente: atenua o dever de reparar.", "Em qualquer caso, o ônus da prova é da Administração."]],
+  ter:["Fato de terceiro",true,"Atos de multidão",["Fato exclusivo de terceiro exclui a objetiva.", "O Estado pode responder subjetivamente se houve omissão culposa.", "Exemplo: tumulto com muitos policiais que nada fizeram."]],
+  pen:["Ilicitude penal",false,"Esfera diferente",["A Administração pode responder civilmente ainda que o agente tenha excludente de ilicitude penal.", "Legítima defesa penal não afasta a responsabilidade civil do Estado.", "Excludente civil e penal são coisas distintas."]]};
+  return vzGen('y4','for',S,"O que <b>afasta</b> e o que apenas <b>atenua</b> a responsabilidade objetiva.",["Excluem: <b>fortuito, força maior, culpa exclusiva da vítima, fato de terceiro</b>.", "Culpa concorrente: <b>atenua</b>.", "Ônus da prova: <b>Administração</b>."]);
+}
+function vzYom(){
+  const S={reg:["Regra",true,"Culpa do serviço",["Omissão ilícita: serviço não existiu, funcionou mal ou atrasou.", "Responsabilidade subjetiva, sem individualizar a culpa (RE 179.147).", "O lesado comprova a omissão culposa."]],
+  esp:["Omissão específica",true,"Justen Filho",["Própria: havia determinação jurídica de agir; efeitos de ato comissivo, objetiva.", "Imprópria ou genérica: dever genérico; subjetiva.", "Registro de medicamento sem exames: específica; fiscalizar velocidade: genérica."]],
+  gar:["Posição de garante",true,"Custódia",["Dever de guarda ou proteção: presos e alunos de escola pública.", "Objetiva, mesmo sem ação de agente estatal.", "Admite risco administrativo, como força maior."]],
+  pre:["Presos",true,"Dever específico",["Art. 5º, XLIX: inobservância do dever específico gera responsabilidade (RE 841.526).", "Condições do presídio: ressarcir danos, inclusive morais (Tema 365).", "Reserva do possível não se aplica."]],
+  nat:["Natureza e multidões",false,"Subjetiva",["Fenômenos da natureza e atos de multidão: subjetiva, com prova da omissão culposa.", "Bueiros entupidos e alagamento: responde; bueiros limpos: não.", "Foragido: exige nexo direto entre a fuga e o crime (Tema 362)."]]};
+  return vzGen('y5','reg',S,"Quando a omissão gera responsabilidade <b>subjetiva</b> e quando <b>objetiva</b>.",["Regra: omissão genérica, <b>subjetiva</b>.", "Dever específico e garante: <b>objetiva</b>.", "Fenômenos da natureza: <b>subjetiva</b>."]);
+}
+function vzYre(){
+  const S={aco:["Ação do lesado",true,"Tema 940",["Ajuizada contra o Estado ou a pessoa privada prestadora de serviço público.", "O autor do ato é parte ilegítima (RE 1.027.633).", "Dupla garantia: do particular e do servidor (RE 327.904)."]],
+  ind:["Indenização",true,"Abrangência",["Danos emergentes, gastos com advogado e lucros cessantes.", "Em caso de morte: sepultamento e prestação alimentícia.", "Pode ser feita de forma amigável ou judicial."]],
+  reg:["Ação regressiva",true,"Dois pressupostos",["Condenação do Estado a indenizar a vítima.", "Dolo ou culpa do agente.", "É um dever, por causa da indisponibilidade do interesse público."]],
+  suc:["Natureza cível",true,"Sucessores",["Transmite-se aos sucessores até o limite do patrimônio transferido (art. 5º, XLV).", "Cabe mesmo após exoneração, aposentadoria ou disponibilidade.", "Lei 4.619/1965: 60 dias do trânsito em julgado, na esfera federal."]],
+  den:["Denunciação da lide",false,"Art. 125, II, CPC",["É admissível, mas não obrigatória.", "O juiz avalia se prejudica a economia e a celeridade.", "Lei 8.112, art. 122, § 2º: o servidor responde em ação regressiva."]]};
+  return vzGen('y6','aco',S,"Contra <b>quem</b> se ajuíza a ação e como o Estado <b>recupera</b> o valor.",["Ação contra o <b>Estado</b>, não contra o agente.", "Regresso: <b>dolo ou culpa</b>.", "Denunciação da lide: <b>facultativa</b>."]);
+}
+function vzYpc(){
+  const S={les:["Lesado contra o Estado",true,"5 anos",["Decreto 20.910/1932 e art. 1º-C da Lei 9.494/1997.", "Prevalece sobre os 3 anos do Código Civil (Tema 553, STJ).", "Regra de prescrição quinquenal."]],
+  tor:["Tortura",true,"Imprescritível",["Danos morais e materiais por tortura no regime militar de exceção.", "Entendimento do STJ.", "É exceção à regra de 5 anos."]],
+  civ:["Ilícito civil",true,"Prescritível",["RE 669.069: ação de reparação à Fazenda por ilícito civil é prescritível.", "Exemplo: acidente de trânsito.", "A tese se estende à ação de regresso por ilícito civil."]],
+  imp:["Improbidade dolosa",true,"Imprescritível",["RE 852.475: ressarcimento ao erário por ato doloso de improbidade.", "Hoje só há improbidade com dolo (Lei 14.230/2021).", "Questões citam o trecho literal da tese."]],
+  tco:["Tribunal de Contas",false,"Prescritível",["RE 636.886, Tema 899: pretensão fundada em decisão de Tribunal de Contas.", "A decisão é título executivo (art. 71, § 3º).", "Prescreve na forma da Lei 6.830/1980."]]};
+  return vzGen('y7','les',S,"O <b>prazo</b> de cada ação e as <b>exceções</b> de imprescritibilidade.",["Lesado contra o Estado: <b>5 anos</b>.", "Regresso por ilícito civil: <b>prescritível</b>.", "Improbidade dolosa: <b>imprescritível</b>."]);
+}
+function vzYat(){
+  const S={leg:["Atos legislativos",true,"Três hipóteses",["Em regra, não há responsabilidade.", "Lei inconstitucional declarada em controle concentrado.", "Lei de efeitos concretos e omissão legislativa em casos estritos."]],
+  jur:["Atos jurisdicionais",true,"Exceções",["Erro judiciário e prisão além do tempo fixado na sentença (art. 5º, LXXV), só na esfera penal.", "Dolo ou fraude do juiz; recusa, omissão ou retardamento (CPC, art. 143).", "Estado responde de forma objetiva, com regresso contra o juiz."]],
+  pri:["Prisão cautelar",true,"Absolvição não basta",["Prisão temporária ou preventiva regular não gera indenização pela absolvição.", "Se foi irregular, há erro judiciário.", "RE 385.943: prisão de quem não tinha envolvimento."]],
+  adm:["Atos administrativos do Judiciário",true,"Regra geral",["Atividade meramente administrativa do Judiciário segue o art. 37, § 6º.", "Responsabilidade objetiva.", "Não se confunde com ato jurisdicional típico."]],
+  not:["Notários e registradores",false,"Tema 777",["O Estado responde de forma objetiva e primária (RE 842.846).", "Dolo ou culpa do oficial: regresso, que é dever, sob pena de improbidade.", "Lei 8.935, art. 22 se harmoniza por interpretação conforme."]]};
+  return vzGen('y8','leg',S,"Em quais <b>funções do Estado</b> a responsabilidade é <b>exceção</b>.",["Legislativo e Judiciário: <b>em regra, não</b>.", "Judiciário: <b>erro, prisão excessiva e dolo do juiz</b>.", "Cartórios: Estado <b>objetiva e primária</b>."]);
+}
+Object.assign(VZ_DEF,{
+yev:{t:"Teorias da responsabilidade do Estado",f:vzYev,d:{y1:'irr'}},
+yar:{t:"Quem responde: art. 37, § 6º",f:vzYar,d:{y2:'pub'}},
+ypr:{t:"Pressupostos da responsabilidade objetiva",f:vzYpr,d:{y3:'dan'}},
+yex:{t:"Excludentes e atenuantes",f:vzYex,d:{y4:'for'}},
+yom:{t:"Omissão e posição de garante",f:vzYom,d:{y5:'reg'}},
+yre:{t:"Ação de reparação e regresso",f:vzYre,d:{y6:'aco'}},
+ypc:{t:"Prescrição nas ações de reparação",f:vzYpc,d:{y7:'les'}},
+yat:{t:"Atos legislativos, jurisdicionais e cartórios",f:vzYat,d:{y8:'leg'}}});
+
 function vzPaint(){const el=$('#vz');if(!el||!VZ.k)return;const d=VZ_DEF[VZ.k];el.innerHTML=(VZ.quiz==='1'&&VZ.k==='card')?vzQuiz():d.f();}
 ACT.viz=b=>{const k=b.dataset.t,d=VZ_DEF[k];if(!d)return;Object.keys(VZ).forEach(x=>delete VZ[x]);Object.assign(VZ,d.d,{k});sheet(d.t,'<div id="vz" class="vz"></div>',()=>{},{save:'Fechar',noSave:true,nofocus:true});vzPaint()};
 ACT.vzset=b=>{VZ[b.dataset.k]=b.dataset.v;VZ.last=b.dataset.k;vzPaint()};
