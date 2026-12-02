@@ -1937,6 +1937,101 @@ jes:{t:'Justiças do Trabalho, Eleitoral e Militar',f:vzJes,d:{p0:'tst'}},
 jee:{t:'Justiça dos Estados',f:vzJee,d:{py:'org'}},
 prt:{t:'Precatórios',f:vzPrt,d:{pz:'con'}}});
 
+/* ---------- Direito Constitucional (PMDF) aula 14: Funções Essenciais à Justiça ---------- */
+function vzMps(){
+  const S={nat:['Natureza',true,'Instituição autônoma',['Permanente e essencial à função jurisdicional (art. 127).','Defende a ordem jurídica, o regime democrático e os interesses sociais e individuais indisponíveis.','Não integra nenhum dos três Poderes; capítulo próprio na Constituição.']],
+  mpu:['MPU',true,'Quatro ramos',['MPF, MPT, MPM e MPDFT.','O MPDFT integra o MPU; a União o organiza e mantém (art. 21, XIII).','Chefia: Procurador-Geral da República.']],
+  mpe:['MP dos Estados',true,'MPE',['Chefiado pelo Procurador-Geral de Justiça.','Sem hierarquia em relação ao MPU: o PGR não chefia os MPEs.','Não existe MP municipal.']],
+  lei:['Leis de organização',true,'Quem edita',['MPU: lei complementar federal, com iniciativa concorrente do Presidente e do PGR.','MPEs: lei complementar estadual, com iniciativa do PGJ.','Normas gerais dos MPEs e do MPDFT: lei federal, que pode ser ordinária.']],
+  con:['Conflito de atribuições',false,'Quem resolve',['Mesmo Estado: o Procurador-Geral de Justiça.','Ramos do MPU: o PGR; dois membros do MPF: Câmaras de Coordenação e Revisão.','MPE contra MPF, ou MPEs diferentes: o CNMP.']]};
+  return vzGen('r1','nat',S,'Veja onde o <b>Ministério Público</b> se encaixa e como se organiza.',['MPDFT <b>integra o MPU</b>.','<b>Sem hierarquia</b> entre MPU e MPEs.','Não faz parte do Judiciário.']);
+}
+function vzMpp(){
+  const S={uni:['Unidade',true,'Um só órgão',['Os membros integram um só órgão, sob a direção de um só Procurador-Geral.','A unidade vale dentro de cada MP, e não entre MPU e MPEs.','Corolário: a atuação do membro é a atuação da instituição.']],
+  ind:['Indivisibilidade',true,'Substituição',['Os membros podem ser substituídos uns pelos outros, desde que da mesma carreira.','Não estão vinculados ao processo.','A substituição não pode ser arbitrária.']],
+  ifn:['Independência funcional',true,'Dupla acepção',['Externa: o MP não se submete a nenhum Poder.','Interna: o membro se vincula só à lei e à sua convicção.','A hierarquia é apenas administrativa; nem o PGR manda o membro agir.']],
+  pro:['Promotor natural',true,'Implícito',['Designação do membro por regras objetivas e prévias, evitando o acusador de exceção.','Assenta-se na independência funcional e na inamovibilidade.','O STF reconhece o princípio e o concilia com a indivisibilidade.']],
+  dp:['Também da Defensoria',true,'Art. 134, § 4º',['A Defensoria Pública tem os mesmos três princípios: unidade, indivisibilidade e independência funcional.','Publicidade não é princípio institucional de nenhuma das duas.','No MP, constam do art. 127, § 1º.']]};
+  return vzGen('r2','uni',S,'Os <b>princípios institucionais</b> do MP: unidade, indivisibilidade e independência.',['<b>Três</b> princípios.','Substituição: <b>mesma carreira</b>.','Hierarquia: <b>só administrativa</b>.']);
+}
+function vzMfn(){
+  const S={aut:['Autonomia',true,'Art. 127, § 2º',['Autonomia funcional e administrativa; iniciativa de lei sobre cargos, serviços auxiliares e carreira.','Proposta orçamentária própria, dentro dos limites da LDO.','Concurso público para ingresso na carreira.']],
+  orc:['Orçamento',true,'Se não enviar ou exceder',['Proposta fora do prazo: o Executivo usa a lei orçamentária vigente.','Proposta fora da LDO: o Executivo faz os ajustes necessários.','Despesas que ultrapassem a LDO exigem créditos suplementares ou especiais.']],
+  fun:['Funções (art. 129)',true,'Rol não exaustivo',['Ação penal pública, privativamente; inquérito civil e ação civil pública.','Ação de inconstitucionalidade e representação interventiva; defesa judicial das populações indígenas.','Notificações e requisições; controle externo da atividade policial (lei complementar); requisitar diligências e inquérito.']],
+  acp:['Ação civil pública',true,'Legitimidade',['Protege patrimônio público e social, meio ambiente e outros interesses difusos e coletivos.','O MP também a propõe para direitos individuais homogêneos e para anular acordo tributário lesivo ao erário.','Não é exclusiva do MP: a Defensoria e outros também a propõem.']],
+  vdd:['O que não pode',false,'Vedações de funções',['É vedada ao MP a representação judicial e a consultoria jurídica de entidades públicas.','As funções do MP só podem ser exercidas por membros da carreira.','O MP não é órgão subordinado a Poder algum.']],
+  inv:['Investigação',true,'Poderes implícitos',['O MP pode investigar, com respeito aos direitos de quem é investigado.','A denúncia pode se basear em peças obtidas pelo próprio MP.','Parâmetros: ADIs 2.943, 3.309 e 3.318.']]};
+  return vzGen('r3','aut',S,'<b>Autonomia</b> e <b>funções</b> do Ministério Público.',['Ação penal pública: <b>privativa</b>.','Controle externo da polícia: <b>lei complementar</b>.','Proposta fora da LDO: <b>Executivo ajusta</b>.']);
+}
+function vzMgv(){
+  const S={vit:['Vitaliciedade',true,'Art. 128, § 5º, I, a',['Adquirida após 2 anos de exercício, concluído o estágio probatório.','Depois, a perda do cargo exige sentença judicial transitada em julgado.','Não existe desde a posse.']],
+  ina:['Inamovibilidade',true,'Art. 128, § 5º, I, b',['Remoção de ofício só por interesse público, por maioria absoluta do órgão colegiado, com ampla defesa.','O CNMP também pode determinar remoção, como sanção.','A garantia é a base do promotor natural.']],
+  irr:['Irredutibilidade',true,'Subsídio',['Protege o valor nominal, e não contra a inflação.','Regime de subsídio, com teto do art. 37, XI.','Gratificação por cargo em comissão é possível, sem acumular.']],
+  ved:['Vedações',true,'Art. 128, § 5º, II',['Honorários, percentagens ou custas; advocacia; sociedade comercial, na forma da lei.','Outra função pública, salvo uma de magistério; atividade político-partidária; auxílios ou contribuições.','Quarentena de saída: 3 anos sem advogar no juízo de que se afastou.']],
+  ing:['Ingresso',false,'Art. 129, § 3º',['Concurso de provas e títulos, com a OAB, e 3 anos de atividade jurídica após a graduação.','A comprovação se dá na inscrição definitiva.','Nomeação pela ordem de classificação.']],
+  adc:['Antes de 1988',false,'ADCT, art. 29, § 3º',['Membros do MPU admitidos antes da Constituição puderam optar pelo regime anterior.','Quem optou pode exercer a advocacia.','No MPE e no MPDFT, a vedação à advocacia já existia.']]};
+  return vzGen('r4','vit',S,'<b>Garantias</b> protegem o membro; <b>vedações</b> protegem a imparcialidade.',['Vitaliciedade: <b>2 anos</b>.','Advocacia: <b>vedada</b>, com quarentena de 3 anos.','Magistério: <b>uma função</b> permitida.']);
+}
+function vzMch(){
+  const S={pgr:['PGR',true,'Chefe do MPU',['Nomeado pelo Presidente, dentre integrantes da carreira do MPU, com mais de 35 anos.','Exige aprovação por maioria absoluta do Senado; mandato de 2 anos, com recondução sem limite.','Pode vir de qualquer ramo do MPU.']],
+  des:['Destituição do PGR',true,'Art. 128, § 2º',['Por iniciativa do Presidente da República.','Exige autorização prévia da maioria absoluta do Senado.','Não é ato livre do Presidente.']],
+  pgj:['PGJ',true,'Chefe dos MPEs e do MPDFT',['Lista tríplice formada pela própria carreira; nomeação pelo Chefe do Poder Executivo.','Mandato de 2 anos, com apenas uma recondução.','O PGJ do DF é nomeado pelo Presidente da República.']],
+  dst:['Destituição do PGJ',false,'Poder Legislativo',['Estados: maioria absoluta da Assembleia Legislativa.','MPDFT: maioria absoluta do Senado.','A nomeação não passa pelo Legislativo; só a destituição.']],
+  mpt:['MP junto aos Tribunais de Contas',false,'MP especial',['Não integra o MPU nem os MPEs; faz parte da estrutura do Tribunal de Contas.','Não tem as atribuições do art. 129.','Lei de organização de iniciativa do próprio Tribunal.']],
+  pgt:['PGT e PGJM',false,'Estatuto do MPU',['Nomeados pelo PGR, de lista tríplice, com mais de 35 anos e 5 de carreira.','Mandato de 2 anos, com uma recondução.','O chefe do MP Eleitoral é o PGR.']]};
+  return vzGen('r5','pgr',S,'Quem <b>chefia</b> cada Ministério Público e como é nomeado.',['PGR: <b>Senado aprova</b>.','PGJ: <b>só lista tríplice</b>.','Recondução: PGR <b>ilimitada</b>, PGJ <b>uma</b>.']);
+}
+function vzCmp(){
+  const S={nat:['Natureza',true,'Controle externo',['Criado pela EC 45/2004, controla a atuação administrativa e financeira do MP e os deveres funcionais dos membros.','Diferente do CNJ, não integra a instituição que fiscaliza.','Sem vagas para o MP junto aos Tribunais de Contas.']],
+  com:['Composição',true,'14 membros',['PGR (presidente); 4 do MPU; 3 dos MPEs; 2 juízes (um do STF, outro do STJ).','2 advogados indicados pelo Conselho Federal da OAB; 2 cidadãos, indicados um pela Câmara e outro pelo Senado.','Nomeados pelo Presidente, após aprovação por maioria absoluta do Senado; mandato de 2 anos, uma recondução.']],
+  cor:['Corregedor nacional',true,'Entre membros do MP',['Escolhido em votação secreta, entre os membros do MP do Conselho, vedada a recondução.','Recebe reclamações, exerce inspeção e correição geral e requisita membros e servidores.','O Presidente do Conselho Federal da OAB oficia junto ao CNMP, sem integrá-lo.']],
+  com2:['Competências',true,'Art. 130-A, § 2º',['Zelar pela autonomia; apreciar a legalidade dos atos administrativos, desconstituindo-os ou revendo-os, de ofício ou por provocação.','Receber reclamações, avocar processos disciplinares e aplicar sanções, inclusive remoção e disponibilidade.','Rever processos disciplinares julgados há menos de um ano; elaborar relatório anual.']],
+  lim:['Limites',false,'Atividade-fim',['A independência funcional impede o CNMP de controlar o mérito da atividade-fim dos membros.','Resolve, porém, conflitos de atribuição entre MPs diversos.','Ações contra o CNMP: STF; seus membros respondem perante o Senado por crime de responsabilidade.']]};
+  return vzGen('r6','nat',S,'O <b>CNMP</b> fiscaliza o MP, mas é <b>externo</b> a ele.',['<b>14</b> membros, presidido pelo <b>PGR</b>.','Revisão disciplinar: <b>menos de 1 ano</b>.','Corregedor: <b>do MP</b>.']);
+}
+function vzAdp(){
+  const S={agu:['AGU',true,'Art. 131',['Representa a União judicial e extrajudicialmente e presta consultoria ao Poder Executivo.','Na dívida ativa tributária, a representação é da PGFN.','Chefe: Advogado-Geral da União, de livre nomeação entre cidadãos com mais de 35 anos, sem sabatina do Senado.']],
+  pge:['Procuradorias dos Estados',true,'Art. 132',['Procuradores dos Estados e do DF representam e assessoram as unidades federadas.','Ingresso por concurso de provas e títulos, com a OAB em todas as fases.','Estabilidade após 3 anos, com avaliação de desempenho após relatório das corregedorias.']],
+  abr:['Abrangência',true,'Quem a PGE atende',['Administração direta, autárquica e fundacional.','Não atende empresas públicas nem sociedades de economia mista.','É inconstitucional criar procuradorias autárquicas paralelas: vale a unicidade da representação.']],
+  aut:['Autonomia',false,'Não tem',['A advocacia pública integra o Executivo e não tem autonomia funcional, administrativa e financeira.','Quem tem autonomia é o MP e a Defensoria Pública.','Procuradorias de Assembleia e de Tribunal de Contas são exceções à unicidade.']],
+  mun:['Municípios',false,'Procuradores municipais',['A advocacia pública é a única função essencial que existe na esfera municipal.','Procuradores municipais integram a advocacia pública.','Não há norma de reprodução obrigatória que force os Municípios a criar procuradorias.']]};
+  return vzGen('r7','agu',S,'A <b>advocacia pública</b> defende os entes e assessora o Executivo.',['AGU: <b>sem Senado</b>.','PGE: estabilidade em <b>3 anos</b>.','<b>Sem autonomia</b>, ao contrário do MP e da DP.']);
+}
+function vzAdv(){
+  const S={ind:['Indispensabilidade',true,'Art. 133',['O advogado é indispensável à administração da justiça.','Não é absoluta: dispensa-se em habeas corpus e em certos casos dos Juizados Especiais.','Trata-se da advocacia privada.']],
+  inv:['Inviolabilidade',true,'Por atos e manifestações',['Inviolável no exercício da profissão, nos limites da lei.','Imunidade material relativa, não absoluta.','Responde por calúnia, desacato e excessos.']],
+  lim:['Limites',false,'Dispensa de advogado',['Habeas corpus dispensa advogado.','Processo administrativo disciplinar sem defesa técnica não ofende diretamente a Constituição.','Autarquia: o procurador do quadro dispensa procuração.']]};
+  return vzGen('r8','ind',S,'A <b>advocacia</b> é indispensável, mas com <b>limites</b>.',['Inviolabilidade: <b>nos limites da lei</b>.','HC: <b>dispensa advogado</b>.','Imunidade: <b>relativa</b>.']);
+}
+function vzDpf(){
+  const S={nat:['Natureza',true,'Art. 134',['Instituição permanente, essencial à função jurisdicional.','Orientação jurídica, promoção dos direitos humanos e defesa judicial e extrajudicial, individual e coletiva, dos necessitados.','Expressão e instrumento do regime democrático.']],
+  pub:['Quem atende',true,'Necessitados',['Pessoas naturais e jurídicas, com ou sem fins lucrativos, que comprovem insuficiência de recursos.','Não exige inscrição do defensor na OAB.','Municípios podem prestar assistência jurídica, sem criar defensoria municipal.']],
+  acp:['Ação civil pública',true,'Legitimidade',['A DP tem legitimidade para ação civil pública sobre direitos difusos e coletivos de pessoas necessitadas, em tese.','Também para mandado de injunção coletivo e habeas corpus coletivo.','Exige pertinência temática com a defesa dos necessitados.']],
+  pri:['Princípios',true,'EC 80/2014',['Unidade, indivisibilidade e independência funcional.','Aplicam-se à DP as regras do art. 93 (ingresso, promoção, distribuição de processos).','A DP tem inamovibilidade e subsídio, mas não vitaliciedade.']],
+  mpo:['Funções do MP, não da DP',false,'Para não confundir',['Zelar pelo respeito dos Poderes aos direitos constitucionais: MP.','Defender indígenas e exercer controle externo da polícia: MP.','Ação de inconstitucionalidade para intervenção: MP.']],
+  trg:['Transgênero',false,'Direito à identidade',['A DP pode representar o hipossuficiente que pede a alteração de prenome e gênero.','O STF reconhece o direito a alterar prenome e gênero, por via judicial ou administrativa.','A pretensão se funda na igualdade e no livre desenvolvimento da personalidade.']]};
+  return vzGen('r9','nat',S,'O que a <b>Defensoria Pública</b> faz e quem ela atende.',['Atende <b>pessoas jurídicas</b> pobres também.','<b>Sem vitaliciedade</b>.','Não é do Executivo.']);
+}
+function vzDpa(){
+  const S={aut:['Autonomia',true,'Art. 134, § 2º',['Autonomia funcional e administrativa e iniciativa da proposta orçamentária, dentro da LDO.','Não se vincula ao Poder Executivo nem a Secretaria de Estado.','É inconstitucional dar ao Defensor Público-Geral status de Secretário de Estado.']],
+  ini:['Iniciativa de lei',true,'Cargos e carreira',['A iniciativa de lei sobre cargos, política remuneratória e planos de carreira da DP é privativa do Defensor Público-Geral.','O Governador não tem iniciativa sobre isso.','Vale para número de membros, órgãos e organização.']],
+  rep:['Duodécimos',true,'Repasse',['O Governador deve repassar até o dia 20 de cada mês os duodécimos da DP, conforme a LDO.','O Executivo é só arrecadador desses recursos, sem discricionariedade.','Vale também para créditos adicionais.']],
+  ved:['Vedações',true,'Art. 134, § 1º',['Vedado exercer a advocacia fora das atribuições institucionais, mesmo nas férias.','Garantia de inamovibilidade, subsídio e ingresso por concurso.','Lei que autorize a advocacia fora das atribuições é inconstitucional.']],
+  req:['Requisição',false,'Prerrogativa',['A DP pode requisitar de qualquer autoridade certidões, perícias, documentos e informações.','O STF reconhece a prerrogativa mesmo sem previsão constitucional expressa.','Evita processos judiciais desnecessários.']],
+  hon:['Honorários e prerrogativas',false,'STF',['A DP recebe honorários sucumbenciais mesmo contra o ente que integra; o valor vai ao aparelhamento, sem rateio entre membros.','A DPU pode defender em juízo suas prerrogativas, sem a AGU.','Não cabe ao Estado atribuir à DP a defesa de servidores públicos processados.']]};
+  return vzGen('r0','aut',S,'A <b>autonomia</b> da Defensoria, em orçamento, carreira e prerrogativas.',['Iniciativa de lei: <b>Defensor Público-Geral</b>.','Duodécimo: <b>até o dia 20</b>.','Advocacia privada: <b>vedada</b>.']);
+}
+Object.assign(VZ_DEF,{mps:{t:'Ministério Público: natureza e estrutura',f:vzMps,d:{r1:'nat'}},
+mpp:{t:'Princípios institucionais do MP',f:vzMpp,d:{r2:'uni'}},
+mfn:{t:'Autonomia e funções do MP',f:vzMfn,d:{r3:'aut'}},
+mgv:{t:'Garantias e vedações dos membros do MP',f:vzMgv,d:{r4:'vit'}},
+mch:{t:'Chefia do Ministério Público',f:vzMch,d:{r5:'pgr'}},
+cmp:{t:'Conselho Nacional do Ministério Público',f:vzCmp,d:{r6:'nat'}},
+adp:{t:'Advocacia Pública',f:vzAdp,d:{r7:'agu'}},
+adv:{t:'Advocacia',f:vzAdv,d:{r8:'ind'}},
+dpf:{t:'Defensoria Pública: natureza e funções',f:vzDpf,d:{r9:'nat'}},
+dpa:{t:'Defensoria Pública: autonomia e prerrogativas',f:vzDpa,d:{r0:'aut'}}});
+
 function vzPaint(){const el=$('#vz');if(!el||!VZ.k)return;const d=VZ_DEF[VZ.k];el.innerHTML=(VZ.quiz==='1'&&VZ.k==='card')?vzQuiz():d.f();}
 ACT.viz=b=>{const k=b.dataset.t,d=VZ_DEF[k];if(!d)return;Object.keys(VZ).forEach(x=>delete VZ[x]);Object.assign(VZ,d.d,{k});sheet(d.t,'<div id="vz" class="vz"></div>',()=>{},{save:'Fechar',noSave:true,nofocus:true});vzPaint()};
 ACT.vzset=b=>{VZ[b.dataset.k]=b.dataset.v;VZ.last=b.dataset.k;vzPaint()};
