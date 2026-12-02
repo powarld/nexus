@@ -2807,6 +2807,99 @@ jrv:{t:"Recursos e revisão",f:vzJrv,d:{j7:'cab'}},
 jcg:{t:"Competência e delegação",f:vzJcg,d:{j8:'reg'}},
 jat:{t:"Autotutela e decadência",f:vzJat,d:{j9:'aut'}}});
 
+/* ---------- Direito Administrativo (PMDF) aula 04: Atos administrativos ---------- */
+function vzKco(){
+  const S={def:["Conceito",true,"Declaração unilateral",["Manifestação unilateral da Administração ou de quem exerça prerrogativas públicas.", "Efeitos jurídicos imediatos e finalidade de interesse público.", "Regime de direito público; contrato é bilateral e não é ato."]],
+  aut:["Autores",true,"Definições nominais",["Meirelles: fim imediato de adquirir, resguardar, transferir, modificar, extinguir e declarar direitos.", "Di Pietro: efeitos imediatos, regime de direito público e controle judicial.", "Bandeira de Mello: prerrogativas públicas, complementar à lei, controle de legitimidade."]],
+  ele:["Elementos do conceito",true,"Sete traços",["Unilateral, vontade da Administração em sentido amplo e efeitos diretos.", "Legislativo e Judiciário também praticam na função administrativa.", "Finalidade pública e controle judicial, exceto o mérito."]],
+  ada:["Ato da Administração",true,"Gênero e espécie",["Ato da Administração é o gênero; ato administrativo, a espécie.", "Di Pietro: atos de direito privado, materiais, políticos, normativos, contratos.", "Inverter gênero e espécie torna a assertiva errada."]],
+  fat:["Fato e silêncio",false,"Sem vontade",["Fato administrativo: atividade material, sem presunção de legitimidade, sem anulação ou revogação.", "Silêncio: em regra fato jurídico administrativo; efeito depende da lei.", "No discricionário, o juiz exige decisão motivada, sem substituir o administrador."]]};
+  return vzGen('k1','def',S,"O que é <b>ato administrativo</b> e o que fica de fora.",["Ato: <b>unilateral</b>, fim público.", "Fato: <b>atividade material</b>, sem vontade.", "Mérito não é controlado pelo Judiciário."]);
+}
+function vzKat(){
+  const S={pre:["Presunção",true,"Legitimidade e veracidade",["Ato conforme a lei e fatos alegados verdadeiros.", "Presunção relativa (iuris tantum), com inversão do ônus da prova.", "Produz efeitos até ser invalidado; no PAD, a Administração prova a infração."]],
+  imp:["Imperatividade",true,"Poder extroverso",["Impõe obrigações a terceiros independentemente de concordância.", "Presente nos atos que impõem obrigação ou restrição.", "Ausente nos atos negociais e nos enunciativos."]],
+  aex:["Autoexecutoriedade",true,"Sem ordem judicial",["Execução imediata e direta, inclusive com força.", "Só com previsão legal ou urgência; não afasta o controle judicial.", "Não há em multas de polícia, desapropriação nem contra patrimônio financeiro."]],
+  exi:["Exigibilidade e executoriedade",true,"Bandeira de Mello",["Exigibilidade: coação por meios indiretos.", "Executoriedade: meios diretos, uso da força.", "Executoriedade é sinônimo de autoexecutoriedade."]],
+  tip:["Tipicidade",false,"Figuras previstas em lei",["Ato deve corresponder a figuras previamente definidas em lei.", "Só nos atos unilaterais.", "Contratos inominados são possíveis."]]};
+  return vzGen('k2','pre',S,"Os atributos do <b>PATI</b> e o que cada um permite.",["Presunção e tipicidade: <b>todos</b> os atos.", "Imperatividade: <b>impõe</b> obrigação.", "Autoexecutoriedade: <b>executa</b> sem juiz."]);
+}
+function vzKcp(){
+  const S={ele:["Elementos",true,"ComFiForMOb",["Competência, finalidade, forma, motivo e objeto.", "Acidentais (TeCoM): termo, condição e modo ou encargo, só em atos discricionários.", "Vício em elemento torna o ato inválido, em regra anulável."]],
+  cmp:["Competência",true,"Poder-dever",["Conferida por lei; sempre vinculada.", "Irrenunciável, intransferível, imodificável e imprescritível.", "Inderrogável e improrrogável (Carvalho Filho)."]],
+  del:["Delegação",true,"Lei 9.784, arts. 12 a 14",["Transfere a execução; titularidade fica com o delegante.", "Revogável a qualquer tempo; ato considerado do delegado.", "Súmula 510 STF: mandado de segurança contra o delegado."]],
+  ved:["Vedações",true,"CENORA",["Competência exclusiva, atos normativos e recursos administrativos.", "Exceção: CF, art. 84, parágrafo único.", "Delegação pode ser a subordinado ou não (horizontal depende de concordância)."]],
+  avo:["Avocação",false,"Só hierárquica",["Chamar para si função de subordinado.", "Excepcional, por motivos relevantes justificados, temporária.", "Não cabe em competência exclusiva do subordinado."]]};
+  return vzGen('k3','ele',S,"Os cinco <b>elementos</b> do ato e a <b>competência</b>.",["<b>ComFiForMOb</b>.", "Competência: <b>irrenunciável</b>.", "Delegação: <b>execução</b>."]);
+}
+function vzKmo(){
+  const S={fin:["Finalidade",true,"Geral e específica",["Interesse público (geral, invariável).", "Específica: a eleita pela lei para aquele ato.", "Vício: desvio de finalidade."]],
+  for:["Forma",true,"Exteriorização",["Meio de exteriorização e formalidades de formação da vontade.", "Formalismo moderado (Lei 9.784, art. 22); solenidade como regra.", "Contrato verbal é nulo, salvo pequenas compras."]],
+  mot:["Motivo e móvel",true,"Fato e intenção",["Motivo: situação objetiva de fato e de direito.", "Móvel: intenção subjetiva, só importa no discricionário.", "Motivação: demonstração dos motivos, por escrito."]],
+  mdt:["Motivos determinantes",true,"Validade vinculada",["Motivado o ato, a validade vincula-se à veracidade dos motivos.", "Vale para atos vinculados e discricionários.", "Exemplo: exonera comissionado por excesso de despesa e nomeia outro no dia seguinte."]],
+  obj:["Objeto",false,"Efeito imediato",["Efeito jurídico imediato; deve ser lícito, possível, certo e moral.", "Termo: futuro e certo; condição: futuro e incerto; encargo: ônus.", "Acidentais só em atos discricionários."]]};
+  return vzGen('k4','fin',S,"Como cada elemento funciona e o que a <b>motivação</b> exige.",["Finalidade e forma: <b>vinculadas</b>.", "Motivo falso: <b>vício de motivo</b>.", "Sem motivação obrigatória: <b>vício de forma</b>."]);
+}
+function vzKvi(){
+  const S={cmp:["Vício de competência",true,"Excesso, fato, usurpação",["Excesso de poder: agente competente que extrapola; regra, sanável.", "Função de fato: ato válido perante terceiros de boa-fé.", "Usurpação (CP, art. 328): ato inexistente."]],
+  inc:["Impedimento e suspeição",true,"Incapacidade",["Impedimento: objetivo, presunção absoluta, deve declarar-se.", "Suspeição: subjetiva, presunção relativa, arguível.", "Di Pietro: ambos convalidáveis."]],
+  fim:["Vício de finalidade",true,"Desvio de poder",["Fim distinto do interesse público, ou público diverso do específico.", "Agente competente; exemplo: remover para punir.", "Insanável: ato nulo."]],
+  fmo:["Forma, motivo e objeto",true,"Demais vícios",["Forma: rito descumprido; sanável se não essencial.", "Motivo: falso, inexistente ou inadequado; objeto: ilícito, impossível, imoral, incerto.", "Motivo e objeto: insanáveis."]],
+  mer:["Mérito e controle",false,"Legalidade apenas",["Mérito: conveniência e oportunidade, só nos discricionários.", "Judiciário anula; não revoga.", "Razoabilidade e proporcionalidade limitam o ato; não são controle de mérito."]]};
+  return vzGen('k5','cmp',S,"Os <b>vícios</b> de cada elemento e o limite do controle judicial.",["Sanáveis: <b>competência e forma</b>.", "Insanáveis: finalidade, motivo e objeto.", "Judiciário <b>não revoga</b>."]);
+}
+function vzKcl(){
+  const S={des:["Destinatários e estrutura",true,"Geral e individual",["Gerais ou normativos: destinatários indeterminados.", "Individuais: certos ou determináveis.", "Concretos se esgotam; abstratos valem para situações reiteradas."]],
+  amb:["Âmbito e prerrogativas",true,"Interno, externo",["Internos: efeitos na Administração; externos: publicação oficial obrigatória.", "Império: coercitivo; gestão: horizontalidade; expediente: andamento sem decisão.", "Liberdade: vinculados e discricionários."]],
+  von:["Formação da vontade",true,"Simples, complexo, composto",["Simples: um órgão, unipessoal ou colegiado.", "Complexo: vários órgãos, um só ato.", "Composto: dois atos, principal e acessório."]],
+  apo:["Aposentadoria e TCU",true,"Ato complexo",["Para o STF é complexo; perfaz-se com o registro (CF, art. 71, III).", "SV 3: contraditório, exceto na concessão inicial.", "Tema 445: 5 anos para o TCU e 5 anos para anular após o registro."]],
+  efi:["Efeitos, eficácia e exequibilidade",false,"Três eixos",["Efeitos: constitutivo, declaratório, enunciativo.", "Eficácia: válido, nulo, anulável, inexistente.", "Exequibilidade: perfeito, eficaz, pendente, exaurido."]]};
+  return vzGen('k6','des',S,"Os <b>critérios</b> de classificação e as categorias mais cobradas.",["Colegiado: ato <b>simples</b>.", "Aposentadoria: <b>complexo</b> (STF).", "Perfeito não é <b>válido</b>."]);
+}
+function vzKes(){
+  const S={nor:["Normativos",true,"Gerais e abstratos",["Decretos, regulamentos, resoluções, regimentos, instruções normativas, deliberações.", "Subordinados à lei; não inovam.", "Decreto autônomo: sem aumento de despesa nem criação de órgãos (CF, art. 84, VI)."]],
+  ord:["Ordinatórios",true,"Organização interna",["Fundamento: poder hierárquico; alcance interno.", "Portaria, circular, ordem de serviço, aviso, ofício, despacho.", "Não criam direitos para particulares."]],
+  enu:["Enunciativos",true,"CAPA",["Certidões, atestados, pareceres, apostilas.", "Sem efeitos imediatos nem manifestação de vontade.", "Parecer: facultativo, obrigatório ou vinculante."]],
+  neg:["Negociais",true,"Consentimento",["Licença: vinculada e definitiva.", "Autorização: discricionária e precária; permissão: discricionária, interesse público.", "Homologação: vinculada; visto: ciência formal; aprovação: discricionária."]],
+  pun:["Punitivos",false,"Sanção",["Sanções internas (advertência, suspensão, demissão) e externas (multa de polícia).", "Poder disciplinar e poder de polícia.", "Exigem contraditório, ampla defesa e proporcionalidade."]]};
+  return vzGen('k7','nor',S,"As cinco famílias de atos e seus exemplos.",["Ordinatórios: poder <b>hierárquico</b>.", "Enunciativos: <b>CAPA</b>.", "Licença vinculada; autorização discricionária."]);
+}
+function vzKan(){
+  const S={ext:["Formas de extinção",true,"Retirada",["Cumprimento dos efeitos, subjetiva, objetiva, renúncia e retirada.", "Retirada: caducidade, contraposição, cassação, anulação, revogação.", "Cassação: descumprimento; caducidade: lei nova."]],
+  aut:["Autotutela",true,"Súmulas 473 e 346",["Anula os ilegais e revoga os inconvenientes, respeitados direitos adquiridos.", "Autoexecutória; exige contraditório quando atinge direito.", "LINDB, arts. 21 e 24: consequências e segurança jurídica."]],
+  anu:["Anulação",true,"Ato ilegal",["Desfaz ato ilegal, com efeitos ex tunc.", "Administração ou Judiciário (este só se provocado).", "Preservam-se efeitos para terceiros de boa-fé."]],
+  dec:["Decadência",true,"Lei 9.784, art. 54",["5 anos da prática, salvo má-fé.", "Efeitos patrimoniais contínuos: do primeiro pagamento.", "Sem prazo: atos desfavoráveis, má-fé e flagrante inconstitucionalidade."]],
+  efe:["Efeitos",false,"Próprios e impróprios",["Típicos ou próprios, atípicos (prodrômicos e reflexos) e impróprios.", "Desfazimento atinge os efeitos próprios.", "Súmula 633 STJ: Lei 9.784 aplica-se subsidiariamente a estados e municípios."]]};
+  return vzGen('k8','ext',S,"Como o ato se extingue e o <b>prazo</b> para anular.",["Anulação: <b>ex tunc</b>.", "Decadência: <b>5 anos</b>.", "Autotutela: <b>Súmula 473</b>."]);
+}
+function vzKrv(){
+  const S={con:["Conceito",true,"Mérito",["Supressão de ato válido por interesse público superveniente.", "Conveniência e oportunidade; só a Administração.", "Efeitos ex nunc."]],
+  obj:["Objeto",true,"Válido e eficaz",["Ato válido, eficaz e discricionário.", "Nunca ato exaurido.", "Revogar ato ilegal está errado: o caso é anulação."]],
+  lim:["Limites",true,"Sete hipóteses",["Inválidos, vinculados, exauridos, competência exaurida.", "Meros atos administrativos, atos de procedimento e direito adquirido.", "Exceção do STJ: licença para construir com obra não iniciada."]],
+  lic:["Na licitação",true,"Justificativa",["Desistir do certame por oportunidade é revogação.", "Exige justificativa dos motivos.", "Após homologação ou adjudicação, exige contraditório."]],
+  abr:["Ab-rogação e derrogação",false,"Total e parcial",["Ab-rogação: revogação total; derrogação: parcial.", "Atinge só os efeitos próprios.", "Efeitos impróprios permanecem, como o dever de indenizar."]]};
+  return vzGen('k9','con',S,"O que se pode <b>revogar</b>, por quem e com que efeitos.",["Ato <b>válido</b> e discricionário.", "Efeitos <b>ex nunc</b>.", "Ab-rogação total; derrogação parcial."]);
+}
+function vzKcv(){
+  const S={teo:["Teoria dualista",true,"Nulo e anulável",["Monista: válido ou nulo.", "Dualista (adotada): nulos e anuláveis.", "Convalidação corrige o vício e mantém o ato."]],
+  con:["Condições",true,"Lei 9.784, art. 55",["Vício sanável, sem lesão ao interesse público, sem prejuízo a terceiros.", "Feita pela própria Administração; efeitos ex tunc.", "Vale para atos vinculados e discricionários."]],
+  san:["O que se convalida",true,"FoCo",["Forma e competência (competência não exclusiva).", "Forma não essencial.", "Finalidade, motivo e objeto: insanáveis."]],
+  esp:["Espécies",true,"Carvalho Filho",["Ratificação: forma e competência, por autoridade competente.", "Reforma: retira a parte inválida e mantém a válida.", "Conversão: retira a inválida e a substitui por nova parte válida."]],
+  cnf:["Confirmação",false,"Mantém o vício",["A Administração não anula nem corrige o vício.", "Segurança jurídica e boa-fé, sem prejuízo a terceiros.", "Decadência é convalidação involuntária pelo decurso do tempo."]]};
+  return vzGen('k0','teo',S,"Como <b>corrigir</b> o vício sanável e manter o ato.",["Sanáveis: <b>forma e competência</b>.", "Efeitos <b>ex tunc</b>.", "Confirmação mantém o vício."]);
+}
+Object.assign(VZ_DEF,{
+kco:{t:"Conceito de ato administrativo",f:vzKco,d:{k1:'def'}},
+kat:{t:"Atributos dos atos administrativos",f:vzKat,d:{k2:'pre'}},
+kcp:{t:"Elementos e competência",f:vzKcp,d:{k3:'ele'}},
+kmo:{t:"Finalidade, forma, motivo e objeto",f:vzKmo,d:{k4:'fin'}},
+kvi:{t:"Vícios e mérito",f:vzKvi,d:{k5:'cmp'}},
+kcl:{t:"Classificação dos atos",f:vzKcl,d:{k6:'des'}},
+kes:{t:"Espécies de atos",f:vzKes,d:{k7:'nor'}},
+kan:{t:"Extinção, anulação e decadência",f:vzKan,d:{k8:'ext'}},
+krv:{t:"Revogação",f:vzKrv,d:{k9:'con'}},
+kcv:{t:"Convalidação",f:vzKcv,d:{k0:'teo'}}});
+
 function vzPaint(){const el=$('#vz');if(!el||!VZ.k)return;const d=VZ_DEF[VZ.k];el.innerHTML=(VZ.quiz==='1'&&VZ.k==='card')?vzQuiz():d.f();}
 ACT.viz=b=>{const k=b.dataset.t,d=VZ_DEF[k];if(!d)return;Object.keys(VZ).forEach(x=>delete VZ[x]);Object.assign(VZ,d.d,{k});sheet(d.t,'<div id="vz" class="vz"></div>',()=>{},{save:'Fechar',noSave:true,nofocus:true});vzPaint()};
 ACT.vzset=b=>{VZ[b.dataset.k]=b.dataset.v;VZ.last=b.dataset.k;vzPaint()};
