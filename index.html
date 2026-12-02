@@ -3244,6 +3244,99 @@ qgr:{t:"Greve e acumulação",f:vzQgr,d:{e6:'gre'}},
 qre:{t:"Remuneração e teto",f:vzQre,d:{e7:'fix'}},
 qes:{t:"Estabilidade e responsabilidade",f:vzQes,d:{e8:'aqu'}}});
 
+/* ---------- Direito Administrativo (PMDF) aula 06: Licitações, contratação direta e procedimentos auxiliares ---------- */
+function vzNcd(){
+  const S={reg:["A regra",true,"Licitar",["A regra é licitar; contratação direta é a que dispensa a licitação.", "São duas espécies: inexigibilidade e dispensa.", "Mesmo sem licitação, há processo administrativo."]],
+  ine:["Inexigibilidade",true,"Competição inviável",["Não é possível competir; a licitação seria inútil.", "Rol exemplificativo: o art. 74 diz \"em especial\".", "Outras hipóteses cabem se houver inviabilidade."]],
+  dsp:["Dispensável",true,"Art. 75",["O legislador autoriza não licitar; a decisão é discricionária.", "Rol taxativo: valor, objeto, situação e pessoa.", "É possível licitar, mas a lei retira a obrigação."]],
+  dds:["Dispensada",true,"Art. 76",["O legislador determina não licitar; a decisão é vinculada.", "Só alienação de bens móveis ou imóveis.", "Rol taxativo."]],
+  pro:["Processo e responsabilidade",false,"Arts. 72 e 73",["Instrução: demanda, razão da escolha, justificativa de preço e autorização da autoridade.", "Ato ou extrato divulgado em sítio eletrônico oficial.", "Dolo, fraude ou erro grosseiro: responsabilidade solidária pelo dano."]]};
+  return vzGen('g1','reg',S,"A regra é <b>licitar</b>. Veja as <b>espécies</b> de contratação sem licitação e o que a lei exige.",["Inexigibilidade: <b>competição inviável</b>.", "Dispensável: <b>discricionária</b>; dispensada: <b>vinculada</b>.", "Sempre há <b>processo</b> administrativo."]);
+}
+function vzNin(){
+  const S={for:["Fornecedor exclusivo",true,"Inciso I",["Materiais, equipamentos, gêneros ou serviços só fornecidos por produtor, empresa ou representante exclusivos.", "Prova: atestado, contrato, declaração do fabricante ou outro documento idôneo; vedada preferência por marca.", "Um único interessado na licitação não é fornecedor exclusivo."]],
+  art:["Artista consagrado",true,"Inciso II",["Profissional de qualquer setor artístico, consagrado pela crítica especializada ou pela opinião pública.", "Contratado diretamente ou por empresário exclusivo.", "Exclusividade permanente e contínua, no País ou em Estado; não vale a restrita a evento ou local."]],
+  ste:["Serviço técnico especializado",true,"Inciso III",["Natureza predominantemente intelectual e notória especialização, cumulativos.", "Vedada para publicidade e divulgação; vedada subcontratação.", "Sem notória especialização, licita-se; pregão nunca."]],
+  cre:["Credenciamento",true,"Inciso IV",["Objetos que devam ou possam ser contratados por credenciamento.", "Contratos paralelos e não excludentes, sem disputa.", "Todos os que preenchem os requisitos são credenciados."]],
+  imo:["Imóvel",false,"Inciso V",["Compra ou locação de imóvel cujas instalações e localização tornem necessária a escolha.", "Exige avaliação prévia, certificação de inexistência de imóvel público vago e justificativas.", "Na Lei 8.666 era dispensa; agora é inexigibilidade."]]};
+  return vzGen('g2','for',S,"As <b>cinco hipóteses</b> do art. 74: escolha uma para ver os requisitos.",["Fornecedor exclusivo, artista, serviço técnico, credenciamento e imóvel.", "Serviço técnico: <b>os dois requisitos juntos</b>.", "Publicidade e divulgação <b>não</b> cabem."]);
+}
+function vzNdv(){
+  const S={val:["Valor",true,"Art. 75, I e II",["Inferior a R$ 100 mil: obras, serviços de engenharia e manutenção de veículos.", "Inferior a R$ 50 mil: outros serviços e compras.", "Soma por exercício, unidade gestora e objetos de mesma natureza."]],
+  dob:["Dobro e exceções",true,"§§ 2º a 7º",["Dobro para consórcio público e agência executiva.", "Manutenção de veículos até R$ 8 mil: sem somatório anual.", "Aviso em sítio oficial por 3 dias úteis e cartão de pagamento são preferenciais."]],
+  des:["Deserta e fracassada",true,"Inciso III",["Deserta: sem interessados. Fracassada: todos desclassificados ou inabilitados.", "Licitação realizada há menos de 1 ano, com as mesmas condições do edital.", "Vale também para preços superiores aos de mercado."]],
+  eme:["Emergência ou calamidade",true,"Inciso VIII",["Urgência com risco de prejuízo ou de comprometer a continuidade do serviço.", "Só os bens necessários e obras ou serviços concluíveis em até 1 ano.", "Vedadas prorrogação e recontratação da mesma empresa; ADI 6890 limita a vedação à mesma emergência."]],
+  sit:["Situações graves",false,"VI, VII e X",["Segurança nacional: casos fixados pelo Ministro da Defesa.", "Guerra, estado de defesa, estado de sítio, intervenção federal ou grave perturbação da ordem.", "Intervenção da União no domínio econômico, para regular preços ou normalizar o abastecimento."]]};
+  return vzGen('g3','val',S,"Veja as hipóteses de <b>licitação dispensável</b> ligadas a valor e a situação.",["<b>R$ 100 mil</b> para obras, engenharia e veículos; <b>R$ 50 mil</b> para o resto.", "Deserta e emergência: <b>1 ano</b>.", "Segurança nacional: <b>Ministro da Defesa</b>."]);
+}
+function vzNdo(){
+  const S={ob1:["Objeto: tecnologia",true,"Art. 75, IV, a-d",["Peças do fornecedor original durante a garantia técnica, se a exclusividade for indispensável.", "Acordo internacional aprovado pelo Congresso, com condições manifestamente vantajosas.", "Pesquisa e desenvolvimento (obras e engenharia até R$ 300 mil) e transferência de tecnologia por ICT pública ou agência de fomento."]],
+  ob2:["Objeto: defesa e perecíveis",true,"Art. 75, IV, e-i",["Hortifrutigranjeiros e pães, pelo tempo do processo licitatório, a preço do dia.", "Alta complexidade tecnológica e defesa nacional, cumulativos.", "Forças Armadas: padronização logística, operações de paz e efetivos em estada eventual; sem material de uso pessoal ou administrativo."]],
+  ob3:["Objeto: social e saúde",true,"IV, j-m, V, XII e XVI",["Resíduos recicláveis por associações de catadores de baixa renda.", "Aquisição ou restauração de obras de arte com autenticidade certificada; rastreamento para provas, com sigilo.", "Medicamentos para doenças raras definidas pelo Ministério da Saúde; inovação e produtos estratégicos do SUS."]],
+  pes:["Pessoa",true,"IX, XI, XIII a XV, XVII e XVIII",["Órgão criado para o fim específico (IX), contrato de programa (XI) e comissão de avaliação técnica (XIII).", "Associação de pessoas com deficiência, sem fins lucrativos, só serviços (XIV).", "Instituições de apoio à pesquisa e à recuperação do preso (XV), cisternas (XVII) e Cozinha Solidária (XVIII)."]],
+  mud:["Mudanças da Lei 8.666",false,"Saiu da dispensa",["Remanescente de obra: não é mais dispensa; permanece no art. 90, § 7º.", "Imóvel pelas características e localização: agora é inexigibilidade (art. 74, V).", "Organizações sociais: parceria, e não contrato; ADI 1921."]]};
+  return vzGen('g4','ob1',S,"Hipóteses do art. 75 em razão do <b>objeto</b> e da <b>pessoa</b>, e o que mudou na Lei 8.666.",["Obra de arte: comprar é <b>só dispensa</b>.", "Associação de pessoas com deficiência: <b>sem fins lucrativos</b>.", "Remanescente de obra <b>não é mais dispensa</b>."]);
+}
+function vzNal(){
+  const S={con:["Alienação",true,"Art. 76",["Transferir propriedade: venda, permuta ou doação.", "Exige interesse público justificado e avaliação.", "Vale para a direta, autárquica e fundacional; estatais seguem a Lei 13.303."]],
+  lei:["Leilão",true,"Modalidade única",["Leilão para qualquer bem, de qualquer valor, pelo maior lance.", "Imóveis: autorização legislativa, em regra; móveis: sem autorização.", "Imóvel por decisão judicial ou dação em pagamento: sem autorização, mas com avaliação e leilão."]],
+  imo:["Imóveis: dispensada",true,"Art. 76, I",["Dação em pagamento; doação ou venda a outro órgão da Administração de qualquer esfera.", "Permuta com diferença de até metade do valor ofertado pela União; investidura.", "Programas de habitação e regularização fundiária de interesse social."]],
+  mov:["Móveis: dispensada",true,"Art. 76, II",["Doação para fins de interesse social, após avaliação de oportunidade e conveniência.", "Permuta entre órgãos; venda de ações e de títulos.", "Bens produzidos pela Administração e materiais sem utilização previsível."]],
+  enc:["Encargo e preferência",false,"Arts. 76, § 2º e 77",["Doação com encargo é licitada, com prazo e cláusula de reversão, sob pena de nulidade.", "Doação a outro órgão: o imóvel reverte ao doador se cessarem as razões.", "Preferência ao licitante que comprove a ocupação do imóvel."]]};
+  return vzGen('g5','con',S,"Como <b>alienar</b> bens públicos e quando a licitação é <b>dispensada</b>.",["Regra: <b>leilão</b>, pelo maior lance.", "Móveis: <b>sem autorização legislativa</b>.", "Licitação dispensada: só <b>alienação</b>."]);
+}
+function vzNfp(){
+  const S={fas:["Fases",true,"Art. 17",["Preparatória; divulgação do edital; propostas e lances; julgamento; habilitação; recursal; homologação.", "Julgamento antes da habilitação é a regra.", "Habilitação pode vir antes, por ato motivado e com previsão no edital."]],
+  pre:["Fase preparatória",true,"Art. 18",["Antiga fase interna: atos anteriores à divulgação do edital.", "Descrição da necessidade (ETP), objeto, orçamento estimado, edital, minuta de contrato e análise de riscos.", "Compatível com o plano de contratações anual, se houver, e com as leis orçamentárias."]],
+  lux:["Luxo e participação",true,"Arts. 20 e 21",["Itens de consumo de qualidade comum; vedados artigos de luxo.", "Audiência pública: discricionária, com 8 dias úteis de antecedência.", "Consulta pública: documental e sem prazo mínimo fixado em lei."]],
+  val:["Valor e sigilo",true,"Arts. 23 e 24",["Valor estimado compatível com o mercado; não define mais a modalidade.", "Bens e serviços: parâmetros sem ordem; obras: Sicro ou Sinapi primeiro.", "Orçamento sigiloso se justificado, nunca perante o controle; no maior desconto, o preço consta do edital."]],
+  par:["Parecer jurídico",false,"Art. 53",["Controle prévio de legalidade ao fim da fase preparatória.", "Abrange contratações diretas, convênios e termos aditivos.", "Dispensa por ato da autoridade jurídica máxima, em casos de baixo valor ou minutas padronizadas."]]};
+  return vzGen('g6','fas',S,"As <b>fases</b> da licitação e os atos da <b>fase preparatória</b>.",["<b>Julgamento antes da habilitação</b>, em regra.", "Orçamento sigiloso: <b>não vale para o controle</b>.", "Audiência pública: <b>discricionária</b>, 8 dias úteis."]);
+}
+function vzNpz(){
+  const S={edi:["Edital",true,"Art. 25",["Define as regras e dá publicidade; minutas padronizadas sempre que possível.", "Pode prever licenciamento ambiental e desapropriação a cargo do contratado.", "Mão de obra mínima: mulheres vítimas de violência doméstica e egressos do sistema prisional."]],
+  rea:["Reajuste e repactuação",true,"Art. 25",["Índice de reajuste obrigatório no edital, com data-base no orçamento estimado.", "Sem dedicação exclusiva de mão de obra: reajuste em sentido estrito.", "Com dedicação exclusiva: repactuação, com demonstração analítica dos custos."]],
+  mar:["Margem de preferência",true,"Arts. 26 e 27",["Até 10% para bens manufaturados e serviços nacionais e para reciclados.", "Até 20% para bens e serviços nacionais com desenvolvimento e inovação tecnológica.", "Mercosul só com reciprocidade; divulgação anual das empresas favorecidas."]],
+  pra:["Publicidade e prazos",true,"Arts. 54 e 55",["PNCP e Diário Oficial são obrigatórios; sítio do ente é facultativo.", "Bens: 8 dias úteis (menor preço ou maior desconto) ou 15 nos demais casos; serviços comuns e obras: 10.", "Leilão 15; técnica e preço 35; integrada 60."]],
+  dis:["Disputa e garantia",false,"Arts. 56 a 58",["Aberto ou fechado; fechado isolado é vedado em menor preço e maior desconto.", "Aberto é vedado em técnica e preço; reinício se a diferença for de 5%.", "Garantia de proposta: até 1% do valor estimado, devolvida em 10 dias úteis."]]};
+  return vzGen('g7','edi',S,"Regras do <b>edital</b>, dos <b>prazos mínimos</b>, dos <b>modos de disputa</b> e da <b>garantia</b>.",["Margem de preferência: <b>10%</b> e <b>20%</b>.", "Garantia de proposta: até <b>1%</b>.", "Prazos são <b>mínimos</b> e em <b>dias úteis</b>."]);
+}
+function vzNjh(){
+  const S={jul:["Julgamento",true,"Art. 59",["Desclassifica vício insanável, proposta fora do edital e preço inexequível ou acima do orçado.", "Engenharia: inexequível abaixo de 75% do orçado; abaixo de 85%, garantia adicional.", "Amostra, prova de conceito e exame de conformidade do provisoriamente vencedor, se previstos."]],
+  dem:["Desempate e negociação",true,"Arts. 60 e 61",["Desempate: disputa final, desempenho contratual, equidade de gênero e programa de integridade.", "Depois, preferência sucessiva; não há sorteio.", "Negociação com o primeiro; se ainda acima do máximo, com os demais na ordem."]],
+  hab:["Habilitação",true,"Arts. 62 a 69",["Jurídica, técnica, fiscal, social e trabalhista e econômico-financeira.", "Em regra, só o vencedor apresenta documentos; regularidade fiscal sempre após o julgamento.", "Capital mínimo de até 10% do valor estimado nas compras para entrega futura e em obras e serviços."]],
+  enc:["Revogação e anulação",true,"Art. 71",["Autoridade superior: saneamento, revogação, anulação, adjudicação e homologação.", "Revogação: conveniência, fato superveniente comprovado, sempre total.", "Anulação: ilegalidade insanável, de ofício ou por provocação."]],
+  ado:["Adjudicação e homologação",false,"Arts. 71, 147 e 149",["Adjudicação atribui o objeto ao vencedor; homologação atesta a lisura.", "Contrato assinado: só anulação; indenização pelo executado, salvo culpa do contratado.", "Prévia manifestação dos interessados em anulação e revogação."]]};
+  return vzGen('g8','jul',S,"Do <b>julgamento</b> à <b>homologação</b>: o que a lei exige em cada etapa.",["Engenharia: <b>75%</b> inexequível; <b>85%</b> garantia adicional.", "Não há <b>sorteio</b> no desempate.", "Revogação: <b>fato superveniente</b>, nunca após o contrato."]);
+}
+function vzNau(){
+  const S={cre:["Credenciamento",true,"Arts. 6º, XLIII e 79",["Chamamento público; não é competitivo (inexigibilidade).", "Hipóteses: paralela e não excludente, seleção por terceiros, mercados fluidos e comércio eletrônico.", "Cadastramento permanente e critérios objetivos de distribuição da demanda."]],
+  pre:["Pré-qualificação e PMI",true,"Arts. 80 e 81",["Pré-qualificação: seleção prévia de licitantes e de bens, válida por até 1 ano.", "PMI: chamamento para estudos e projetos de soluções inovadoras.", "Quem realiza o PMI não tem preferência, nem pagamento do Estado; o vencedor ressarce."]],
+  srp:["Registro de preços",true,"Arts. 82 a 85",["Pregão ou concorrência, ou contratação direta, para registro de preços.", "Ata vinculativa e obrigacional: 1 ano, prorrogável por mais 1.", "O preço registrado não obriga a Administração a contratar."]],
+  car:["Carona",true,"Art. 86",["Gerenciador, participante e não participante; IRP com 8 dias úteis.", "Adesão exige justificativa, preços compatíveis e aceitação do gerenciador e do fornecedor.", "Limite: 50% por órgão aderente; no total, o dobro do registrado."]],
+  rcd:["Registro cadastral",false,"Arts. 87 e 88",["Cadastro unificado no PNCP, de uso obrigatório.", "Chamamento público ao menos anual; certificado renovável.", "Registra também o desempenho; aceita cadastro dentro do prazo de propostas."]]};
+  return vzGen('g9','cre',S,"Os <b>cinco procedimentos auxiliares</b> e o <b>sistema de registro de preços</b>.",["Adjudicação <b>não</b> é procedimento auxiliar.", "Ata: <b>1 ano</b>, prorrogável por mais 1.", "Carona: <b>50%</b> por órgão; <b>dobro</b> no total."]);
+}
+function vzNcs(){
+  const S={com:["Compras",true,"Arts. 40 e 43",["Planejamento pela expectativa de consumo anual.", "Padronização exige justificativa e processo; parcelamento exige viabilidade técnica e vantagem econômica.", "Parcelamento afastado se a escala recomendar o mesmo fornecedor ou o sistema for único."]],
+  mar:["Marca e prova",true,"Art. 41",["Indicar marca só com justificativa: padronização, compatibilidade, fornecedores únicos ou referência.", "Amostra analisa o produto; prova de conceito testa a funcionalidade.", "Carta de solidariedade do fabricante, de forma excepcional."]],
+  doc:["Termo de referência e projetos",true,"Art. 6º",["Termo de referência: bens; projeto básico: obras; qualquer um nos serviços.", "Projeto básico define o que é; executivo, como executar.", "Anteprojeto subsidia o projeto básico."]],
+  reg:["Regimes de execução",true,"Art. 46",["Preço unitário, preço global, empreitada integral e tarefa.", "Integrada inclui o projeto básico; semi-integrada, só o executivo.", "Semi-integrada é licitada por preço global; fornecimento e serviço associado soma operação ou manutenção."]],
+  ser:["Serviços, locação e internacional",false,"Arts. 47 a 52",["Terceirização: atividades acessórias; vedado indicar pessoas e subordinar empregados.", "Dedicação exclusiva: Administração responde solidariamente pela Previdência e subsidiariamente pelos encargos trabalhistas.", "Licitação internacional: brasileiro também cota em moeda estrangeira, e recebe em moeda nacional."]]};
+  return vzGen('g0','com',S,"Regras de <b>compras</b>, <b>serviços</b> e <b>obras</b>: planejamento, marca e regimes de execução.",["Termo de referência: <b>bens</b>; projeto básico: <b>obras</b>.", "Integrada inclui o <b>projeto básico</b>.", "Semi-integrada: preço <b>global</b>."]);
+}
+Object.assign(VZ_DEF,{
+ncd:{t:"Contratação direta",f:vzNcd,d:{g1:'reg'}},
+nin:{t:"Inexigibilidade de licitação",f:vzNin,d:{g2:'for'}},
+ndv:{t:"Dispensa por valor, deserta, emergência e situações graves",f:vzNdv,d:{g3:'val'}},
+ndo:{t:"Dispensa por objeto e por pessoa",f:vzNdo,d:{g4:'ob1'}},
+nal:{t:"Alienação de bens e licitação dispensada",f:vzNal,d:{g5:'con'}},
+nfp:{t:"Fases e fase preparatória",f:vzNfp,d:{g6:'fas'}},
+npz:{t:"Edital, prazos e disputa",f:vzNpz,d:{g7:'edi'}},
+njh:{t:"Julgamento, habilitação e encerramento",f:vzNjh,d:{g8:'jul'}},
+nau:{t:"Procedimentos auxiliares e registro de preços",f:vzNau,d:{g9:'cre'}},
+ncs:{t:"Compras, serviços e obras",f:vzNcs,d:{g0:'com'}}});
+
 function vzPaint(){const el=$('#vz');if(!el||!VZ.k)return;const d=VZ_DEF[VZ.k];el.innerHTML=(VZ.quiz==='1'&&VZ.k==='card')?vzQuiz():d.f();}
 ACT.viz=b=>{const k=b.dataset.t,d=VZ_DEF[k];if(!d)return;Object.keys(VZ).forEach(x=>delete VZ[x]);Object.assign(VZ,d.d,{k});sheet(d.t,'<div id="vz" class="vz"></div>',()=>{},{save:'Fechar',noSave:true,nofocus:true});vzPaint()};
 ACT.vzset=b=>{VZ[b.dataset.k]=b.dataset.v;VZ.last=b.dataset.k;vzPaint()};
