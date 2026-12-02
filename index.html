@@ -2117,6 +2117,80 @@ pfd:{t:'Polícias federais',f:vzPfd,d:{s7:'pf'}},
 pcv:{t:'Polícias civis',f:vzPcv,d:{s8:'fun'}},
 pmc:{t:'PM, bombeiros e polícia penal',f:vzPmc,d:{s9:'pm'}}});
 
+/* ---------- Direito Administrativo (PMDF) aula 01: Organização administrativa ---------- */
+function vzEpa(){
+  const S={pol:["Entidades políticas",true,"Primárias",["União, Estados, DF e Municípios, pessoas de direito público.", "Recebem as atribuições direto da Constituição.", "Têm autonomia plena: autogoverno, auto-organização e autoadministração."]],
+  adm:["Entidades administrativas",true,"Secundárias",["Autarquias, fundações públicas, empresas públicas e sociedades de economia mista.", "Recebem a competência da lei, não da Constituição.", "Têm capacidade administrativa específica; sem autonomia política."]],
+  ago:["Autogoverno",true,"Poderes locais",["Organizar Executivo, Legislativo e Judiciário locais.", "Municípios não têm Judiciário próprio.", "Base: arts. 27, 28 e 125."]],
+  aor:["Auto-organização",true,"Leis próprias",["Constituição estadual, lei orgânica municipal e do DF.", "Capacidade de legislar.", "Base: arts. 25, 29 e 32."]],
+  aad:["Autoadministração",false,"Serviços próprios",["Prestar serviços conforme a repartição de competências.", "Base: arts. 18 e 25 a 28.", "Entidade política cria entidade administrativa para exercer parte dela."]]};
+  return vzGen('t1','pol',S,"Quem tem <b>autonomia política</b> e quem só tem <b>capacidade administrativa</b>.",["Políticas: <b>União, Estados, DF e Municípios</b>.", "Administrativas: <b>criadas por lei</b>.", "Só as políticas têm <b>autogoverno</b>."]);
+}
+function vzCdd(){
+  const S={cen:["Centralização",true,"Direta",["Serviço prestado por órgãos da Administração direta, sem personalidade própria.", "Exemplo: ministérios e secretarias.", "Pode ser também desconcentrada."]],
+  des:["Descentralização",true,"Duas pessoas",["Transferência de competência de uma pessoa para outra.", "Entre elas há vinculação e controle, nunca hierarquia.", "Pode ser política, administrativa ou territorial."]],
+  out:["Outorga",true,"Por serviços",["Lei cria a entidade e transfere titularidade e execução.", "Origina a Administração indireta; presunção de definitividade.", "Só por lei se retira ou modifica."]],
+  del:["Delegação",true,"Por colaboração",["Transfere só a execução a pessoa privada, por contrato (concessão ou permissão) ou ato (autorização).", "Por conta e risco do delegatário, com fiscalização.", "Autorização é precária, sem prazo."]],
+  dco:["Desconcentração",false,"Mesma pessoa",["Distribuição interna de competências; origina os órgãos.", "Há hierarquia: comando, fiscalização, revisão, avocação.", "Pode ser por matéria, grau ou território."]]};
+  return vzGen('t2','cen',S,"As <b>três técnicas</b> de distribuição de competências, e o que muda em cada uma.",["Descentralização: <b>pessoas distintas</b>.", "Desconcentração: <b>mesma pessoa</b>, com hierarquia.", "Outorga: <b>lei</b>; delegação: <b>contrato ou ato</b>."]);
+}
+function vzOrp(){
+  const S={con:["Conceito",true,"Centro de competências",["Unidade que reúne atribuições exercidas por agentes, imputadas à pessoa jurídica.", "Sem personalidade jurídica; atua em nome da entidade.", "Existe na Administração direta e na indireta."]],
+  teo:["Teorias",true,"Imputação",["Mandato e representação: criticadas e não adotadas.", "Teoria do órgão (Gierke): vontade do órgão é a da entidade.", "É a adotada no Brasil."]],
+  cap:["Capacidade processual",true,"Regra e exceção",["Regra: o órgão não tem capacidade para estar em juízo; responde a pessoa jurídica.", "Exceção: órgãos independentes impetram mandado de segurança para defender competências.", "Câmara de Vereadores tem personalidade judiciária, não jurídica."]],
+  cla:["Classificação (Meirelles)",true,"Posição estatal",["Independentes: ápice, sem subordinação (Presidência, Congresso, tribunais).", "Autônomos: cúpula, autonomia administrativa, financeira e técnica (ministérios).", "Superiores e subalternos: direção e execução, sem autonomia."]],
+  cri:["Criação e extinção",false,"Em regra, lei",["Executivo: lei de iniciativa do chefe do Executivo.", "Decreto autônomo só organiza, sem aumentar despesa nem criar ou extinguir órgãos.", "Cada Poder e o MP têm regras próprias de iniciativa."]]};
+  return vzGen('t3','con',S,"O que é <b>órgão</b>, qual teoria o Brasil adota e como se classifica.",["Órgão <b>não tem personalidade</b>.", "Teoria adotada: <b>do órgão</b> (imputação).", "Ministério é órgão <b>autônomo</b>."]);
+}
+function vzDai(){
+  const S={dir:["Administração direta",true,"Órgãos",["Conjunto de órgãos das pessoas políticas; serviço centralizado.", "Federal (DL 200): Presidência e Ministérios.", "Existe em todos os Poderes e esferas."]],
+  ind:["Administração indireta",true,"Entidades",["Autarquias, empresas públicas, sociedades de economia mista e fundações públicas.", "Têm personalidade própria e são vinculadas, não subordinadas.", "Empresas que exploram atividade econômica também integram."]],
+  dl2:["Decreto-lei 200",true,"Só a União",["Organiza a Administração federal.", "O modelo é replicado por Estados e Municípios.", "Direta e indireta no art. 4º."]],
+  con:["Consórcios públicos",true,"Lei 11.107",["De direito público: associação pública, integra a indireta e é espécie de autarquia.", "De direito privado: não integra formalmente a Administração.", "Di Pietro os inclui como quinta forma."]],
+  cri:["Critério formal",false,"Brasil",["Administração pública é o que a lei assim define.", "Composta pelos órgãos da direta e pelas entidades da indireta.", "Independe da atividade exercida."]]};
+  return vzGen('t4','dir',S,"O que integra a <b>Administração direta</b> e a <b>indireta</b>.",["Direta: <b>órgãos</b> das entidades políticas.", "Indireta: <b>entidades com personalidade</b>.", "Vinculação, e não subordinação."]);
+}
+function vzCre(){
+  const S={art:["Art. 37, XIX",true,"Lei específica",["Só por lei específica se cria autarquia.", "Autoriza-se a instituição de empresa pública, sociedade de economia mista e fundação.", "Lei complementar define as áreas das fundações."]],
+  pub:["Direito público",true,"Nasce com a lei",["Autarquias e fundações públicas de direito público.", "A personalidade vem com a vigência da lei.", "Lei específica é lei ordinária."]],
+  pri:["Direito privado",true,"Autorização e registro",["Empresas públicas, sociedades de economia mista e fundações privadas.", "Decreto com ato constitutivo e registro na Junta ou no Registro Civil.", "Só então nasce a personalidade."]],
+  ext:["Extinção",true,"Simetria",["Autarquias e fundações: lei específica.", "ADI 6241: empresas estatais podem ser extintas por autorização genérica em programa de desestatização.", "A lei deve fixar política pública e objetivos."]],
+  car:["Características comuns",false,"Quatro traços",["Personalidade própria, lei, finalidade específica e controle sem subordinação.", "Extrapolar a finalidade é ilegal.", "Patrimônio inicial transferido pelo ente."]]};
+  return vzGen('t5','art',S,"Como nasce e como se extingue cada entidade da <b>Administração indireta</b>.",["<b>Lei específica</b> cria autarquia.", "Empresas e fundações privadas: <b>autorização legal</b> e registro.", "Decreto não cria entidade."]);
+}
+function vzAtq(){
+  const S={con:["Conceito",true,"Serviço personalizado",["Pessoa jurídica de direito público, criada por lei, para funções típicas do Estado.", "Capacidade exclusivamente administrativa (Bandeira de Mello).", "Sem atividade econômica."]],
+  ctl:["Controle",true,"Tutela",["Não há hierarquia com a Administração direta.", "Cabe supervisão ministerial, finalística e nos limites da lei.", "Controle hierárquico é amplo; o finalístico, limitado."]],
+  pes:["Pessoal",true,"Regime",["O RJU deixou de ser obrigatório: estatutário ou celetista, conforme a lei.", "Concurso, teto e vedação de acumulação se aplicam.", "Dirigentes: nomeação do chefe do Executivo; sabatina só em exceções."]],
+  pre:["Prerrogativas",true,"Fazenda Pública",["Bens impenhoráveis e imprescritíveis; pagamento por precatório.", "Prescrição de 5 anos, prazo em dobro e duplo grau obrigatório.", "Imunidade tributária recíproca."]],
+  jus:["Foro e responsabilidade",false,"Competência",["Autarquia federal: Justiça Federal; estadual ou municipal: Justiça Estadual.", "Responsabilidade objetiva (art. 37, § 6º).", "Atos administrativos com presunção de legitimidade."]]};
+  return vzGen('t6','con',S,"O <b>regime jurídico</b> das autarquias e suas prerrogativas.",["Direito público, <b>capacidade administrativa</b>.", "<b>Precatório</b> e bens impenhoráveis.", "Prescrição de <b>5 anos</b>."]);
+}
+function vzCpf(){
+  const S={con:["Conselhos",true,"Autarquias corporativas",["CFM, CRM, Confea e demais, exceto a OAB.", "Fiscalizam o exercício profissional, atividade típica pública.", "Os regionais também são autarquias federais."]],
+  reg:["Regime",true,"Híbrido",["Concurso e licitação; admitida a CLT.", "Prestam contas ao TCU.", "Pagamentos judiciais fora de precatório (STF)."]],
+  oab:["OAB",true,"Categoria ímpar",["Serviço público independente, de direito privado.", "Não integra a Administração (ADI 3.026).", "Sem concurso, licitação ou prestação de contas ao TCU."]],
+  t10:["Tema 1024",false,"STF",["Conselho Federal e Seccionais não prestam contas ao TCU nem a outra entidade externa.", "Recursos sem natureza tributária.", "Não estende aos demais conselhos."]]};
+  return vzGen('t7','con',S,"Quem é <b>autarquia</b> entre os conselhos, e o regime especial da <b>OAB</b>.",["Conselhos: <b>autarquias</b>.", "Prestam contas ao <b>TCU</b>.", "OAB: <b>fora da Administração</b>."]);
+}
+function vzAgr(){
+  const S={nat:["Natureza",true,"Autarquia especial",["Reguladoras são autarquias de regime especial, não entidade nova.", "Integram a Administração indireta.", "Só Anatel e ANP têm previsão constitucional."]],
+  aut:["Autonomia",true,"Lei 13.848",["Sem tutela nem subordinação hierárquica.", "Autonomia funcional, decisória, administrativa e financeira.", "Autonomia relativa: sujeitas a controles."]],
+  dir:["Dirigentes",true,"Mandato",["Mandato de 5 anos, sem recondução.", "Perdem o cargo só por renúncia, condenação judicial ou em PAD.", "Nomeação pelo Presidente, após sabatina do Senado."]],
+  qua:["Quarentena",true,"6 meses",["Seis meses após deixar o cargo, sem atuar no setor regulado.", "Há remuneração compensatória.", "Violar configura advocacia administrativa."]],
+  exe:["Agência executiva",false,"Qualificação",["Autarquia ou fundação já existente que recebe a qualificação.", "Exige plano estratégico e contrato de gestão.", "Concedida por decreto, ato discricionário."]]};
+  return vzGen('t8','nat',S,"As <b>agências</b>: autarquias especiais, mandato e quarentena.",["Reguladora: <b>autarquia especial</b>.", "Mandato de <b>5 anos</b>, sem recondução.", "Executiva: <b>qualificação</b> por decreto."]);
+}
+Object.assign(VZ_DEF,{
+epa:{t:"Entidades políticas e administrativas",f:vzEpa,d:{t1:'pol'}},
+cdd:{t:"Centralização, descentralização e desconcentração",f:vzCdd,d:{t2:'cen'}},
+orp:{t:"Órgãos públicos",f:vzOrp,d:{t3:'con'}},
+dai:{t:"Administração direta e indireta",f:vzDai,d:{t4:'dir'}},
+cre:{t:"Criação e extinção das entidades",f:vzCre,d:{t5:'art'}},
+atq:{t:"Autarquias",f:vzAtq,d:{t6:'con'}},
+cpf:{t:"Conselhos profissionais e OAB",f:vzCpf,d:{t7:'con'}},
+agr:{t:"Agências reguladoras e executivas",f:vzAgr,d:{t8:'nat'}}});
+
 function vzPaint(){const el=$('#vz');if(!el||!VZ.k)return;const d=VZ_DEF[VZ.k];el.innerHTML=(VZ.quiz==='1'&&VZ.k==='card')?vzQuiz():d.f();}
 ACT.viz=b=>{const k=b.dataset.t,d=VZ_DEF[k];if(!d)return;Object.keys(VZ).forEach(x=>delete VZ[x]);Object.assign(VZ,d.d,{k});sheet(d.t,'<div id="vz" class="vz"></div>',()=>{},{save:'Fechar',noSave:true,nofocus:true});vzPaint()};
 ACT.vzset=b=>{VZ[b.dataset.k]=b.dataset.v;VZ.last=b.dataset.k;vzPaint()};
