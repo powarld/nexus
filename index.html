@@ -2508,6 +2508,71 @@ xec:{t:"Tribunais de Contas e jurisprudência",f:vzXec,d:{x7:'ec'}},
 xcj:{t:"Controle judicial",f:vzXcj,d:{x8:'ale'}},
 xms:{t:"Mandado de segurança e demais ações",f:vzXms,d:{x9:'ms'}}});
 
+/* ---------- Direito Administrativo (PMDF) aula 11: Bens públicos ---------- */
+function vzZcn(){
+  const S={dou:["Doutrina antiga",true,"Critério da afetação",["Considerava públicos os bens das pessoas de direito público.", "Incluía os bens de pessoas privadas afetados a serviço público.", "Havia divergência sobre o conceito."]],
+  cc:["Código Civil, art. 98",true,"Critério da titularidade",["São públicos os bens do domínio nacional pertencentes às pessoas jurídicas de direito público interno.", "Todos os outros são particulares, seja qual for a pessoa a que pertencerem."]],
+  pub:["Bens públicos",true,"Regime integral",["Pessoas políticas, autarquias e fundações autárquicas.", "Independe da atividade ou da destinação do bem.", "Sujeitos integralmente ao regime de direito público."]],
+  pri:["Bens privados",true,"Entidades de direito privado",["Empresas públicas, sociedades de economia mista e fundações públicas de direito privado.", "Seus bens são privados ou particulares."]],
+  ser:["Serviço público",false,"Traços do regime",["Bens diretamente relacionados à prestação de serviço público.", "Não são bens públicos, mas podem ter características do regime, como a impenhorabilidade.", "Decorre da continuidade do serviço público."]]};
+  return vzGen('z1','dou',S,"Quem tem <b>bens públicos</b> e quem tem só <b>bens privados</b> com traços do regime público.",["Art. 98 do CC: <b>pessoas de direito público</b>.", "Estatais: bens <b>privados</b>.", "Serviço público: <b>algumas</b> características."]);
+}
+function vzZcl(){
+  const S={tit:["Titularidade",true,"Quem é o dono",["Federais, distritais, estaduais ou municipais.", "Pertencem ao ente político ou à entidade de direito público da indireta."]],
+  uco:["Uso comum do povo",true,"Domínio público",["Usados por todos em igualdade, sem autorização individualizada.", "Exemplos: rios, mares, estradas, ruas e praças.", "Uso gratuito ou retribuído, conforme a lei (art. 103); sujeito ao poder de polícia."]],
+  ues:["Uso especial",true,"Serviço administrativo",["Usados na prestação de serviços ou nos serviços administrativos.", "Exemplos: sede de repartição, escola municipal, hospital público.", "Direto (veículos, escolas) ou indireto (terras indígenas, proteção ambiental)."]],
+  dom:["Dominicais",true,"Sem finalidade específica",["Patrimônio das pessoas de direito público, como objeto de direito pessoal ou real.", "Incluem tudo o que não é de uso comum nem especial.", "Podem gerar renda, como nos leilões."]],
+  dis:["Disponibilidade",false,"Três categorias",["Indisponíveis por natureza: sem valor patrimonial, como mares e rios.", "Patrimoniais indisponíveis: uso especial, com finalidade específica.", "Patrimoniais disponíveis: os dominicais."]]};
+  return vzGen('z2','tit',S,"Os <b>três parâmetros</b> de classificação e as <b>três espécies</b> do art. 99 do CC.",["Titularidade, destinação e disponibilidade.", "Art. 99: <b>uso comum, uso especial e dominicais</b>.", "Uso comum e especial: <b>afetados</b>."]);
+}
+function vzZca(){
+  const S={ina:["Inalienabilidade",true,"Alienabilidade condicionada",["Uso comum e especial são inalienáveis enquanto conservarem a qualificação (art. 100).", "Dominicais podem ser alienados, observada a lei (art. 101).", "Imóvel: interesse público justificado, avaliação, licitação e autorização legislativa."]],
+  imp:["Impenhorabilidade",true,"Precatório",["Bens públicos não são penhorados para garantir execução contra a Fazenda.", "Pagamento pelo regime de precatórios (CF, art. 100).", "Ordem cronológica de apresentação."]],
+  ipr:["Imprescritibilidade",true,"Sem usucapião",["Bens públicos não estão sujeitos a usucapião (CC, art. 102).", "Vale também para os dominicais (Súmula 340/STF).", "Imóveis urbanos e rurais (CF, arts. 183, § 3º, e 192, parágrafo único) e também os móveis."]],
+  nao:["Não onerabilidade",true,"Sem garantia real",["Onerar é dar o bem em garantia ao credor.", "Não podem ser objeto de penhor, anticrese ou hipoteca."]],
+  reg:["Regime jurídico",false,"Todas juntas",["Valem para os bens públicos, afetados ou não.", "Bens de pessoas privadas podem gozar de algumas, se ligados a serviço público."]]};
+  return vzGen('z3','ina',S,"As <b>quatro características</b> que formam o regime jurídico dos bens públicos.",["Inalienabilidade, impenhorabilidade, imprescritibilidade e não onerabilidade.", "Só <b>dominicais</b> podem ser alienados.", "Pagamento por <b>precatório</b>."]);
+}
+function vzZaf(){
+  const S={bem:["Estados do bem",true,"Duas situações",["Afetado: destinado a finalidade pública específica.", "Desafetado: sem destinação pública específica.", "Uso comum e uso especial são afetados; dominicais são desafetados."]],
+  afe:["Afetação",true,"Passa a ter finalidade",["Bem sem finalidade passa a ter finalidade pública.", "Pode, assim, deixar de ser dominical."]],
+  des:["Desafetação",true,"Perde a finalidade",["Bem com finalidade pública deixa de tê-la.", "Passa a poder ser alienado."]],
+  exe:["Exemplo",false,"Veículo inservível",["Veículo oficial declarado inservível é desafetado.", "O bem de uso especial passa a ser dominical."]]};
+  return vzGen('z4','bem',S,"O bem público pode <b>mudar de estado</b>: ganhar ou perder finalidade pública.",["Afetado: <b>com finalidade</b>.", "Desafetado: <b>sem finalidade</b>.", "Dominicais são <b>desafetados</b>."]);
+}
+function vzZoe(){
+  const S={ocu:["Ocupação",true,"Regular e irregular",["Regular: permissão, concessão, aforamento ou outros meios.", "Irregular: invasão de terreno público; não há usucapião.", "STJ: mera detenção precária, sem indenização por benfeitorias, em regra."]],
+  enf:["Enfiteuse ou aforamento",true,"Domínio útil",["Propriedade do Poder Público; domínio útil do particular (enfiteuta).", "Paga foro anual, certo e invariável (Carvalho Filho).", "Exemplo: terrenos de marinha."]],
+  ext:["Extinção da enfiteuse",true,"Em desuso",["Transmissão do domínio útil exige renúncia do senhorio ao direito de preferência e pagamento de laudêmio.", "O novo CC proibiu novas enfiteuses, ressalvadas as existentes.", "Leis 13.240/2015 e 13.465/2017: remição do foro."]],
+  urb:["Loteamento e zoneamento",true,"Solo urbano",["Loteamento (Lei 6.766/1979): subdivisão de gleba em lotes, com abertura ou ampliação de vias.", "Zoneamento: regula o uso e a ocupação do solo em cada zona do município.", "Normalmente definido no plano diretor."]],
+  pol:["Polícia edilícia",false,"Polícia das construções",["Ramo do poder de polícia sobre as edificações.", "Meirelles: controle técnico-funcional da edificação particular.", "Normas, alvarás de construção e fiscalização."]]};
+  return vzGen('z5','ocu',S,"Como o particular ocupa o <b>imóvel público</b> e os institutos ligados ao solo urbano.",["Ocupação irregular: <b>mera detenção</b>.", "Enfiteuse: <b>foro anual</b> e <b>laudêmio</b>.", "Polícia edilícia: <b>controle das construções</b>."]);
+}
+function vzZes(){
+  const S={dev:["Terras devolutas",true,"Bens dominicais",["Não utilizadas nem destinadas a fins administrativos específicos.", "União: as indispensáveis à defesa, vias federais de comunicação e preservação ambiental (art. 20, II).", "As demais pertencem aos Estados (art. 26, IV)."]],
+  mar:["Terrenos de marinha",true,"33 metros",["Profundidade de 33 metros, a partir da linha da preamar média de 1831 (DL 9.760/1946).", "Pertencem à União (art. 20, VII).", "Os terrenos acrescidos também são da União."]],
+  ind:["Terras indígenas",true,"Uso especial indireto",["Terras tradicionalmente ocupadas pelos índios (art. 231).", "Pertencem à União (art. 20, XI).", "Possuem finalidade pública específica."]],
+  ilh:["Ilhas, plataforma e faixa",true,"Regras próprias",["Ilhas marítimas: em regra, União; fluviais e lacustres: Estados, salvo zonas limítrofes ou rios que banham mais de um Estado.", "Plataforma continental: até 200 milhas, da União.", "Faixa de fronteira: até 150 km, fundamental à defesa (art. 20, § 2º)."]],
+  agu:["Águas públicas",false,"Uso comum ou dominicais",["Uso comum: mares territoriais, correntes e lagos navegáveis, fontes e reservatórios públicos.", "As demais são dominicais.", "Pertencem aos Estados, salvo as da União (art. 20, III)."]]};
+  return vzGen('z6','dev',S,"A quem <b>pertencem</b> terras, ilhas e águas, segundo a Constituição.",["Devolutas: em regra, <b>Estados</b>.", "Marinha: <b>33 metros</b>, da União.", "Faixa de fronteira: <b>150 km</b>."]);
+}
+function vzZup(){
+  const S={aut:["Autorização de uso",true,"Interesse do particular",["Ato discricionário, precário e, em regra, sem prazo.", "Revogável a qualquer tempo, sem indenização.", "Nunca precedida de licitação; uso facultativo. Exemplo: fechar rua para festa particular."]],
+  per:["Permissão de uso",true,"Ato com licitação",["Ato precário, discricionário e sem prazo.", "Em regra, exige licitação (Lei 9.074/1995, art. 31).", "Uso obrigatório conforme a finalidade. Exemplo: banca de jornal na praça."]],
+  con:["Concessão de uso",true,"Contrato",["Contrato administrativo, com licitação, salvo dispensa ou inexigibilidade.", "Não é precária e tem prazo determinado.", "Rescisão só nas hipóteses legais."]],
+  cdr:["Concessão de direito real de uso",true,"Direito real",["Direito real resolúvel, transmissível por ato inter vivos e sucessão.", "Prazo certo ou indeterminado (DL 271/1967, art. 7º).", "Resolve-se se o concessionário der destinação diversa."]],
+  qua:["Comparação",false,"Ato ou contrato",["Autorização e permissão: atos; concessão: contrato.", "Os três primeiros dão direito pessoal; o último, real.", "Só a CDRU permite transferir o direito a terceiros inter vivos."]]};
+  return vzGen('z7','aut',S,"Os <b>quatro instrumentos</b> pelos quais o particular usa com exclusividade um bem público.",["Autorização, permissão e concessão de uso: <b>direito pessoal</b>.", "CDRU: <b>direito real</b>.", "Concessão: <b>contrato</b>."]);
+}
+Object.assign(VZ_DEF,{
+zcn:{t:"Conceito de bens públicos",f:vzZcn,d:{z1:'dou'}},
+zcl:{t:"Classificação dos bens públicos",f:vzZcl,d:{z2:'tit'}},
+zca:{t:"Características dos bens públicos",f:vzZca,d:{z3:'ina'}},
+zaf:{t:"Afetação e desafetação",f:vzZaf,d:{z4:'bem'}},
+zoe:{t:"Ocupação, enfiteuse e institutos urbanísticos",f:vzZoe,d:{z5:'ocu'}},
+zes:{t:"Espécies de bens públicos",f:vzZes,d:{z6:'dev'}},
+zup:{t:"Uso privativo de bens públicos",f:vzZup,d:{z7:'aut'}}});
+
 function vzPaint(){const el=$('#vz');if(!el||!VZ.k)return;const d=VZ_DEF[VZ.k];el.innerHTML=(VZ.quiz==='1'&&VZ.k==='card')?vzQuiz():d.f();}
 ACT.viz=b=>{const k=b.dataset.t,d=VZ_DEF[k];if(!d)return;Object.keys(VZ).forEach(x=>delete VZ[x]);Object.assign(VZ,d.d,{k});sheet(d.t,'<div id="vz" class="vz"></div>',()=>{},{save:'Fechar',noSave:true,nofocus:true});vzPaint()};
 ACT.vzset=b=>{VZ[b.dataset.k]=b.dataset.v;VZ.last=b.dataset.k;vzPaint()};
