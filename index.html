@@ -2032,6 +2032,91 @@ adv:{t:'Advocacia',f:vzAdv,d:{r8:'ind'}},
 dpf:{t:'Defensoria Pública: natureza e funções',f:vzDpf,d:{r9:'nat'}},
 dpa:{t:'Defensoria Pública: autonomia e prerrogativas',f:vzDpa,d:{r0:'aut'}}});
 
+/* ---------- Direito Constitucional (PMDF) aula 15: Crises, Forças Armadas e Segurança Pública ---------- */
+function vzCri(){
+  const S={pri:['Princípios',true,'Excepcionalidade',['Necessidade: só em último caso, sem solução menos gravosa.','Temporariedade e proporcionalidade das medidas.','Controle político e judicial.']],
+  cmp:['Defesa × sítio',true,'Comparação',['Defesa: locais restritos; sítio: abrangência maior e medida mais gravosa.','Defesa: Congresso aprova depois; sítio: Congresso autoriza antes.','Em ambos, Presidente ouve os Conselhos da República e de Defesa Nacional, que só opinam.']],
+  ctp:['Controle político',true,'Três momentos',['Imediato (defesa) ou prévio (sítio), por maioria absoluta do Congresso.','Concomitante: comissão de 5 membros designada pela Mesa (art. 140).','Sucessivo: o Presidente relata as medidas ao Congresso quando cessar (art. 141).']],
+  ctj:['Controle judicial',true,'Só legalidade',['O Judiciário não analisa conveniência e oportunidade.','Faz amplo controle de legalidade e pode invalidar o decreto.','Exemplo: sítio sem autorização prévia do Congresso.']],
+  vda:['Vedações e efeitos',false,'Durante e depois',['A Constituição não pode ser emendada na vigência de defesa ou de sítio.','Cessado o estado, cessam os efeitos.','Os executores respondem por ilícitos cometidos.']]};
+  return vzGen('s1','pri',S,'O <b>sistema constitucional de crises</b>: dois estados de exceção e seus controles.',['<b>Dois</b> estados: defesa e sítio.','Conselhos: <b>obrigatórios</b>, mas <b>não vinculam</b>.','Judiciário: <b>legalidade</b>, não conveniência.']);
+}
+function vzDfs(){
+  const S={pre:['Pressupostos',true,'Art. 136',['Grave e iminente instabilidade institucional que ameace a ordem pública ou a paz social.','Ou calamidades de grandes proporções na natureza.','Em locais restritos e determinados.']],
+  dec:['Decretação',true,'Presidente',['Decreto do Presidente, após ouvir os Conselhos da República e de Defesa Nacional.','Ato discricionário; os pareceres são obrigatórios, mas não vinculantes.','Pode ser preventivo ou repressivo.']],
+  dur:['Duração',true,'30 + 30',['Não superior a 30 dias, prorrogável uma vez por igual período.','O decreto especifica as áreas abrangidas.','Persistindo a crise depois disso, a medida é o estado de sítio.']],
+  med:['Medidas',true,'Art. 136, § 1º',['Restrição a reunião (inclusive em associações), sigilo de correspondência e de comunicação telegráfica e telefônica.','Ocupação e uso temporário de bens e serviços públicos, na calamidade, com a União respondendo pelos danos.','Prisão por crime contra o Estado pode ser determinada pelo executor, com comunicação ao juiz; até 10 dias, salvo autorização judicial; incomunicabilidade vedada.']],
+  cng:['Congresso',false,'Aprova depois',['Em 24 horas, o Presidente submete o decreto ao Congresso.','Maioria absoluta, em 10 dias; em recesso, convocação em 5 dias.','Se rejeitar, cessa imediatamente.']]};
+  return vzGen('s2','pre',S,'O <b>estado de defesa</b>: onde, quanto tempo e com quais medidas.',['<b>30 + 30</b> dias.','Congresso <b>aprova depois</b>.','<b>Incomunicabilidade</b> do preso: vedada.']);
+}
+function vzSit(){
+  const S={cas:['Hipóteses',true,'Art. 137',['Sítio simples: comoção grave de repercussão nacional ou ineficácia do estado de defesa.','Sítio qualificado: declaração de guerra ou agressão armada estrangeira.','Decretação pelo Presidente, após ouvir os dois Conselhos.']],
+  aut:['Autorização',true,'Congresso antes',['Autorização prévia do Congresso Nacional, e não do Senado.','Maioria absoluta, na decretação e na prorrogação.','Em recesso, o Presidente do Senado convoca o Congresso em 5 dias.']],
+  dur:['Duração',true,'Simples × qualificado',['Simples: até 30 dias, com prorrogações sucessivas de até 30 dias cada.','Qualificado: todo o tempo que durar a guerra ou a agressão.','O decreto indica duração, normas de execução e garantias suspensas.']],
+  med:['Medidas (art. 139)',true,'Sítio simples',['Permanência em localidade determinada; detenção em edifício não destinado a presos comuns.','Restrição a correspondência, informações e imprensa, mas não à difusão de pronunciamento de parlamentares nas Casas, liberada pela Mesa.','Suspensão da reunião, busca e apreensão em domicílio, intervenção em empresas de serviços públicos e requisição de bens.']],
+  imu:['Imunidades e guerra',false,'Limites',['Imunidades parlamentares subsistem; só se suspendem por 2/3 da Casa, em atos incompatíveis com a medida.','No sítio qualificado, a Constituição é omissa sobre as medidas; a doutrina admite suspender garantias indicadas no decreto.','No sítio simples não se suspendem todas as garantias.']]};
+  return vzGen('s3','cas',S,'O <b>estado de sítio</b>: mais grave, com autorização prévia do Congresso.',['Autoriza o <b>Congresso</b>, antes.','Simples: <b>30 dias</b> cada vez.','Guerra: <b>enquanto durar</b>.']);
+}
+function vzFaa(){
+  const S={nat:['Natureza',true,'Art. 142',['Marinha, Exército e Aeronáutica: instituições nacionais permanentes e regulares.','Organizadas com base na hierarquia e na disciplina.','Sob a autoridade suprema do Presidente da República.']],
+  mis:['Missão',true,'Três finalidades',['Defesa da Pátria e garantia dos poderes constitucionais.','Por iniciativa de qualquer dos poderes, garantia da lei e da ordem.','Não se destinam à segurança pública, que cabe aos órgãos do art. 144.']],
+  cmd:['Comando e limite',true,'Sem poder moderador',['O Presidente é o comandante supremo e decide o emprego das Forças.','O STF entendeu que a Constituição não prevê poder moderador (ADI 6457).','Considerar as Forças Armadas um poder moderador faria do Executivo um superpoder.']],
+  lc:['Lei de organização',true,'Lei complementar',['LC define as normas gerais de organização, preparo e emprego (LC 97/1999).','Exige maioria absoluta; maioria relativa não basta.','Direitos e ingresso dos militares são fixados em lei.']],
+  per:['Outras permanentes',false,'Não confundir',['Também são permanentes a Defensoria, o MP, a PF, a PRF e a Polícia Ferroviária Federal.','O policiamento naval é atividade secundária e administrativa da Marinha.','A Marinha, o Exército e a Aeronáutica são as únicas Forças Armadas.']]};
+  return vzGen('s4','nat',S,'As <b>Forças Armadas</b>: missão, comando e organização.',['Comando supremo: <b>Presidente</b>.','Normas gerais: <b>lei complementar</b>.','<b>Sem</b> poder moderador.']);
+}
+function vzMtr(){
+  const S={reg:['Quem são',true,'Militares',['Forças Armadas: militares da União.','Polícias militares e corpos de bombeiros: militares dos Estados, do DF e dos Territórios; não dos Municípios.','Patentes das Forças: Presidente; das forças estaduais: governadores.']],
+  prb:['Proibições',true,'Art. 142, § 3º',['Sindicalização e greve proibidas.','Filiação a partido político proibida enquanto em serviço ativo.','O militar pode candidatar-se, mesmo sem filiação.']],
+  ele:['Elegibilidade',true,'Art. 14, § 8º',['Menos de 10 anos de serviço: afasta-se da atividade.','Mais de 10 anos: é agregado e, se eleito, vai para a inatividade na diplomação.','O militar alistável é elegível.']],
+  hc:['Habeas corpus',true,'Punição disciplinar',['A Constituição diz que não cabe HC contra punições disciplinares militares.','O STF admite HC para discutir a legalidade e os aspectos formais.','O mérito da punição não pode ser discutido.']],
+  pat:['Posto e patente',true,'Oficial',['Só perde se julgado indigno do oficialato ou incompatível, por tribunal militar permanente.','Condenação a pena privativa de liberdade superior a 2 anos leva ao mesmo julgamento.','Em tempo de guerra, tribunal especial.']],
+  acu:['Cargos e remuneração',false,'Acumulação',['Posse em cargo civil permanente leva à reserva, salvo acumulação de dois cargos de saúde.','Cargo civil temporário: agregado; após 2 anos, vai para a reserva.','Soldado recruta pode receber menos que o salário mínimo (SV 6).']]};
+  return vzGen('s5','reg',S,'O regime constitucional dos <b>militares</b>: proibições, eleição e punições.',['Greve e sindicalização: <b>proibidas</b>.','Sem partido <b>filiado</b>, mas pode ser candidato.','HC: só <b>legalidade</b>.']);
+}
+function vzSgp(){
+  const S={pri:['Conceito',true,'Art. 144, caput',['Dever do Estado, direito e responsabilidade de todos.','Preserva a ordem pública e a incolumidade das pessoas e do patrimônio.','O Judiciário pode determinar políticas de segurança se o Estado for inadimplente.']],
+  org:['Órgãos',true,'Seis incisos',['PF, PRF, Polícia Ferroviária Federal, polícias civis, polícias militares e bombeiros, polícias penais.','Segundo o STF (ADI 2.575), o rol é taxativo; a ADI 6621 flexibilizou.','O Cebraspe tem tratado o rol como taxativo.']],
+  gcm:['Guardas municipais',true,'§ 8º',['Os Municípios podem constituí-las, não são obrigados.','Protegem bens, serviços e instalações; podem fazer policiamento ostensivo e comunitário, sem polícia judiciária.','Exercem poder de polícia de trânsito e se submetem ao controle externo do MP.']],
+  via:['Segurança viária',true,'EC 82/2014',['Compreende educação, engenharia e fiscalização de trânsito.','Cabe aos órgãos de trânsito dos Estados, DF e Municípios, com agentes em carreira.','Garante o direito à mobilidade urbana eficiente.']],
+  ext:['Controle externo',false,'Ministério Público',['É atribuição do MP (art. 129, VII), por lei complementar; não é do Judiciário.','Alcança as polícias civis e as militares; não há subordinação da polícia ao MP.','Taxa de segurança para eventos é inconstitucional; segurança se paga com impostos.']]};
+  return vzGen('s6','pri',S,'<b>Segurança pública</b>: conceito, órgãos e quem a controla.',['Rol do art. 144: <b>6 órgãos</b>.','Guarda municipal: <b>pode</b>, não deve.','Controle externo: <b>MP</b>.']);
+}
+function vzPfd(){
+  const S={pf:['Polícia Federal',true,'Art. 144, § 1º',['Infrações contra a ordem política e social e bens, serviços e interesses da União, autarquias e empresas públicas.','Tráfico de drogas, contrabando e descaminho.','Polícia marítima, aeroportuária e de fronteiras.']],
+  exc:['Exclusividade',true,'Polícia judiciária da União',['Exerce, com exclusividade, a polícia judiciária da União.','A exclusividade não impede a investigação do MP.','Não cabe à PF apurar infração em sociedade de economia mista.']],
+  prf:['PRF',true,'Rodovias',['Patrulhamento ostensivo das rodovias federais.','Órgão permanente, organizado e mantido pela União, em carreira.','Não exerce polícia judiciária.']],
+  pff:['Ferroviária Federal',true,'Ferrovias',['Patrulhamento ostensivo das ferrovias federais.','Também permanente e em carreira.','A polícia marítima, aeroportuária e de fronteiras é da PF.']],
+  reg:['Regime',false,'Servidores',['Remuneração por subsídio.','Greve vedada a todos os servidores da área de segurança pública (STF, Tema 541).','Exige-se idoneidade moral para o ingresso.']]};
+  return vzGen('s7','pf',S,'As <b>polícias federais</b> e o que cada uma faz.',['PF: <b>polícia judiciária da União</b>.','PRF: <b>rodovias</b>.','<b>Sem</b> sociedade de economia mista.']);
+}
+function vzPcv(){
+  const S={fun:['Funções',true,'Art. 144, § 4º',['Polícia judiciária e apuração de infrações penais, exceto as militares.','Ressalvada a competência da União.','Crimes comuns de militares, estranhos à atividade militar, são da polícia civil.']],
+  chf:['Chefia',true,'Delegado',['Dirigidas por delegados de carreira.','O chefe pode estar em qualquer nível da carreira.','Não se equipara o delegado-chefe a secretário de Estado.']],
+  sub:['Subordinação',true,'Governador',['Subordinam-se aos Governadores.','É inconstitucional garantir independência funcional a delegados.','Não são função essencial à justiça nem carreira jurídica.']],
+  cie:['Polícia científica',true,'Perícia',['O Estado pode manter órgão de perícia autônomo, fora da polícia civil.','A existência dele não obriga a subordinação à polícia civil.','Não pode virar corporação policial nova sem status de órgão de segurança.']],
+  lim:['Limites estaduais',false,'Constituição estadual',['Não pode criar foro por prerrogativa para delegado.','Não pode ampliar hipóteses de lei complementar.','Não pode impor isonomia ou vincular vencimentos a outras carreiras.']]};
+  return vzGen('s8','fun',S,'As <b>polícias civis</b>: funções, chefia e limites estaduais.',['Polícia <b>judiciária</b> estadual.','<b>Sem</b> independência funcional.','Chefe: <b>delegado</b>.']);
+}
+function vzPmc(){
+  const S={pm:['Polícia Militar',true,'Ostensiva',['Polícia ostensiva e preservação da ordem pública.','É polícia administrativa, mas pode fazer flagrante e participar de busca e apreensão judicial.','Não exerce polícia judiciária.']],
+  cbm:['Bombeiros',true,'Defesa civil',['Execução de atividades de defesa civil, além das atribuições da lei.','É inconstitucional dar-lhes exclusividade na perícia de incêndio e explosão.','São militares dos Estados.']],
+  sub:['Subordinação',true,'Governadores',['PM e CBM são forças auxiliares e reserva do Exército.','Subordinam-se aos Governadores, assim como as polícias civis e penais estaduais.','Não ao Exército, nem ao Presidente.']],
+  df:['Distrito Federal',true,'União',['Polícias civil e militar e bombeiros do DF são organizados e mantidos pela União (art. 21, XIV).','Lei federal dispõe sobre sua utilização pelo Governador.','SV 39: só a União legisla sobre os vencimentos.']],
+  pen:['Polícia penal',false,'EC 104/2019',['Cabe-lhe a segurança dos estabelecimentos penais.','Vincula-se ao órgão administrador do sistema penal; no Estado, ao Governador.','A apuração de infrações cabe à polícia judiciária.']]};
+  return vzGen('s9','pm',S,'<b>Polícias militares, bombeiros</b> e polícia penal: funções e subordinação.',['PM: <b>ostensiva</b>.','CBM: <b>defesa civil</b>.','<b>Governador</b> comanda.']);
+}
+Object.assign(VZ_DEF,{
+cri:{t:'Sistema constitucional de crises',f:vzCri,d:{s1:'pri'}},
+dfs:{t:'Estado de defesa',f:vzDfs,d:{s2:'pre'}},
+sit:{t:'Estado de sítio',f:vzSit,d:{s3:'cas'}},
+faa:{t:'Forças Armadas',f:vzFaa,d:{s4:'nat'}},
+mtr:{t:'Regime dos militares',f:vzMtr,d:{s5:'reg'}},
+sgp:{t:'Segurança pública',f:vzSgp,d:{s6:'pri'}},
+pfd:{t:'Polícias federais',f:vzPfd,d:{s7:'pf'}},
+pcv:{t:'Polícias civis',f:vzPcv,d:{s8:'fun'}},
+pmc:{t:'PM, bombeiros e polícia penal',f:vzPmc,d:{s9:'pm'}}});
+
 function vzPaint(){const el=$('#vz');if(!el||!VZ.k)return;const d=VZ_DEF[VZ.k];el.innerHTML=(VZ.quiz==='1'&&VZ.k==='card')?vzQuiz():d.f();}
 ACT.viz=b=>{const k=b.dataset.t,d=VZ_DEF[k];if(!d)return;Object.keys(VZ).forEach(x=>delete VZ[x]);Object.assign(VZ,d.d,{k});sheet(d.t,'<div id="vz" class="vz"></div>',()=>{},{save:'Fechar',noSave:true,nofocus:true});vzPaint()};
 ACT.vzset=b=>{VZ[b.dataset.k]=b.dataset.v;VZ.last=b.dataset.k;vzPaint()};
