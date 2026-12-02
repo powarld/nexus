@@ -1243,6 +1243,158 @@ function vzCot(){
 }
 Object.assign(VZ_DEF,{bar:{t:'Cláusula de desempenho (EC 97/2017)',f:vzBar,d:{an:'2022',sc:'B'}},col:{t:'Coligações partidárias',f:vzCol,d:{el:'gov',qs:'col'}},fid:{t:'Fidelidade partidária',f:vzFid,d:{fd:'dep'}},cot:{t:'Cotas de gênero e raça no financiamento',f:vzCot,d:{rg:'mul'}}});
 
+/* ---------- Direito Constitucional (PMDF) aula 08: federacao, competencias e intervencao ---------- */
+function vzFrm(){
+  const k=VZ.sd||'seg';
+  const S={uni:['Há um único centro produtor de normas e o poder político está centralizado','Estado unitário','Exemplo: Portugal. O Brasil foi unitário até a Constituição de 1891. Pode haver descentralização só administrativa.'],
+  seg:['Um Estado que era unitário se descentraliza politicamente e cria entes autônomos','Federalismo por segregação (desagregação)','Movimento centrífugo, para fora. É o caso do Brasil: as províncias viraram Estados-membros em 1891.'],
+  agr:['Estados soberanos que já existiam se reúnem e formam o Estado federal','Federalismo por agregação','Movimento centrípeto, para o centro. Exemplo histórico: EUA, a partir das 13 Colônias.'],
+  cenp:['O poder está concentrado na União, em detrimento dos Estados','Federação centrípeta (quanto à concentração de poder)','Tendência das federações formadas por movimento centrífugo, como o Brasil.'],
+  cenf:['As entidades regionais ficam com a maior parte das competências','Federação centrífuga (quanto à concentração de poder)','Tendência das federações formadas por movimento centrípeto, como os EUA.'],
+  sim:['Há distribuição igualitária de competências e de receitas entre os entes','Federação simétrica','Funciona melhor quando há homogeneidade socioeconômica.'],
+  asi:['A Constituição reconhece as desigualdades e busca reduzi-las (art. 3º, III)','Federação assimétrica','Para a prova, o Brasil é considerado assimétrico.'],
+  dua:['Cada ente atua na sua esfera, sem comunicação com os outros','Federação dual (clássica)','Repartição horizontal de competências.'],
+  coo:['Os entes exercem competências em conjunto, como nos arts. 23 e 24','Federação cooperativa (neoclássica)','Repartição vertical. O Brasil adota o federalismo de cooperação.'],
+  con:['Estados soberanos se unem por tratado internacional, que pode ser denunciado','Confederação','Não é forma de Estado e não existe hoje. Na federação o vínculo é indissolúvel e não há direito de secessão.']};
+  const r=S[k];
+  return vzIntro('Cada <b>classificação</b> da federação responde a uma pergunta diferente. Escolha a situação e veja como a doutrina a chama.')+`<div class="vzrow">${Object.keys(S).map(x=>vzBtn('sd',x,S[x][1],k===x)).join('')}</div><div class="vzcap">Situação: ${r[0]}.</div>`+vzChip(true,r[1])+`<div class="vzcap">${r[2]}</div>`+vzTips(['<b>Origem</b>: agregação (centrípeta) ou segregação (centrífuga).','<b>Concentração de poder</b>: federação centrípeta ou centrífuga, e quase sempre o contrário da origem.','<b>Brasil</b>: segregação, centrípeta, assimétrica e cooperativa.'],'Origem e concentração caminham em sentidos opostos.');
+}
+function vzTen(){
+  const k=VZ.en||'mun';
+  const E={rfb:['República Federativa do Brasil',true,'Detém a soberania',['A soberania é atributo apenas da República Federativa do Brasil, o Estado federal em seu conjunto.','É formada pela união indissolúvel dos Estados, Municípios e Distrito Federal.','Os entes federativos têm autonomia, nunca soberania.']],
+  uni:['União',true,'Ente federativo autônomo, sem soberania',['Pessoa jurídica de direito público interno, sem personalidade internacional.','Representa a República no plano internacional (art. 21, I).','Edita leis nacionais, para todos, e leis federais, só para a esfera da União.','Brasília é a capital federal, mas não se confunde com o Distrito Federal.']],
+  est:['Estados-membros',true,'Ente federativo autônomo',['Auto-organização por Constituições estaduais, obra do Poder Constituinte Derivado Decorrente das Assembleias Legislativas.','Poder Legislativo unicameral, com Deputados Estaduais.','Emendas à Constituição estadual exigem 3/5 dos Deputados (STF).','Competências remanescentes: tudo o que a Constituição não vedar.']],
+  df:['Distrito Federal',true,'Ente federativo autônomo, parcialmente tutelado pela União',['Lei Orgânica votada em dois turnos, interstício de dez dias, aprovada por 2/3 da Câmara Legislativa.','Tem as competências legislativas de Estados e Municípios (art. 32, § 1º).','Vedada a divisão em Municípios.','Judiciário, Ministério Público e polícias são organizados e mantidos pela União; a Defensoria é do próprio DF (EC 69/2012).']],
+  mun:['Municípios',true,'Ente federativo autônomo',['Lei Orgânica votada em dois turnos, interstício de dez dias, aprovada por 2/3 da Câmara Municipal.','Têm Executivo e Legislativo, mas não têm Poder Judiciário.','Não participam da formação da vontade nacional: não há representantes de Municípios no Congresso.','Sua autonomia é princípio constitucional sensível (art. 34, VII, c).']],
+  ter:['Territórios Federais',false,'Não é ente federativo',['Integram a União: são autarquias territoriais, sem autonomia política.','Criação, transformação em Estado ou reintegração por lei complementar.','Governador nomeado pelo Presidente, depois de aprovado pelo Senado.','Cada um elege 4 Deputados Federais e nenhum Senador. Hoje não existe nenhum.']]};
+  const r=E[k];
+  return vzIntro('Quem é <b>ente federativo</b> e quem detém <b>soberania</b>? Escolha o integrante da organização político-administrativa.')+`<div class="vzrow">${Object.keys(E).map(x=>vzBtn('en',x,E[x][0],k===x)).join('')}</div>`+vzChip(r[1],r[2])+`<div class="vzcap">${r[3].map(t=>'• '+t).join('<br>')}</div>`+vzTips(['<b>Autonomia</b>: auto-organização, autolegislação, autoadministração e autogoverno.','<b>Soberania</b>: só da República Federativa do Brasil.','Entes: União, Estados, Distrito Federal e <b>Municípios</b>. Territórios ficam de fora.'],'Autonomia dos entes, soberania só do todo.');
+}
+function vzDpe(){
+  const n=+(VZ.df||'10');
+  const t=n*3;
+  const v=n<=12?t:36+(n-12);
+  const L=['8','10','12','13','20','70'];
+  const d=n<=12?`${n} × 3 = <b>${t}</b>. Como o resultado não passa de 36, vale a regra do triplo.`:`${n} × 3 passaria de 36. Então: 3 × 12 = 36, mais os ${n-12} Deputados Federais acima de 12, total <b>${v}</b>.`;
+  return vzIntro('O número de <b>Deputados Estaduais</b> é o triplo da bancada federal; ao chegar a 36, soma-se um por Deputado Federal acima de 12 (art. 27, caput). Escolha a bancada.')+`<div class="vzrow">${L.map(x=>vzBtn('df',x,x+' Deputados Federais',String(n)===x)).join('')}</div>`+vzChip(true,v+' Deputados Estaduais')+`<div class="vzcap">${d}</div>`+vzTips(['Mandato de <b>4 anos</b>, sistema proporcional.','O subsídio é fixado por lei de iniciativa da Assembleia, no máximo <b>75%</b> do subsídio do Deputado Federal.','Vincular automaticamente o subsídio ao dos Deputados Federais é incompatível com a autonomia (STF).'],'Triplo até 36; depois, mais um por Deputado Federal acima de 12.');
+}
+function vzDmt(){
+  const en=VZ.en2||'df',ins=VZ.ins||'jud';
+  const EN={est:'Estado',df:'Distrito Federal',ter:'Território'};
+  const IN={jud:'Poder Judiciário',mp:'Ministério Público',def:'Defensoria Pública',pol:'Polícias e bombeiros',leg:'Poder Legislativo'};
+  const D={jud:{est:['Estado','Cada Estado organiza a sua Justiça (art. 125).',0],df:['União','A União organiza e mantém o Judiciário do DF (art. 21, XIII). É o TJDFT.',1],ter:['União','A União organiza e mantém o Judiciário dos Territórios (art. 21, XIII).',1]},
+  mp:{est:['Estado','Cada Estado organiza o seu Ministério Público.',0],df:['União','O MPDFT é organizado e mantido pela União (art. 21, XIII).',1],ter:['União','O Ministério Público dos Territórios é organizado e mantido pela União (MPDFT).',1]},
+  def:{est:['Estado','A Defensoria estadual é do próprio Estado.',0],df:['Distrito Federal','Desde a EC 69/2012 a Defensoria do DF é organizada e mantida pelo próprio DF.',0],ter:['União','A Defensoria Pública dos Territórios é organizada e mantida pela União (art. 21, XIII).',1]},
+  pol:{est:['Estado','O Estado organiza e mantém polícia civil, polícia militar e corpo de bombeiros militar.',0],df:['União','A União organiza e mantém as polícias civil, penal e militar e o corpo de bombeiros do DF (art. 21, XIV) e legisla sobre seus vencimentos (Súmula Vinculante 39).',1],ter:null},
+  leg:{est:['Assembleia Legislativa','Unicameral, com Deputados Estaduais eleitos para 4 anos.',0],df:['Câmara Legislativa','Aplica-se a ela e aos Deputados Distritais o art. 27 (art. 32, § 3º).',0],ter:['Câmara Territorial','Exerce só a função de legislar. O controle externo é do Congresso, com o TCU.',0]}};
+  const r=D[ins][en];
+  const body=r?vzChip(!!r[2],'Quem organiza e mantém: '+r[0])+`<div class="vzcap">${r[1]}</div>`:`<div class="vzcap">O art. 21, XIII, trata de Judiciário, Ministério Público e Defensoria dos Territórios. Hoje não existe nenhum Território Federal.</div>`;
+  return vzIntro('O Distrito Federal e os Territórios dependem da <b>União</b> para algumas instituições. Escolha o ente e a instituição.')+`<div class="vzrow">${Object.keys(EN).map(x=>vzBtn('en2',x,EN[x],en===x)).join('')}</div><div class="vzrow">${Object.keys(IN).map(x=>vzBtn('ins',x,IN[x],ins===x)).join('')}</div>`+body+vzTips(['<b>DF</b>: Judiciário, MP e polícias com a <b>União</b>; Defensoria com o <b>próprio DF</b>.','O DF não pode ser dividido em Municípios; os Territórios podem.','A conta do Território vai ao <b>Congresso</b>, com parecer do TCU.'],'No DF, a União mantém tudo, menos a Defensoria.');
+}
+function vzAlt(){
+  const k=VZ.al||'inc';
+  const A={fus:['Fusão','A + B vira C','Os dois Estados deixam de existir e nasce um terceiro, com personalidade nova.','Sem exemplo brasileiro.'],
+  inc:['Incorporação','A é incorporado a B','O Estado A deixa de existir. O Estado B continua, com personalidade jurídica e território maior.','Guanabara incorporou-se ao Estado do Rio de Janeiro.'],
+  sub:['Subdivisão (cisão)','A vira B e C','O Estado A deixa de existir e surgem dois novos entes (Estados ou Territórios).','Proposta de dividir o Maranhão em do Norte e do Sul.'],
+  dan:['Desmembramento para anexação','A cede parte para B','Nenhum Estado desaparece: A perde território e B o recebe.','Sem exemplo citado.'],
+  dfo:['Desmembramento para formação','A cede parte e nasce D','Nenhum Estado desaparece: A perde território e dele nasce um novo ente.','Goiás cedeu território para formar o Tocantins.']};
+  let corpo;
+  if(k==='mun'){
+    corpo=vzChip(true,'Municípios: lei estadual, depois de 5 passos')+`<div class="vzcap"><b>Requisitos (art. 18, § 4º):</b><br>1. Lei complementar <b>federal</b> fixa o período.<br>2. Lei ordinária <b>federal</b> define os estudos de viabilidade.<br>3. Divulgação dos Estudos de Viabilidade Municipal.<br>4. <b>Plebiscito</b> com as populações dos Municípios envolvidos; se desfavorável, impede.<br>5. Lei ordinária <b>estadual</b>, ato discricionário da Assembleia.</div><div class="vzcap">A LC 230/2026 só regulou o <b>desmembramento de parte de um Município para incorporar a outro</b>, por 15 anos a partir de 15/4/2026, com plebiscito único nos dois Municípios. Fica vedado criar novo Município por desmembramento.</div>`;
+  }else{
+    const r=A[k];
+    corpo=vzChip(true,r[0],r[1])+`<div class="vzcap">${r[2]}<br><b>Exemplo:</b> ${r[3]}</div><div class="vzcap"><b>Requisitos para Estados (art. 18, § 3º):</b><br>1. <b>Plebiscito</b> com toda a população do Estado afetado (STF, ADI 2.650).<br>2. Oitiva das Assembleias Legislativas, que é só <b>opinativa</b>.<br>3. <b>Lei complementar</b> do Congresso Nacional, ato discricionário.</div>`;
+  }
+  return vzIntro('Mudar a estrutura da federação exige <b>plebiscito</b> e lei. Escolha o tipo de alteração.')+`<div class="vzrow">${Object.keys(A).map(x=>vzBtn('al',x,A[x][0],k===x)).join('')}${vzBtn('al','mun','Municípios',k==='mun')}</div>`+corpo+vzTips(['<b>Estados</b>: lei complementar federal; <b>Municípios</b>: lei ordinária estadual.','Plebiscito desfavorável impede a mudança; favorável não obriga o legislador.','Território também é formado por plebiscito e lei complementar.'],'Estado: lei complementar do Congresso. Município: lei estadual.');
+}
+function vzBen(){
+  const k=VZ.bm||'rio2';
+  const B={rio2:['Rio que banha mais de um Estado','União','Art. 20, III. Exemplo: o São Francisco.'],
+  rio1:['Rio ou água superficial inteira em um só Estado','Estado','Art. 26, I. Se a água sai do território do Estado, passa a ser da União.'],
+  rioe:['Rio que vem de outro país ou vai para ele','União','Art. 20, III. Exemplo: o Amazonas.'],
+  sub:['Águas subterrâneas','Estado','Art. 26, I, ressalvadas as decorrentes de obras da União.'],
+  ilhaf:['Ilha fluvial ou lacustre na fronteira com outro país','União','Art. 20, IV.'],
+  ilhai:['Ilha fluvial ou lacustre fora da zona limítrofe','Estado','Art. 26, III.'],
+  ilhac:['Ilha costeira que tem a sede de Município','Município','Art. 20, IV exclui da União essas ilhas, ressalvadas as áreas afetadas ao serviço público e a unidade ambiental federal. Exemplo: Vitória.'],
+  mar:['Terreno de marinha, mesmo em ilha sede de Município','União','Art. 20, VII. Para o STF, todos os terrenos de marinha são da União, inclusive os situados em ilhas que são bens de Municípios.'],
+  tm:['Mar territorial','União','Art. 20, VI.'],
+  pl:['Recursos naturais da plataforma continental e da zona econômica exclusiva','União','Art. 20, V.'],
+  hid:['Potencial de energia hidráulica em rio de um só Estado','União','Art. 20, VIII. Vale também para os rios estaduais.'],
+  min:['Jazida de ouro encontrada em fazenda particular','União','Art. 20, IX e art. 176. O solo continua do dono; o produto da lavra é do concessionário, que paga royalties à União.'],
+  gru:['Cavidades naturais subterrâneas e sítios arqueológicos','União','Art. 20, X.'],
+  ind:['Terras tradicionalmente ocupadas pelos índios','União','Art. 20, XI, com usufruto exclusivo dos índios. "Tradicionalmente" fala do modo de ocupação, não do tempo.'],
+  ald:['Aldeamento indígena extinto antes de 1891','Estado','Súmula 650 do STF: não alcança aldeamentos extintos. Viraram terras devolutas e passaram aos Estados (ADI 255).'],
+  dev1:['Terra devoluta indispensável à defesa, às vias federais ou à preservação ambiental','União','Art. 20, II, definidas em lei.'],
+  dev2:['Terra devoluta não compreendida entre as da União','Estado','Art. 26, IV.']};
+  const r=B[k];
+  return vzIntro('De quem é o bem? Escolha o bem e veja se pertence à <b>União</b> (art. 20), ao <b>Estado</b> (art. 26) ou ao <b>Município</b>.')+`<div class="vzrow">${Object.keys(B).map(x=>vzBtn('bm',x,B[x][0],k===x)).join('')}</div>`+vzChip(true,'Bem '+(r[1]==='União'?'da':'do')+' '+r[1])+`<div class="vzcap">${r[2]}</div>`+vzTips(['O rol do art. 20 é <b>exemplificativo</b>: inclui os bens que a União já tinha e os que lhe forem atribuídos.','Conflito entre União e Estados sobre propriedade de bens é julgado pelo <b>STF</b>.','Participação no resultado da exploração de petróleo, gás, energia hidráulica e minerais, ou compensação financeira, é assegurada a <b>todos os entes</b> (art. 20, § 1º).'],'Rio e ilha: se cruza fronteira, é da União; se fica dentro, é do Estado.');
+}
+function vzRep(){
+  const k=VZ.mt||'moeda';
+  const T={ex:['Competência exclusiva da União','Administrativa (execução de serviços), prevista no art. 21. É indelegável.'],pv:['Competência privativa da União','Legislativa, prevista no art. 22. Pode ser delegada a Estados por lei complementar, só para questões específicas e para todos eles.'],cm:['Competência comum de todos os entes','Administrativa, prevista no art. 23. Todos atuam, sem subordinação; leis complementares fixam a cooperação.'],cc:['Competência legislativa concorrente','Prevista no art. 24. A União fixa normas gerais; Estados e DF suplementam. Municípios não estão no rol.'],es:['Competência dos Estados','Remanescente (art. 25, § 1º) ou expressa, como o gás canalizado (art. 25, § 2º).'],mu:['Competência dos Municípios','Interesse local e suplementação da legislação federal e estadual (art. 30).']};
+  const M={moeda:['Emitir moeda','ex','Art. 21, VII.'],
+  guerra:['Declarar a guerra e celebrar a paz','ex','Art. 21, II.'],
+  crise:['Decretar estado de sítio, estado de defesa e intervenção federal','ex','Art. 21, V.'],
+  rodo:['Explorar o transporte rodoviário interestadual e internacional de passageiros','ex','Art. 21, XII, e. A subsidiariedade leva ao ente que consegue regular melhor.'],
+  dfpol:['Organizar e manter a polícia civil do Distrito Federal','ex','Art. 21, XIV.'],
+  dadosorg:['Organizar e fiscalizar a proteção e o tratamento de dados pessoais','ex','Art. 21, XXVI (EC 115/2022).'],
+  penal:['Legislar sobre direito penal e crimes de responsabilidade','pv','Art. 22, I e Súmula Vinculante 46.'],
+  transito:['Legislar sobre trânsito e transporte','pv','Art. 22, XI. Lei estadual ou municipal sobre cinto de segurança, por exemplo, é inconstitucional.'],
+  sismon:['Legislar sobre sistema monetário','pv','Art. 22, VI.'],
+  ldb:['Legislar sobre diretrizes e bases da educação nacional','pv','Art. 22, XXIV.'],
+  seguridade:['Legislar sobre seguridade social','pv','Art. 22, XXIII. Já a previdência social é concorrente.'],
+  direitoproc:['Legislar sobre direito processual','pv','Art. 22, I.'],
+  lot:['Legislar sobre consórcios e sorteios, inclusive loterias','pv','Art. 22, XX e Súmula Vinculante 2. Mas os Estados podem explorar loterias.'],
+  licit:['Fixar normas gerais de licitação e contratação','pv','Art. 22, XXVII. Normas específicas podem ser editadas pelos Estados.'],
+  dados:['Legislar sobre proteção e tratamento de dados pessoais','pv','Art. 22, XXX.'],
+  saude:['Cuidar da saúde e da assistência pública','cm','Art. 23, II.'],
+  ambex:['Proteger o meio ambiente e combater a poluição','cm','Art. 23, VI.'],
+  transed:['Estabelecer política de educação para a segurança do trânsito','cm','Art. 23, XII. Legislar sobre trânsito, ao contrário, é privativo da União.'],
+  ambleg:['Legislar sobre proteção do meio ambiente','cc','Art. 24, VI. O Município pode legislar se houver interesse local.'],
+  edu:['Legislar sobre educação, cultura, ensino, ciência e inovação','cc','Art. 24, IX.'],
+  prev:['Legislar sobre previdência social','cc','Art. 24, XII.'],
+  proced:['Legislar sobre procedimentos em matéria processual','cc','Art. 24, XI. Direito processual, em si, é privativo.'],
+  pcivil:['Legislar sobre organização, garantias, direitos e deveres das polícias civis','cc','Art. 24, XVI.'],
+  gas:['Explorar os serviços locais de gás canalizado','es','Art. 25, § 2º, vedada medida provisória para regulamentá-los.'],
+  rm:['Instituir regiões metropolitanas, aglomerações urbanas e microrregiões','es','Art. 25, § 3º, por lei complementar estadual.'],
+  inter:['Explorar o transporte intermunicipal','es','Pela subsidiariedade, um Município sozinho não regula o que envolve vários.'],
+  horario:['Fixar o horário do comércio local','mu','Art. 30, I e Súmula Vinculante 38. Já o horário das agências bancárias é da União.'],
+  urbano:['Organizar o transporte coletivo urbano','mu','Art. 30, V, que o declara serviço essencial.']};
+  const r=M[k],t=T[r[1]];
+  return vzIntro('Cada <b>matéria</b> tem um tipo de competência. Escolha a matéria e descubra onde ela se encaixa.')+`<div class="vzrow">${Object.keys(M).map(x=>vzBtn('mt',x,M[x][0],k===x)).join('')}</div><div class="vzcap">Matéria: <b>${r[0]}</b>.</div>`+vzChip(true,t[0])+`<div class="vzcap">${t[1]}<br>${r[2]}</div>`+vzTips(['<b>Art. 21</b>: administrativa e exclusiva. <b>Art. 22</b>: legislativa e privativa.','<b>Art. 23</b>: administrativa e comum. <b>Art. 24</b>: legislativa e concorrente, sem Municípios.','Quem executa e quem legisla podem ser entes diferentes sobre a mesma matéria.'],'21 executa, 22 legisla; 23 todos fazem, 24 todos legislam menos o Município.');
+}
+function vzCnc(){
+  const k=VZ.st||'com';
+  const S={sem:['A União ainda não editou normas gerais','Estados e DF: competência plena',true,'Estados e Distrito Federal exercem competência legislativa plena, para atender a suas peculiaridades (art. 24, § 3º). É a competência supletiva.'],
+  com:['A União já editou as normas gerais','Estados e DF: competência suplementar',true,'Estados e Distrito Federal complementam a norma geral, detalhando e adaptando, sem contrariá-la (art. 24, § 2º).'],
+  sup:['A União edita a norma geral depois de lei estadual plena','Lei estadual: eficácia suspensa no que contrariar',false,'A lei federal suspende (não revoga) a eficácia da lei estadual, só no que lhe for contrário (art. 24, § 4º). Há bloqueio de competência.'],
+  amp:['Lei estadual amplia o que a lei federal geral definiu','Lei estadual inconstitucional',false,'O Estado não pode, ao editar norma específica, ir além do que a norma geral da União permite (STF).'],
+  mun:['O Município quer legislar sobre um tema do art. 24','Só interesse local ou suplementação',true,'O art. 24 não cita os Municípios. Eles legislam sobre interesse local e suplementam a legislação federal e estadual no que couber (art. 30, I e II).'],
+  pri:['O Estado quer legislar sobre matéria do art. 22','Só com lei complementar da União',false,'Sem delegação por lei complementar, é inconstitucional. Com ela, só questões específicas e para todos os Estados e o DF (art. 22, parágrafo único).']};
+  const r=S[k];
+  return vzIntro('Na competência <b>concorrente</b>, a União fixa normas gerais e Estados e DF suplementam. Escolha a situação.')+`<div class="vzrow">${Object.keys(S).map(x=>vzBtn('st',x,S[x][0],k===x)).join('')}</div>`+vzChip(r[2],r[1])+`<div class="vzcap">${r[3]}</div>`+vzTips(['A União se limita a <b>normas gerais</b> (art. 24, § 1º).','A norma geral federal <b>suspende</b> a lei estadual contrária, não a revoga.','O modelo é o da competência concorrente <b>não cumulativa</b>, com repartição vertical.'],'Sem norma geral, o Estado legisla pleno; com ela, só suplementa.');
+}
+function vzItv(){
+  const k=VZ.hp||'iv_e';
+  const H={i:['Manter a integridade nacional (art. 34, I)','Espontânea','O Presidente age de ofício','Sim, em 24 horas','Afasta as autoridades; elas voltam ao cargo quando cessam os motivos.','fed'],
+  ii:['Repelir invasão estrangeira ou de uma unidade da Federação em outra (II)','Espontânea','O Presidente age de ofício','Sim, em 24 horas','Afasta as autoridades; elas voltam quando cessam os motivos.','fed'],
+  iii:['Pôr termo a grave comprometimento da ordem pública (III)','Espontânea','O Presidente age de ofício','Sim, em 24 horas','Afasta as autoridades; elas voltam quando cessam os motivos.','fed'],
+  v:['Reorganizar as finanças: dívida fundada suspensa por mais de dois anos sem força maior, ou receitas tributárias não entregues aos Municípios (V)','Espontânea','O Presidente age de ofício','Sim, em 24 horas','Afasta as autoridades; elas voltam quando cessam os motivos.','fed'],
+  iv_e:['Garantir o livre exercício do Executivo ou do Legislativo (IV)','Provocada','Solicitação do Poder coacto ou impedido','Sim, em 24 horas','O Presidente decide por conveniência e oportunidade: ato discricionário.','fed'],
+  iv_j:['Garantir o livre exercício do Judiciário (IV)','Provocada','Requisição do STF','Sim, em 24 horas','Requisição vincula: o Presidente deve decretar.','fed'],
+  vi_l:['Prover a execução de lei federal (VI)','Provocada','Representação do PGR ao STF (ação de executoriedade de lei federal)','Dispensado','Provida a representação, o Presidente decreta em 15 dias. Se bastar, o decreto só suspende o ato.','fed'],
+  vi_o:['Prover a execução de ordem ou decisão judicial (VI)','Provocada','Requisição do tribunal: TSE, STJ ou STF, conforme a decisão descumprida','Dispensado','Ato vinculado. TSE (Justiça Eleitoral), STJ (o próprio, Justiça Federal e Estadual) ou STF (o próprio, Trabalho, Militar e questão constitucional).','fed'],
+  vii:['Assegurar os princípios constitucionais sensíveis (VII)','Provocada','Representação do PGR ao STF (ADI interventiva)','Dispensado','Dois efeitos: invalida o ato e abre caminho para o decreto, em 15 dias. Se bastar, só suspende o ato.','fed'],
+  e1:['Dívida fundada não paga por dois anos consecutivos, sem força maior (art. 35, I)','Espontânea','O Governador age de ofício','Sim, pela Assembleia em 24 horas','Afasta as autoridades locais até cessarem os motivos.','est'],
+  e2:['Contas devidas não prestadas na forma da lei (II)','Espontânea','O Governador age de ofício','Sim, pela Assembleia em 24 horas','Afasta as autoridades locais até cessarem os motivos.','est'],
+  e3:['Mínimo da receita municipal não aplicado em ensino e saúde (III)','Espontânea','O Governador age de ofício','Sim, pela Assembleia em 24 horas','Afasta as autoridades locais até cessarem os motivos.','est'],
+  e4:['TJ dá provimento a representação para princípios da Constituição estadual ou execução de lei, ordem ou decisão judicial (IV)','Provocada','Representação do Procurador-Geral de Justiça ao Tribunal de Justiça','Dispensado','Provida, o Governador deve decretar. Se negado, não há intervenção, e não cabe recurso extraordinário (Súmula 637).','est']};
+  const r=H[k];
+  const fed=Object.keys(H).filter(x=>H[x][5]==='fed'),est=Object.keys(H).filter(x=>H[x][5]==='est');
+  const dec=r[5]==='fed'?'Presidente da República (decreto interventivo)':'Governador (decreto interventivo)';
+  return vzIntro('A <b>intervenção</b> suprime temporariamente a autonomia. Escolha a hipótese e veja quem provoca, quem decreta e se há controle político.')+`<div class="vzcap"><b>Intervenção federal (art. 34):</b></div><div class="vzrow">${fed.map(x=>vzBtn('hp',x,H[x][0].split(' (')[0],k===x)).join('')}</div><div class="vzcap"><b>Intervenção estadual (art. 35):</b></div><div class="vzrow">${est.map(x=>vzBtn('hp',x,H[x][0].split(' (')[0],k===x)).join('')}</div>`+`<div class="vzcap">Hipótese: ${r[0]}.</div>`+vzChip(r[3]!=='Dispensado','Controle político: '+r[3],r[1])+`<div class="vzcap"><b>Provocação:</b> ${r[2]}.<br><b>Decreta:</b> ${dec}.<br>${r[4]}</div>`+vzTips(['Os rols dos arts. 34 e 35 são <b>taxativos</b>; Constituição estadual não cria hipótese nova.','A União não intervém em Município de Estado; só em Município de Território.','O decreto vai ao Legislativo em <b>24 horas</b>; se rejeitado, a intervenção cessa.'],'Espontânea: o chefe do Executivo age. Provocada: precisa de solicitação, requisição ou representação.');
+}
+Object.assign(VZ_DEF,{frm:{t:'Classificações da federação',f:vzFrm,d:{sd:'seg'}},ten:{t:'Entes da federação e soberania',f:vzTen,d:{en:'mun'}},dpe:{t:'Número de Deputados Estaduais',f:vzDpe,d:{df:'10'}},dmt:{t:'DF e Territórios: o que a União mantém',f:vzDmt,d:{en2:'df',ins:'jud'}},alt:{t:'Alterações na estrutura da federação',f:vzAlt,d:{al:'inc'}},ben:{t:'Bens da União e dos Estados',f:vzBen,d:{bm:'rio2'}},rep:{t:'Repartição de competências',f:vzRep,d:{mt:'moeda'}},cnc:{t:'Competência concorrente: normas gerais',f:vzCnc,d:{st:'com'}},itv:{t:'Intervenção federal e estadual',f:vzItv,d:{hp:'iv_e'}}});
 function vzPaint(){const el=$('#vz');if(!el||!VZ.k)return;const d=VZ_DEF[VZ.k];el.innerHTML=(VZ.quiz==='1'&&VZ.k==='card')?vzQuiz():d.f();}
 ACT.viz=b=>{const k=b.dataset.t,d=VZ_DEF[k];if(!d)return;Object.keys(VZ).forEach(x=>delete VZ[x]);Object.assign(VZ,d.d,{k});sheet(d.t,'<div id="vz" class="vz"></div>',()=>{},{save:'Fechar',noSave:true,nofocus:true});vzPaint()};
 ACT.vzset=b=>{VZ[b.dataset.k]=b.dataset.v;VZ.last=b.dataset.k;vzPaint()};
