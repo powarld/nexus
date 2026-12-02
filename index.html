@@ -2984,6 +2984,99 @@ mmo:{t:"Modalidades, pregão e concorrência",f:vzMmo,d:{q7:'cin'}},
 mcn:{t:"Concurso, leilão e diálogo",f:vzMcn,d:{q8:'cnc'}},
 mcr:{t:"Critérios de julgamento",f:vzMcr,d:{q9:'mpd'}}});
 
+/* ---------- Direito Administrativo (PMDF) aula 07: Contratos administrativos ---------- */
+function vzPcd(){
+  const S={gen:["Contrato da Administração",true,"Gênero",["A Administração é parte; inclui contratos privados e administrativos.", "Privados: direito privado predominante, horizontalidade.", "Podem ter cláusulas exorbitantes se previstas expressamente."]],
+  adm:["Contrato administrativo",true,"Espécie",["Direito público predominante e verticalidade.", "Exemplos: concessão, obra pública, uso privativo de bem público.", "Bilateral; o ato administrativo é unilateral."]],
+  reg:["Art. 89",true,"Regime",["Cláusulas e preceitos de direito público: regime primário.", "Teoria geral dos contratos e direito privado: supletivos.", "Lei 14.133 vale para direta, autárquica e fundacional; estatais seguem a Lei 13.303."]],
+  esp:["Espécies",true,"Obra e serviço",["Obra: privativa de arquiteto e engenheiro; serviço de engenharia admite técnicos.", "Escopo: prazo predeterminado; contínuo: necessidade permanente.", "Entrega imediata: até 30 dias da ordem de fornecimento."]],
+  con:["Concessões",false,"Delegação",["Comum: conta e risco, tarifa; patrocinada: tarifa mais contraprestação.", "Permissão: precária, por contrato de adesão.", "Concessão de uso de bem público não delega serviço."]]};
+  return vzGen('f1','gen',S,"O <b>regime</b> dos contratos da Administração e as <b>principais espécies</b>.",["Direito público <b>primário</b>, privado <b>supletivo</b>.", "Diferença genérica: <b>cláusulas exorbitantes</b>.", "Obra: <b>arquiteto e engenheiro</b>."]);
+}
+function vzPcf(){
+  const S={cvn:["Convênio",true,"Interesse recíproco",["Contrato tem interesses opostos; convênio, recíprocos e comuns.", "Art. 184: a 14.133 se aplica no que couber.", "Art. 184-A: regime simplificado até R$ 1,5 milhão com a União."]],
+  car:["Características",true,"Contrato administrativo",["Finalidade pública, forma e procedimento legais, mutabilidade e adesão.", "Intuitu personae e cláusulas exorbitantes.", "Subcontratação só parcial, salvo retomada do seguro-garantia."]],
+  for:["Forma",true,"Art. 91 e 95",["Escrito, com forma eletrônica admitida, juntado ao processo e divulgado.", "Instrumento substituível por nota de empenho em dispensa por valor e entrega imediata.", "Verbal: nulo, salvo pronto pagamento até R$ 10 mil."]],
+  pnc:["PNCP",true,"Eficácia",["20 dias úteis na licitação; 10 dias úteis na contratação direta.", "Urgência: eficácia imediata, mas publicar no prazo, sob pena de nulidade.", "Obras: preços em 25 dias úteis e executados em 45."]],
+  cla:["Art. 92",false,"Cláusulas necessárias",["Objeto, preço, reajuste, prazos, crédito, garantias, penalidades e extinção.", "Reserva de cargos: obrigação de todo contratado (art. 116).", "Foro: em regra o da sede da Administração."]]};
+  return vzGen('f2','cvn',S,"Como o contrato é <b>formalizado</b> e divulgado.",["PNCP: condição de <b>eficácia</b>.", "Verbal só até <b>R$ 10 mil</b>.", "Subcontratação <b>parcial</b>."]);
+}
+function vzPcg(){
+  const S={cnv:["Convocação",true,"Art. 90",["Prazo do edital, prorrogável uma vez por igual período.", "Recusa injustificada: descumprimento total e perda da garantia de proposta.", "Convocação após a validade da proposta: recusa sem sanção."]],
+  rem:["Remanescentes",true,"3 fases",["Faculdade da Administração, na ordem de classificação.", "Aceitar a proposta do vencedor, negociar e cumprir a própria proposta.", "Só é punido quem recusa a terceira fase."]],
+  gar:["Garantia",true,"Arts. 96 a 102",["Discricionária, no edital; modalidade escolhida pelo contratado.", "Caução, seguro-garantia, fiança e título de capitalização.", "Até 5%, ou 10% com justificativa; proposta: até 1%."]],
+  seg:["Seguro-garantia",true,"Retomada",["Vigência igual ou superior à do contrato, com endosso.", "Cláusula de retomada em obras; grande vulto: até 30%.", "Seguradora é interveniente anuente e subcontrata."]],
+  dur:["Duração",false,"Arts. 105 a 115",["Contínuos: 5 anos, prorrogáveis até 10; TI estruturante: 15.", "Receita com investimento: até 35; monopólio: indeterminado.", "Paralisação: prorrogação do cronograma por apostila."]]};
+  return vzGen('f3','cnv',S,"<b>Convocação</b>, <b>garantia</b> e <b>prazos</b> do contrato.",["Prazo de assinatura: <b>prorrogável uma vez</b>.", "Garantia: <b>5%</b>, até <b>10%</b>.", "Contínuos: <b>5 + 5 anos</b>."]);
+}
+function vzPce(){
+  const S={exo:["Rol exorbitante",true,"Prerrogativas",["Modificar, extinguir, fiscalizar, sancionar e ocupar.", "Exigir garantia e medidas de compensação.", "Fundamento: supremacia do interesse público."]],
+  exc:["Exceção",true,"Contrato não cumprido",["O contratado suporta atrasos por 2 meses da nota fiscal.", "Não vale em calamidade, perturbação da ordem ou guerra.", "Fundamento: continuidade do serviço público."]],
+  fis:["Fiscalização",true,"Arts. 117 e 118",["Fiscais e substitutos; assessoria jurídica e controle interno auxiliam.", "Permitido contratar terceiros, com responsabilidade objetiva.", "Preposto é do contratado."]],
+  res:["Responsabilidade",true,"Art. 121",["Somente o contratado responde pelos encargos.", "Dedicação exclusiva com falha de fiscalização: solidária previdenciária e subsidiária trabalhista.", "Tema 118: o autor prova a negligência."]],
+  rec:["Recebimento",false,"Art. 140",["Provisório pelo fiscal; definitivo por servidor ou comissão.", "Obra: garantia mínima de 5 anos.", "Projetista responde objetivamente mesmo após o recebimento."]]};
+  return vzGen('f4','exo',S,"As <b>prerrogativas</b> da Administração e a <b>responsabilidade</b> pela execução.",["Exceção do contrato: <b>2 meses</b>.", "Encargos: <b>só o contratado</b>.", "Provisório: <b>fiscal</b>."]);
+}
+function vzPpg(){
+  const S={ord:["Ordem cronológica",true,"Art. 141",["Fila por fonte e por categoria: bens, locações, serviços e obras.", "Alteração com justificativa prévia e comunicação ao controle.", "Divulgação mensal da ordem."]],
+  ant:["Pagamento antecipado",true,"Art. 145",["Vedado em regra.", "Exceção: sensível economia ou condição indispensável, justificada e prevista no edital.", "Garantia adicional é faculdade; sem execução, devolve-se o valor."]],
+  inc:["Parcela incontroversa",true,"Art. 143",["Controvérsia sobre quantidade, qualidade ou dimensão não trava o pagamento.", "A parte incontroversa é liberada no prazo.", "Exemplo: 14,5 km de 15 km."]],
+  var:["Remuneração variável",true,"Art. 144",["Metas, qualidade, sustentabilidade e prazos de entrega.", "Prevista no edital e no contrato; vale também para engenharia.", "Contrato de eficiência: percentual da economia."]],
+  con:["Conta vinculada",false,"Art. 142",["Movimentação só com autorização da Administração.", "Usada na dedicação exclusiva (férias, 13º).", "Valores absolutamente impenhoráveis."]]};
+  return vzGen('f5','ord',S,"As regras de <b>pagamento</b> do contrato.",["Antecipado: <b>exceção</b> prevista no edital.", "Parcela <b>incontroversa</b> é paga.", "Várias <b>filas</b> cronológicas."]);
+}
+function vzPex(){
+  const S={for:["Formas",true,"Art. 138",["Unilateral, consensual, arbitral ou judicial.", "Só a unilateral é cláusula exorbitante.", "Não cabe se o descumprimento decorre da conduta da Administração."]],
+  adm:["Fatos da Administração",true,"Direito do contratado",["Supressão acima do limite e suspensão por mais de 3 meses.", "Suspensões que somem 90 dias úteis; atraso superior a 2 meses.", "Não liberação de área ou licença ambiental."]],
+  ass:["Sem culpa da Administração",true,"Art. 139",["Assunção imediata do objeto e ocupação.", "Execução da garantia e retenção de créditos.", "Ocupação exige autorização de ministro ou secretário."]],
+  cul:["Culpa da Administração",true,"Art. 138, § 2º",["Ressarcimento dos prejuízos comprovados.", "Devolução da garantia e pagamento até a extinção.", "Custo de desmobilização."]],
+  nul:["Nulidade",false,"Arts. 147 a 149",["Saneamento primeiro; anula só se insanável e de interesse público.", "Efeito retroativo; modulação de até 6 meses, prorrogável uma vez.", "Indenização, salvo se o contratado deu causa."]]};
+  return vzGen('f6','for',S,"Como o contrato <b>se extingue</b> e quando é <b>anulado</b>.",["Motivação, <b>contraditório</b> e ampla defesa.", "Atraso do pagamento: <b>2 meses</b>.", "Modulação: <b>6 meses</b>."]);
+}
+function vzPal(){
+  const S={alt:["Alteração",true,"Art. 124",["Unilateral, qualitativa ou quantitativa.", "Por acordo: garantia, regime, pagamento e equilíbrio.", "Por acordo não é exorbitante."]],
+  lim:["Limites",true,"Arts. 125 e 126",["Acréscimos e supressões de até 25%; reforma, acréscimo de 50%.", "Não pode transfigurar o objeto.", "Cláusulas econômicas exigem concordância."]],
+  mat:["Matriz de riscos",true,"Art. 103",["Análise de riscos é obrigatória; matriz é facultativa.", "Obrigatória em grande vulto e em contratação integrada e semi-integrada.", "Não cobre alteração unilateral nem tributo superveniente."]],
+  rea:["Reajuste e repactuação",true,"Previsíveis",["Reajuste: índice; repactuação: custos de mão de obra.", "Data-base: orçamento estimado; interregno mínimo de 1 ano.", "Formalização por apostila."]],
+  rev:["Revisão",false,"Imprevisível",["Fato imprevisível ou alteração unilateral que afeta a equação.", "Formalizada por aditamento.", "Pedido na vigência e antes da prorrogação."]]};
+  return vzGen('f7','alt',S,"<b>Alterar</b> o contrato e manter o <b>equilíbrio</b>.",["Limites: <b>25%</b> e <b>50%</b>.", "Reajuste: <b>apostila</b>; revisão: <b>aditivo</b>.", "Matriz de riscos: <b>facultativa</b>."]);
+}
+function vzPim(){
+  const S={fun:["Fundamento",true,"Rebus sic stantibus",["Pacta sunt servanda mitigado.", "Fatos extraordinários e imprevisíveis geram revisão ou extinção sem culpa.", "Álea ordinária é risco do contratado."]],
+  cfm:["Caso fortuito e força maior",true,"Natureza ou terceiros",["Eventos inevitáveis e alheios às partes.", "Mesmos efeitos na lei.", "Não vale se o contratado contribuiu."]],
+  pri:["Fato do príncipe",true,"Geral e reflexo",["Determinação estatal geral que atinge o contrato indiretamente.", "Exemplo: tributos; art. 134 altera preços para mais ou para menos.", "Fundamento: poder de império."]],
+  adm:["Fato da administração",true,"Direto e específico",["Ação ou omissão do poder público como parte contratante.", "Exemplo: não liberar o local; atrasar pagamentos.", "É descumprimento da Administração."]],
+  mei:["Meios alternativos",false,"Arts. 151 a 154",["Conciliação, mediação, comitê de disputas e arbitragem; rol exemplificativo.", "Só direitos patrimoniais disponíveis; arbitragem de direito e pública.", "Contrato já formalizado pode ser aditado."]]};
+  return vzGen('f8','fun',S,"As <b>espécies</b> da teoria da imprevisão e os <b>meios alternativos</b>.",["Príncipe: <b>geral e reflexo</b>.", "Administração: <b>direto e específico</b>.", "Só direitos <b>disponíveis</b>."]);
+}
+function vzPsa(){
+  const S={inf:["Infrações",true,"Art. 155",["Inexecução parcial, grave ou total.", "Não manter a proposta, documento falso, fraude e comportamento inidôneo.", "Ato lesivo da Lei Anticorrupção."]],
+  san:["Sanções",true,"Art. 156",["Advertência, multa, impedimento e inidoneidade.", "Só a multa cumula com as demais.", "A reparação do dano nunca é excluída."]],
+  pen:["Aplicação",true,"Prazos e competência",["Advertência: inexecução parcial; multa: 0,5% a 30%.", "Impedimento até 3 anos no ente; inidoneidade de 3 a 6 anos em todos.", "Inidoneidade: competência exclusiva da autoridade máxima."]],
+  pro:["Procedimento",true,"Art. 158",["Multa: defesa em 15 dias úteis.", "Impedimento e inidoneidade: processo por comissão de 2 ou mais servidores estáveis.", "Prescrição de 5 anos; instauração interrompe."]],
+  reb:["Reabilitação",false,"Art. 163",["Perante a autoridade que aplicou a sanção.", "Reparação integral, multa paga e prazo mínimo de 1 ou 3 anos.", "Análise jurídica prévia."]]};
+  return vzGen('f9','inf',S,"As <b>sanções</b> da Lei 14.133 e a forma de aplicá-las.",["Multa: <b>0,5% a 30%</b>.", "Impedimento: <b>até 3 anos</b>.", "Inidoneidade: <b>3 a 6 anos</b>."]);
+}
+function vzPrc(){
+  const S={imp:["Impugnação",true,"Art. 164",["Qualquer pessoa, até 3 dias úteis antes da abertura.", "Resposta em até 3 dias úteis, em sítio oficial.", "Também serve para pedir esclarecimento."]],
+  rec:["Recursos",true,"Art. 165",["3 dias úteis contra julgamento, habilitação, anulação e extinção unilateral.", "Intenção imediata de recorrer, sob pena de preclusão.", "Acolhimento invalida só o ato insuscetível de aproveitamento."]],
+  san:["Recursos de sanção",true,"15 dias úteis",["Recurso contra advertência, multa e impedimento.", "Pedido de reconsideração contra a inidoneidade.", "Efeito suspensivo."]],
+  con:["Controle",true,"3 linhas de defesa",["1ª: servidores, agentes de licitação e governança.", "2ª: jurídico e controle interno do órgão.", "3ª: controle central e tribunal de contas; o Judiciário não integra."]],
+  pnc:["PNCP",false,"Arts. 174 e 175",["Divulgação centralizada e obrigatória.", "Planos, editais, contratos, aditivos e atas de registro de preços.", "Municípios até 20 mil habitantes: 6 anos para adotar."]]};
+  return vzGen('f0','imp',S,"<b>Impugnação, recursos, controle</b> e <b>PNCP</b>.",["Recurso: <b>3 dias úteis</b>; sanção: <b>15</b>.", "Controle: <b>3 linhas</b> de defesa.", "PNCP: divulgação <b>obrigatória</b>."]);
+}
+Object.assign(VZ_DEF,{
+pcd:{t:"Contratos: conceito e regime",f:vzPcd,d:{f1:'gen'}},
+pcf:{t:"Características e formalização",f:vzPcf,d:{f2:'cvn'}},
+pcg:{t:"Convocação, garantia e duração",f:vzPcg,d:{f3:'cnv'}},
+pce:{t:"Exorbitantes, fiscalização e recebimento",f:vzPce,d:{f4:'exo'}},
+ppg:{t:"Pagamentos e remuneração variável",f:vzPpg,d:{f5:'ord'}},
+pex:{t:"Extinção e nulidades",f:vzPex,d:{f6:'for'}},
+pal:{t:"Alteração e equilíbrio",f:vzPal,d:{f7:'alt'}},
+pim:{t:"Imprevisão e meios alternativos",f:vzPim,d:{f8:'fun'}},
+psa:{t:"Infrações e sanções",f:vzPsa,d:{f9:'inf'}},
+prc:{t:"Recursos, controle e PNCP",f:vzPrc,d:{f0:'imp'}}});
+
 function vzPaint(){const el=$('#vz');if(!el||!VZ.k)return;const d=VZ_DEF[VZ.k];el.innerHTML=(VZ.quiz==='1'&&VZ.k==='card')?vzQuiz():d.f();}
 ACT.viz=b=>{const k=b.dataset.t,d=VZ_DEF[k];if(!d)return;Object.keys(VZ).forEach(x=>delete VZ[x]);Object.assign(VZ,d.d,{k});sheet(d.t,'<div id="vz" class="vz"></div>',()=>{},{save:'Fechar',noSave:true,nofocus:true});vzPaint()};
 ACT.vzset=b=>{VZ[b.dataset.k]=b.dataset.v;VZ.last=b.dataset.k;vzPaint()};
