@@ -2723,6 +2723,90 @@ yre:{t:"Ação de reparação e regresso",f:vzYre,d:{y6:'aco'}},
 ypc:{t:"Prescrição nas ações de reparação",f:vzYpc,d:{y7:'les'}},
 yat:{t:"Atos legislativos, jurisdicionais e cartórios",f:vzYat,d:{y8:'leg'}}});
 
+/* ---------- Direito Administrativo (PMDF) aula 13: Processo administrativo federal ---------- */
+function vzJlp(){
+  const S={pro:["Processo e procedimento",true,"Relação e etapas",["Processo: relação jurídica complexa, com resultado final.", "Procedimento: conjunto de atos e atividades sucessivas.", "Na prática, os termos são usados sem distinção."]],
+  fed:["Lei federal",true,"Só a União",["Normas básicas na Administração federal direta e indireta.", "Não obriga os demais entes, que têm lei própria.", "Serve de referência aos demais entes."]],
+  pod:["Outros Poderes",true,"Função administrativa",["Aplica-se ao Legislativo e ao Judiciário da União.", "Só quando exercem função administrativa.", "Não alcança as funções jurisdicional e legislativa."]],
+  sub:["Caráter subsidiário",true,"Art. 69",["Processos específicos seguem lei própria.", "A Lei 9.784 só preenche as omissões.", "Sem lei específica, aplica-se por inteiro."]],
+  est:["Estados, Municípios e DF",false,"Súmula 633/STJ",["Aplicação subsidiária se não houver lei local.", "Vale também para o prazo decadencial.", "No DF, a Lei Distrital 2.834/2001 manda aplicar a federal."]]};
+  return vzGen('j1','pro',S,"A quem a <b>Lei 9.784/1999</b> se aplica e quando ela é <b>subsidiária</b>.",["Lei <b>federal</b>: direta e indireta da União.", "Legislativo e Judiciário: só na <b>função administrativa</b>.", "Com lei própria, aplica-se <b>subsidiariamente</b>."]);
+}
+function vzJpn(){
+  const S={art:["Art. 2º, caput",true,"Onze princípios",["Legalidade, finalidade, motivação, razoabilidade e proporcionalidade.", "Moralidade, ampla defesa, contraditório e segurança jurídica.", "Interesse público e eficiência; rol não exaustivo."]],
+  mne:["Mnemônico",true,"SERá FÁCIL Pro MoMo",["SE-R: Segurança jurídica, Eficiência, Razoabilidade.", "FÁCIL: Finalidade, Ampla defesa, Contraditório, Interesse público, Legalidade.", "Pro MoMo: Proporcionalidade, Moralidade, Motivação."]],
+  ofi:["Oficialidade",true,"Impulso de ofício",["A Administração inicia e dá impulso ao processo até a decisão.", "Permite a revisão das próprias decisões (autotutela).", "Base: arts. 2º, 5º, 29 e 65."]],
+  inf:["Informalismo e gratuidade",true,"Sem rigor",["Forma só quando a lei exigir; processo escrito e documentado.", "Vedada a cobrança de despesas processuais, salvo lei.", "Também chamado de formalismo moderado."]],
+  ver:["Verdade material",false,"Poder-dever",["A Administração produz provas para chegar à verdade dos fatos.", "Não fica restrita ao que as partes demonstrarem.", "Admite provas relevantes mesmo após a fase própria."]]};
+  return vzGen('j2','art',S,"Os <b>princípios do art. 2º</b> e os que a doutrina acrescenta.",["Caput: <b>11 princípios</b>.", "Mnemônico <b>SERá FÁCIL Pro MoMo</b>.", "Informalismo, gratuidade e oficialidade."]);
+}
+function vzJdr(){
+  const S={dir:["Direitos (art. 3º)",true,"Rol exemplificativo",["Ser tratado com respeito pelas autoridades e servidores.", "Ter ciência da tramitação, vista dos autos e cópias.", "Formular alegações e apresentar documentos antes da decisão."]],
+  adv:["Advogado",true,"Facultativo",["O administrado pode atuar diretamente ou com advogado.", "Se a lei exigir a representação, a falta gera nulidade.", "SV 5: no PAD, a falta de defesa técnica não ofende a Constituição."]],
+  exc:["Exceção ao SV 5",true,"Falta grave de preso",["Procedimento disciplinar para apurar falta grave de preso.", "Há risco à liberdade, com impacto na progressão de regime.", "Exige advogado constituído ou defensor público."]],
+  dev:["Deveres (art. 4º)",true,"Quatro deveres",["Expor os fatos conforme a verdade.", "Proceder com lealdade, urbanidade e boa-fé; não agir de modo temerário.", "Prestar informações solicitadas e colaborar com o esclarecimento."]],
+  pri:["Prioridade (art. 69-A)",false,"Três grupos",["Pessoa com 60 anos ou mais.", "Pessoa com deficiência, física ou mental.", "Pessoa com doença grave; requer-se com prova da condição."]]};
+  return vzGen('j3','dir',S,"O que o administrado <b>pode</b>, o que <b>deve</b> e quem tem <b>prioridade</b>.",["Advogado: <b>facultativo</b>.", "Prioridade: <b>60 anos ou mais</b>, deficiência, doença grave.", "SV 5: defesa técnica não é obrigatória no PAD."]);
+}
+function vzJim(){
+  const S={ini:["Início",true,"Duas vias",["De ofício, pela própria Administração.", "A pedido do interessado, por escrito, salvo solicitação oral admitida.", "Vedada a recusa imotivada de documentos."]],
+  leg:["Legitimados (art. 9º)",true,"Quatro grupos",["Quem inicia o processo e quem tem interesses afetados.", "Organizações e associações, quanto a interesses coletivos.", "Pessoas ou associações, quanto a interesses difusos."]],
+  imp:["Impedimento (art. 18)",true,"Hipóteses objetivas",["Interesse direto ou indireto na matéria.", "Perito, testemunha ou representante, ou parentes até o 3º grau.", "Litígio, judicial ou administrativo, com o interessado ou seu cônjuge ou companheiro."]],
+  sus:["Suspeição (art. 20)",true,"Hipóteses subjetivas",["Amizade íntima ou inimizade notória com o interessado ou parentes.", "A autoridade não é obrigada a declarar a suspeição.", "Presunção relativa, que pode ser sanada se não alegada."]],
+  rec:["Efeitos e recurso",false,"Arts. 19 e 21",["O impedido deve comunicar e se abster; a omissão é falta grave.", "Indeferida a suspeição, cabe recurso.", "O recurso é sem efeito suspensivo."]]};
+  return vzGen('j4','ini',S,"Como o processo <b>começa</b> e como a lei protege a <b>imparcialidade</b>.",["Início: <b>de ofício</b> ou <b>a pedido</b>.", "Impedimento: <b>objetivo</b>, com dever de declarar.", "Suspeição: <b>subjetiva</b>, facultativa."]);
+}
+function vzJfi(){
+  const S={for:["Forma e prazos",true,"Informalismo",["Atos sem forma determinada, salvo exigência legal.", "Escritos, em vernáculo, com data, local e assinatura.", "Prazo geral de 5 dias, dilatável até o dobro."]],
+  int:["Intimação",true,"Ciência",["Antecedência mínima de 3 dias úteis para comparecimento.", "Por ciência, via postal, telegrama ou outro meio; sem hierarquia.", "Nula se irregular, mas o comparecimento supre a falta."]],
+  ins:["Instrução",true,"De ofício",["Provas ilícitas são inadmissíveis.", "Consulta pública e audiência pública, para matéria de interesse geral.", "Recusam-se, motivadamente, provas ilícitas, impertinentes, desnecessárias ou protelatórias."]],
+  par:["Parecer e manifestação",true,"Prazos",["Parecer em até 15 dias.", "Obrigatório e vinculante: o processo não segue sem ele.", "Encerrada a instrução, 10 dias para o interessado se manifestar."]],
+  dco:["Decisão coordenada",false,"Art. 49-A",["Três ou mais setores, órgãos ou entidades.", "Quando houver relevância da matéria e discordância que prejudique a celeridade.", "Não cabe em licitação, poder sancionador e Poderes distintos."]]};
+  return vzGen('j5','for',S,"Forma, <b>intimação</b>, <b>instrução</b> e <b>decisão coordenada</b>.",["Intimação: <b>3 dias úteis</b>.", "Parecer: <b>15 dias</b>; manifestação: <b>10 dias</b>.", "Decisão coordenada: <b>3 ou mais</b> órgãos."]);
+}
+function vzJdm(){
+  const S={dec:["Dever de decidir",true,"Arts. 48 e 49",["A Administração deve decidir nos processos e solicitações.", "Até 30 dias após a instrução.", "Prorrogação por igual período, motivada."]],
+  mot:["Quando motivar",true,"Art. 50",["Atos que neguem ou limitem direitos e que imponham sanções.", "Decisão de recursos, de reexame de ofício e de concurso.", "Dispensa de licitação, anulação, revogação, suspensão e convalidação."]],
+  ali:["Motivação aliunde",true,"Remete ao parecer",["Explícita, clara e congruente.", "Pode concordar com fundamentos de pareceres e decisões anteriores.", "Esses fundamentos integram o ato."]],
+  col:["Colegiados e meio mecânico",true,"Parágrafos 2º e 3º",["Decisões de colegiados ou orais: motivação em ata ou termo escrito.", "Reprodução mecânica de fundamentos para casos iguais.", "Desde que não prejudique direito ou garantia."]],
+  des:["Desistência e extinção",false,"Arts. 51 e 52",["Desistir ou renunciar a direitos disponíveis, por escrito.", "Não impede o prosseguimento se o interesse público exigir.", "Extingue-se o processo quando exaurida a finalidade ou o objeto ficar impossível."]]};
+  return vzGen('j6','dec',S,"Prazo para <b>decidir</b>, casos de <b>motivação</b> e <b>desistência</b>.",["Decidir em <b>30 dias</b>, prorrogáveis.", "Motivação <b>aliunde</b> é admitida.", "Desistência não impede o prosseguimento."]);
+}
+function vzJrv(){
+  const S={cab:["Cabimento e trâmite",true,"Art. 56",["Cabe por razões de legalidade e de mérito.", "Dirigido a quem decidiu, que reconsidera em 5 dias ou encaminha ao superior.", "No máximo, 3 instâncias administrativas."]],
+  cau:["Sem caução",true,"SV 21",["É inconstitucional exigir depósito ou arrolamento prévios.", "A interposição independe de caução.", "Qualquer norma em sentido contrário é inconstitucional."]],
+  pra:["Prazos",true,"Arts. 59 e 63",["10 dias para interpor, contados da ciência; prazo preclusivo.", "30 dias para decidir, prorrogáveis; prazo impróprio.", "Não se conhece o recurso fora do prazo, perante órgão incompetente, de não legitimado ou após exaurida a esfera administrativa."]],
+  efe:["Efeitos e decisão",true,"Arts. 61 e 64",["Em regra, só efeito devolutivo.", "Com justo receio de prejuízo, pode haver efeito suspensivo.", "O órgão pode confirmar, modificar, anular ou revogar; cabe agravamento com ciência prévia."]],
+  rev:["Revisão",false,"Art. 65",["A qualquer tempo, a pedido ou de ofício, com fatos novos.", "Cabe em processos de que resultem sanções.", "Não pode resultar em agravamento da sanção."]]};
+  return vzGen('j7','cab',S,"Prazos, efeitos e limites do <b>recurso</b> e da <b>revisão</b>.",["Recurso: <b>10-5-30</b>.", "Sem caução (<b>SV 21</b>) e sem efeito suspensivo.", "Recurso pode agravar; revisão não."]);
+}
+function vzJcg(){
+  const S={reg:["Regra",true,"Art. 11",["A competência é irrenunciável.", "Exerce-se pelo órgão a que foi atribuída como própria.", "Salvo delegação e avocação legalmente admitidas."]],
+  del:["Delegação",true,"Art. 12",["Delega-se parte da competência, se não houver impedimento legal.", "Mesmo a órgãos ou titulares não subordinados hierarquicamente.", "Colegiados podem delegar aos respectivos presidentes."]],
+  veg:["Vedada a delegação",true,"Art. 13",["A edição de atos de caráter normativo.", "A decisão de recursos administrativos.", "As matérias de competência exclusiva."]],
+  ato:["Ato de delegação",true,"Art. 14",["Publicado no meio oficial, assim como a revogação.", "A decisão menciona a delegação e é considerada editada pelo delegado.", "Pode conter ressalva do exercício da atribuição."]],
+  avo:["Avocação",false,"Art. 15",["Temporária e excepcional.", "Por motivos relevantes devidamente justificados.", "Da competência de órgão hierarquicamente inferior."]]};
+  return vzGen('j8','reg',S,"O que se pode <b>delegar</b>, o que se pode <b>avocar</b>.",["Competência <b>irrenunciável</b>.", "Indelegáveis: <b>normativos, recursos, exclusiva</b>.", "Avocação <b>temporária</b>."]);
+}
+function vzJat(){
+  const S={aut:["Súmula 473/STF",true,"Autotutela",["Anular os próprios atos ilegais, pois deles não se originam direitos.", "Revogar por conveniência e oportunidade, respeitados os direitos adquiridos.", "Sempre ressalvada a apreciação judicial."]],
+  dec:["Decadência (art. 54)",true,"Cinco anos",["Decai em 5 anos o direito de anular atos de efeitos favoráveis.", "Conta-se da prática do ato, salvo comprovada má-fé.", "Efeitos patrimoniais contínuos: conta-se do primeiro pagamento."]],
+  inc:["Inconstitucionalidade",true,"Sem decadência",["Flagrante inconstitucionalidade não se submete ao prazo.", "Exemplo: provimento efetivo sem concurso público.", "Atos anteriores à lei: 5 anos da vigência da Lei 9.784."]],
+  con:["Convalidação (art. 55)",true,"Defeito sanável",["Sem lesão ao interesse público nem prejuízo a terceiros.", "Feita pela própria Administração.", "Forma e competência não exclusiva: FoCo."]],
+  pre:["Prescrição do fundo de direito",false,"Tema 1410/STJ",["Exige negativa expressa do direito.", "Por ato normativo de efeito concreto ou ato formalizado com ciência.", "A mera omissão não inicia o prazo; Súmula 85 limita às parcelas de 5 anos."]]};
+  return vzGen('j9','aut',S,"<b>Anulação</b>, <b>decadência de 5 anos</b> e a jurisprudência do tema.",["Anular ato favorável: <b>5 anos</b>.", "Exceção: <b>má-fé</b>.", "Efeitos contínuos: <b>primeiro pagamento</b>."]);
+}
+Object.assign(VZ_DEF,{
+jlp:{t:"Abrangência da Lei 9.784",f:vzJlp,d:{j1:'pro'}},
+jpn:{t:"Princípios do processo administrativo",f:vzJpn,d:{j2:'art'}},
+jdr:{t:"Direitos, deveres e prioridade",f:vzJdr,d:{j3:'dir'}},
+jim:{t:"Início, impedimento e suspeição",f:vzJim,d:{j4:'ini'}},
+jfi:{t:"Atos, intimação e instrução",f:vzJfi,d:{j5:'for'}},
+jdm:{t:"Decisão e motivação",f:vzJdm,d:{j6:'dec'}},
+jrv:{t:"Recursos e revisão",f:vzJrv,d:{j7:'cab'}},
+jcg:{t:"Competência e delegação",f:vzJcg,d:{j8:'reg'}},
+jat:{t:"Autotutela e decadência",f:vzJat,d:{j9:'aut'}}});
+
 function vzPaint(){const el=$('#vz');if(!el||!VZ.k)return;const d=VZ_DEF[VZ.k];el.innerHTML=(VZ.quiz==='1'&&VZ.k==='card')?vzQuiz():d.f();}
 ACT.viz=b=>{const k=b.dataset.t,d=VZ_DEF[k];if(!d)return;Object.keys(VZ).forEach(x=>delete VZ[x]);Object.assign(VZ,d.d,{k});sheet(d.t,'<div id="vz" class="vz"></div>',()=>{},{save:'Fechar',noSave:true,nofocus:true});vzPaint()};
 ACT.vzset=b=>{VZ[b.dataset.k]=b.dataset.v;VZ.last=b.dataset.k;vzPaint()};
