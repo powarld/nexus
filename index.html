@@ -3077,6 +3077,98 @@ pim:{t:"Imprevisão e meios alternativos",f:vzPim,d:{f8:'fun'}},
 psa:{t:"Infrações e sanções",f:vzPsa,d:{f9:'inf'}},
 prc:{t:"Recursos, controle e PNCP",f:vzPrc,d:{f0:'imp'}}});
 
+/* ---------- Direito Administrativo (PMDF) aula 14: Improbidade administrativa ---------- */
+function vzRcn(){
+  const S={cf:["Constituição",true,"Art. 37, § 4º",["Suspensão dos direitos políticos, perda da função, indisponibilidade dos bens e ressarcimento ao erário.", "Na forma e gradação previstas em lei, sem prejuízo da ação penal.", "Art. 15, V: improbidade gera suspensão, e não perda ou cassação."]],
+  lei:["Lei nacional",true,"Todos os entes",["Alcança a administração direta e indireta, de todos os Poderes e entes.", "Sujeitos nos arts. 1º a 3º, atos nos arts. 9º a 11, sanções no art. 12 e ação no art. 17.", "Competência privativa da União para legislar (art. 22)."]],
+  nat:["Natureza",true,"Civil e política",["Ilícito de natureza civil e política (Di Pietro); a ação não é penal.", "A mesma conduta pode ser improbidade e crime, em ações independentes.", "Sanções só pelo Judiciário, em ação do MP ou da pessoa jurídica interessada."]],
+  ilg:["Ilegalidade qualificada",false,"Gênero e espécie",["Ilegalidade é gênero; nem toda ilegalidade é improbidade.", "Improbidade é ilegalidade qualificada por desonestidade, malícia e dolo.", "Dano culposo com veículo oficial não é improbidade."]]};
+  return vzGen('d1','cf',S,"Onde nasce a <b>improbidade</b> e qual é a sua <b>natureza</b>.",["Art. 37, § 4º: <b>suspensão</b> dos direitos políticos, não cassação.", "Ilícito <b>civil e político</b>, não crime.", "Sanção só pelo <b>Judiciário</b>."]);
+}
+function vzRdl(){
+  const S={dol:["Dolo",true,"Vontade livre e consciente",["Art. 1º, § 2º: vontade livre e consciente de alcançar o resultado ilícito tipificado.", "Não basta a voluntariedade do agente; o dolo genérico não basta mais.", "Modalidade culposa foi extinta, inclusive na lesão ao erário."]],
+  fun:["Exercício da função",true,"Sem dolo, sem improbidade",["Art. 1º, § 3º: o mero exercício de função ou competência sem ato doloso com fim ilícito afasta a responsabilidade.", "Negligência, imprudência e imperícia ficam de fora.", "Ressarcimento civil por culpa continua possível."]],
+  div:["Divergência interpretativa",true,"Art. 1º, § 8º",["Não é improbidade a ação decorrente de divergência interpretativa baseada em jurisprudência, ainda que não pacificada.", "STF: vale se não houver dolo ou erro grosseiro; decisão singular não serve.", "Jurisprudência dos Tribunais Superiores ou colegiado de 2º grau transitado."]],
+  san:["Direito sancionador",true,"Art. 1º, § 4º",["Aplicam-se os princípios do direito administrativo sancionador.", "Entre eles: devido processo, contraditório, legalidade, razoabilidade, proporcionalidade e individualização da pena.", "Fundamento: natureza civil, tempus regit actum."]],
+  ret:["Tema 1.199",false,"Retroatividade",["Com trânsito em julgado: a revogação da modalidade culposa não retroage.", "Sem trânsito: aplica-se aos atos culposos, e o juízo analisa se houve dolo.", "Novo regime prescricional não retroage; marco em 26/10/2021."]]};
+  return vzGen('d2','dol',S,"O que a <b>Lei 14.230/2021</b> mudou e como a mudança alcança os processos antigos.",["<b>Dolo específico</b> em todas as espécies.", "<b>Voluntariedade</b> não basta.", "Tema 1.199: não retroage com <b>trânsito em julgado</b>."]);
+}
+function vzRsj(){
+  const S={pas:["Sujeito passivo",true,"Art. 1º, §§ 5º a 7º",["Administração direta e indireta, dos três Poderes e de todos os entes.", "Entidade privada que receba subvenção, benefício ou incentivo fiscal ou creditício.", "Entidade privada criada ou custeada pelo erário: ressarcimento limitado à repercussão sobre a contribuição pública."]],
+  ati:["Sujeito ativo",true,"Agente público (art. 2º)",["Agente político, servidor e todo aquele que exerce mandato, cargo, emprego ou função, ainda que transitoriamente ou sem remuneração.", "Inclui o mesário eleitoral e o empregado público.", "Exceção: o Presidente da República, que só responde por crime de responsabilidade."]],
+  par:["Particular em parceria",true,"Parágrafo único do art. 2º",["Convênio, contrato de repasse, contrato de gestão, termo de parceria, termo de cooperação ou ajuste equivalente.", "Sujeita-se à LIA quanto aos recursos de origem pública.", "Rol exemplificativo."]],
+  ter:["Terceiro",true,"Art. 3º",["Quem, mesmo sem ser agente público, induz ou concorre dolosamente para o ato.", "Não atua isoladamente; não sofre pena incompatível, como a perda da função.", "Pessoa jurídica pode responder; a Lei Anticorrupção afasta a dupla punição."]],
+  suc:["Sucessores",false,"Arts. 8º e 8º-A",["Só reparam o dano ou devolvem o enriquecimento, até o limite da herança ou do patrimônio transferido.", "Sanções pessoais não passam.", "Fusão e incorporação: reparação integral até o patrimônio transferido, salvo fraude comprovada."]]};
+  return vzGen('d3','pas',S,"Quem <b>sofre</b>, quem <b>pratica</b> e quem <b>responde depois</b> do ato.",["Passivo: administração e entidades que recebem <b>dinheiro público</b>.", "Ativo: <b>agente público</b>, inclusive político.", "Sucessor: só <b>reparar</b>, até o limite da herança."]);
+}
+function vzRen(){
+  const S={cap:["Caput",true,"Vantagem indevida",["Auferir, mediante ato doloso, vantagem patrimonial indevida em razão do cargo, mandato, função, emprego ou atividade.", "Rol exemplificativo (e notadamente).", "Pode ou não lesar o erário."]],
+  i:["Incisos I a III",true,"Comissão e preço",["I: receber dinheiro, bem ou vantagem de quem tenha interesse atingível pelo agente.", "II: vantagem para facilitar compra por preço superior ao de mercado.", "III: vantagem para facilitar venda ou locação por preço inferior."]],
+  iv:["Incisos IV a VI",true,"Uso e tolerância",["IV: usar bem móvel ou trabalho de servidores e terceirizados em obra ou serviço particular.", "V: receber vantagem para tolerar jogo de azar, lenocínio, narcotráfico, contrabando ou usura; basta aceitar a promessa.", "VI: vantagem para declaração falsa sobre obra, serviço ou mercadoria."]],
+  vi:["Incisos VII a X",true,"Patrimônio e lobby",["VII: adquirir bens desproporcionais à evolução patrimonial, em razão do cargo; o agente pode provar origem lícita.", "VIII: aceitar emprego ou consultoria de quem tenha interesse atingível.", "IX: vantagem para intermediar verba pública; X: vantagem para omitir ato de ofício."]],
+  xi:["Incisos XI e XII",false,"Incorporar e usar",["XI: incorporar ao patrimônio bens ou verbas do acervo público.", "XII: usar em proveito próprio tais bens.", "Sem a expressão perceber vantagem: IV, VII, VIII, XI e XII."]]};
+  return vzGen('d4','cap',S,"O <b>art. 9º</b>: vantagem indevida <b>recebida</b> pelo agente.",["Maioria dos incisos: <b>perceber vantagem</b>.", "Inciso V: basta <b>aceitar a promessa</b>.", "Pode ou não haver dano ao erário."]);
+}
+function vzRle(){
+  const S={cap:["Caput",true,"Dolo e dano efetivo",["Ação ou omissão dolosa que enseje, efetiva e comprovadamente, perda patrimonial, desvio, apropriação, malbaratamento ou dilapidação.", "Acabou o dano presumido (in re ipsa).", "Ressarcimento civil por culpa continua possível, mas não é improbidade."]],
+  par:["Parágrafos",true,"Limites",["§ 1º: inobservância de formalidades sem perda patrimonial efetiva não gera ressarcimento.", "§ 2º: mera perda patrimonial da atividade econômica não é improbidade, salvo ato doloso com essa finalidade.", "Quem define a espécie é o agente: se o terceiro se enriquece, há lesão ao erário."]],
+  inc:["Incisos de destaque",true,"Rol exemplificativo",["IV: alienação por preço inferior; V: aquisição por preço superior (sem o agente perceber vantagem).", "VI: operação financeira sem normas ou com garantia insuficiente.", "VIII: frustrar licitação ou dispensá-la indevidamente, com perda patrimonial efetiva."]],
+  xii:["Incisos X a XII",true,"Ilicitamente",["X: agir ilicitamente (antes, negligentemente) na arrecadação de tributos e na conservação do patrimônio.", "XI: liberar verba sem normas ou influir na aplicação irregular.", "XII: permitir ou facilitar o enriquecimento ilícito de terceiro."]],
+  iss:["Ex-art. 10-A",false,"Inciso XXII",["O art. 10-A deixou de existir; foi para o art. 10, XXII.", "Benefício financeiro ou tributário contrário ao art. 8º-A da LC 116/2003.", "Alíquota mínima do ISS: 2%."]]};
+  return vzGen('d5','cap',S,"O <b>art. 10</b>: perda patrimonial <b>efetiva e comprovada</b>.",["Só <b>dolo</b>; culpa não é improbidade.", "Dano deve ser <b>efetivo</b>.", "Sem perda patrimonial, sem ressarcimento."]);
+}
+function vzRpr(){
+  const S={cap:["Caput",true,"Taxativo",["Ação ou omissão dolosa que viole honestidade, imparcialidade e legalidade.", "Rol taxativo; dolo específico; excluída a lealdade às instituições.", "Revogados os incisos I, II, IX e X."]],
+  req:["Requisitos",true,"§§ 1º a 3º",["Fim de obter proveito ou benefício indevido para si ou outrem.", "Demonstração objetiva de ilegalidade, com indicação das normas violadas.", "Lesividade relevante; independe de dano ou enriquecimento."]],
+  inc:["Incisos III a VIII",true,"Condutas",["III: revelar segredo funcional; IV: negar publicidade a atos oficiais.", "V: frustrar o caráter concorrencial de concurso, chamamento ou licitação.", "VI: deixar de prestar contas, podendo, para ocultar irregularidades; VII: revelar medida que afete preços."]],
+  nep:["Nepotismo",true,"Inciso XI",["Cônjuge, companheiro ou parente até o 3º grau da autoridade ou de servidor de direção, chefia ou assessoramento.", "Cargo em comissão, de confiança ou função gratificada; inclui o nepotismo cruzado.", "Tio é 3º grau (vedado); primo é 4º grau (permitido)."]],
+  pol:["Indicação política",false,"§ 5º e inciso XII",["Mera nomeação ou indicação política por mandatários eletivos não é improbidade; exige dolo com finalidade ilícita.", "XII: publicidade custeada pelo erário com enaltecimento e personalização.", "Tema 1108 do STJ: contratação temporária sem concurso por lei local, sem dolo, não é improbidade."]]};
+  return vzGen('d6','cap',S,"O <b>art. 11</b>: honestidade, imparcialidade e legalidade.",["Rol <b>taxativo</b> e dolo <b>específico</b>.", "Exige <b>proveito indevido</b>, mas não dano.", "Nepotismo: até o <b>3º grau</b>."]);
+}
+function vzRsn(){
+  const S={ei:["Enriquecimento ilícito",true,"Até 14 anos",["Perda dos bens acrescidos e da função pública.", "Suspensão dos direitos políticos até 14 anos.", "Multa igual ao acréscimo patrimonial; proibição de contratar até 14 anos."]],
+  le:["Lesão ao erário",true,"Até 12 anos",["Perda dos bens, se concorrer; perda da função.", "Suspensão dos direitos políticos até 12 anos.", "Multa igual ao valor do dano; proibição de contratar até 12 anos."]],
+  ap:["Violação a princípios",true,"Multa e 4 anos",["Somente multa de até 24 vezes a remuneração e proibição de contratar por até 4 anos.", "Não há perda da função nem suspensão de direitos políticos.", "Ressarcimento sempre que houver dano."]],
+  esp:["Regras especiais",true,"Execução e cautelar",["Todas as sanções só se executam com trânsito em julgado (art. 12, § 9º).", "Proibição de contratar vale para todos os entes; consta do CEIS.", "Afastamento preventivo: cautelar judicial, com remuneração, até 90 dias, prorrogável uma vez."]],
+  ins:["Instâncias",false,"Independência",["Regra: independência (art. 12, caput).", "Vinculam a inexistência da conduta e a negativa de autoria; absolvição penal só com trânsito e fundamento específico.", "Súmula 651 do STJ: demissão sem prévia condenação judicial."]]};
+  return vzGen('d7','ei',S,"As <b>penas do art. 12</b> e a relação com as <b>demais instâncias</b>.",["Mnemônico: <b>EI 14 / LE 12 / AP 24</b>.", "Execução só com <b>trânsito em julgado</b>.", "Instâncias <b>independentes</b>, com exceções."]);
+}
+function vzRap(){
+  const S={dec:["Declaração de bens",true,"Art. 13",["Posse e exercício dependem da declaração de imposto de renda entregue à Receita.", "Atualização anual e ao deixar o cargo.", "Recusa ou declaração falsa: demissão, sem prejuízo de outras sanções."]],
+  rep:["Representação",true,"Art. 14",["Qualquer pessoa pode representar, por escrito ou a termo, com qualificação, fatos, autoria e provas.", "Sem as formalidades, rejeição em despacho fundamentado.", "A rejeição não impede representação ao MP."]],
+  ano:["Denúncia anônima",true,"Poder-dever",["Não vale como representação formal.", "A Administração pode aproveitá-la em apuração preliminar, mas não instaura procedimento só com ela.", "Súmula 611 do STJ: PAD com base em denúncia anônima, motivada e amparada em investigação."]],
+  apu:["Apuração",true,"Obrigatória",["Atendidos os requisitos, a apuração é imediata e vinculada, pelo processo disciplinar do agente.", "A comissão dá ciência ao MP e ao Tribunal de Contas (art. 15).", "Havendo indícios, a autoridade representa ao MP (art. 7º)."]],
+  mp:["MP e denunciação caluniosa",false,"Arts. 22 e 19",["MP pode instaurar inquérito civil, de ofício, a pedido ou por representação.", "O investigado pode se manifestar por escrito e juntar documentos.", "Representar sabendo o agente inocente é crime: detenção de 6 a 10 meses e multa."]]};
+  return vzGen('d8','dec',S,"Da <b>declaração de bens</b> à <b>apuração</b> pela Administração e pelo MP.",["Representa <b>qualquer pessoa</b>.", "Autoridade representa ao <b>MP</b>, não ao juiz.", "Denúncia anônima: não instaura sozinha."]);
+}
+function vzRac(){
+  const S={leg:["Legitimidade e foro",true,"ADIs 7042 e 7043",["MP e pessoa jurídica interessada, de forma concorrente e disjuntiva.", "Defensoria Pública não tem legitimidade (STJ).", "Sem foro por prerrogativa de função; Justiça Federal se houver ente do art. 109, I, da CF."]],
+  rit:["Rito",true,"CPC",["Rito comum do CPC; contestação em prazo comum de 30 dias.", "Petição inicial individualiza a conduta e indica indícios do dolo.", "Não há presunção de veracidade na revelia, nem ônus da prova ao réu, nem reexame necessário."]],
+  acp:["Improbidade e ACP",true,"Art. 17-D",["A ação de improbidade é sancionatória e não serve ao controle de legalidade de políticas públicas.", "Sem requisitos para sanção e com ilegalidade a sanar, o juiz converte em ação civil pública, no 1º grau.", "Desconsideração da personalidade segue os arts. 133 a 137 do CPC."]],
+  anp:["ANPC",true,"Acordo",["Ressarcimento integral e reversão da vantagem indevida; homologação judicial.", "Aprovação em até 60 dias pelo órgão do MP; suspensão do prazo de contestação por até 90 dias.", "Descumprimento: impedimento de novo acordo por 5 anos."]],
+  sen:["Sentença",false,"Arts. 17-C, 18 e 18-A",["Dosimetria fundamentada; condenação no limite da participação, sem solidariedade nas sanções.", "Parcelamento do ressarcimento em até 48 parcelas.", "Unificação: máximo de 20 anos para suspensão de direitos políticos e proibição de contratar."]]};
+  return vzGen('d9','leg',S,"Quem propõe, onde tramita e como se <b>encerra</b> a ação.",["Legitimidade <b>concorrente</b>: MP e pessoa jurídica interessada.", "Contestação em <b>30 dias</b>.", "Sem foro privilegiado e sem reexame necessário."]);
+}
+function vzRpe(){
+  const S={ind:["Indisponibilidade",true,"Art. 16",["Garante o ressarcimento e o acréscimo patrimonial; pode ser pedida independentemente de representação.", "O STF afastou a vedação a presumir urgência; a decisão é fundamentada.", "Não alcança bem de família nem até 40 salários mínimos em poupança."]],
+  ord:["Ordem e limites",true,"Art. 16, § 11",["Veículos, imóveis, móveis, semoventes, navios e aeronaves, ações e quotas, metais preciosos e, só na falta, contas bancárias.", "Vários réus: soma limitada ao dano; solidariedade, sem bloqueio do total para cada um (Tema 1213).", "Substituível por caução, fiança ou seguro-garantia."]],
+  pre:["Prazo",true,"Art. 23",["Oito anos do fato ou do fim da permanência; prazo único, inclusive para terceiro.", "Suspensão por inquérito civil ou processo administrativo, no máximo 180 dias.", "Inquérito civil: 365 dias, prorrogável uma vez; encerrado, ação em 30 dias."]],
+  int:["Interrupção",true,"Marcos",["Ajuizamento, sentença condenatória e decisões colegiadas que confirmam a condenação ou reformam a improcedência.", "Decisões favoráveis ao réu não interrompem.", "Intercorrente: segue 8 anos, com teto de 20 anos; a metade do prazo é inconstitucional."]],
+  res:["Ressarcimento",false,"Imprescritível",["Ressarcimento por ato doloso: imprescritível (RE 852.475); a ação de improbidade é prescritível.", "Tema 899 do STF: prescritível o ressarcimento fundado em decisão de tribunal de contas.", "O regime novo não retroage; conta a partir de 26/10/2021."]]};
+  return vzGen('d0','ind',S,"A <b>constrição de bens</b> e os <b>prazos</b> da ação.",["Prescrição: <b>8 anos</b>.", "Suspensão: <b>180</b> dias; inquérito: <b>365</b>.", "Ressarcimento por dolo: <b>imprescritível</b>."]);
+}
+Object.assign(VZ_DEF,{
+rcn:{t:"Base constitucional e natureza",f:vzRcn,d:{d1:'cf'}},
+rdl:{t:"Dolo e retroatividade",f:vzRdl,d:{d2:'dol'}},
+rsj:{t:"Sujeitos da improbidade",f:vzRsj,d:{d3:'pas'}},
+ren:{t:"Enriquecimento ilícito",f:vzRen,d:{d4:'cap'}},
+rle:{t:"Lesão ao erário",f:vzRle,d:{d5:'cap'}},
+rpr:{t:"Violação aos princípios",f:vzRpr,d:{d6:'cap'}},
+rsn:{t:"Sanções e instâncias",f:vzRsn,d:{d7:'ei'}},
+rap:{t:"Declaração e apuração",f:vzRap,d:{d8:'dec'}},
+rac:{t:"Ação de improbidade",f:vzRac,d:{d9:'leg'}},
+rpe:{t:"Indisponibilidade e prescrição",f:vzRpe,d:{d0:'ind'}}});
+
 function vzPaint(){const el=$('#vz');if(!el||!VZ.k)return;const d=VZ_DEF[VZ.k];el.innerHTML=(VZ.quiz==='1'&&VZ.k==='card')?vzQuiz():d.f();}
 ACT.viz=b=>{const k=b.dataset.t,d=VZ_DEF[k];if(!d)return;Object.keys(VZ).forEach(x=>delete VZ[x]);Object.assign(VZ,d.d,{k});sheet(d.t,'<div id="vz" class="vz"></div>',()=>{},{save:'Fechar',noSave:true,nofocus:true});vzPaint()};
 ACT.vzset=b=>{VZ[b.dataset.k]=b.dataset.v;VZ.last=b.dataset.k;vzPaint()};
