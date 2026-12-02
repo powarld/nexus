@@ -2424,6 +2424,90 @@ wre:{t:"Tarifa e equilíbrio econômico-financeiro",f:vzWre,d:{w7:'tar'}},
 wju:{t:"Jurisprudência de serviços públicos",f:vzWju,d:{w8:'sv'}},
 wpp:{t:"Parcerias Público-Privadas",f:vzWpp,d:{w9:'mod'}}});
 
+/* ---------- Direito Administrativo (PMDF) aula 09: Controle da Administração Pública ---------- */
+function vzXct(){
+  const S={con:["Conceito",true,"Poder-dever",["Carvalho Filho: mecanismos jurídicos e administrativos de fiscalização e revisão.", "Di Pietro: fiscalização e correção pelos três Poderes.", "Vai além da legalidade: eficiência, eficácia e efetividade."]],
+  cla:["Classificações",true,"Cinco critérios",["Fundamento: hierárquico ou finalístico.", "Origem: interno, externo ou popular.", "Órgão, momento e aspecto completam a classificação."]],
+  nat:["Natureza (art. 70)",true,"Cinco naturezas",["Contábil, financeira, orçamentária, operacional e patrimonial.", "A operacional é a novidade da CF/88.", "Financeira: arrecadação e despesa; orçamentária: elaboração e execução."]],
+  asp:["Aspectos (art. 70)",true,"Cinco aspectos",["Legalidade, legitimidade e economicidade.", "Aplicação das subvenções e renúncia de receitas.", "Economicidade é custo/benefício, sem invadir o mérito."]],
+  sub:["Subvenções e renúncias",false,"Lei 4.320/1964",["Subvenções sociais e econômicas; o destinatário presta contas.", "Renúncia: anistia, remissão, subsídio, crédito presumido, isenção não geral.", "Controle de eficiência, eficácia e efetividade."]]};
+  return vzGen('x1','con',S,"O que é <b>controle</b> e o que o <b>art. 70</b> manda fiscalizar.",["Poder-dever de <b>fiscalização e revisão</b>.", "Vai além da legalidade: <b>eficiência, eficácia, efetividade</b>.", "Natureza: contábil, financeira, orçamentária, operacional, patrimonial."]);
+}
+function vzXin(){
+  const S={int:["Controle interno",true,"Art. 74",["Realizado no âmbito da própria Administração ou do mesmo Poder.", "Os três Poderes mantêm sistema integrado.", "Apoia o controle externo; irregularidade deve ser comunicada ao TC."]],
+  ext:["Controle externo",true,"Outro Poder",["Um Poder sobre atos de outro.", "Ex.: Judiciário anula ato do Executivo; Congresso susta atos normativos.", "TCU julga contas dos administradores."]],
+  rel:["Relação entre eles",true,"ADI 5.705",["Relação horizontal e cooperativa, sem hierarquia.", "O TC não pode determinar auditorias ao controle interno de cada Poder.", "Controle interno não é subordinado ao externo."]],
+  dou:["Direta sobre indireta",true,"Doutrina",["Di Pietro e Carvalho Filho: controle externo.", "Bandeira de Mello: controle interno exterior.", "Alexandrino e Paulo: controle interno."]],
+  pop:["Controle popular",false,"Cidadão",["Art. 74, § 2º: denúncia ao TCU por cidadão, partido, associação ou sindicato.", "Ação popular, acesso a informações e art. 37, § 3º.", "Contas municipais ficam 60 dias à disposição do contribuinte."]]};
+  return vzGen('x2','int',S,"Quem controla: o <b>mesmo Poder</b>, <b>outro Poder</b> ou o <b>cidadão</b>.",["Interno: <b>mesmo Poder</b>; apoia o externo.", "Externo: <b>outro Poder</b>.", "Popular: cidadão, partido, associação, sindicato."]);
+}
+function vzXhf(){
+  const S={hie:["Hierárquico",true,"Subordinação",["Pleno, permanente, absoluto e sempre interno.", "Independe de previsão legal.", "Abrange legalidade e mérito, com avocação e revisão."]],
+  fin:["Finalístico",true,"Vinculação",["Direta sobre a indireta, sem hierarquia.", "Sempre limitado e externo; depende de lei.", "Também chamado tutela ou supervisão ministerial."]],
+  mom:["Momento",true,"Quando",["Prévio: antes da conclusão, como requisito de validade ou eficácia.", "Concomitante: durante a formação do ato.", "Posterior: após a conclusão, para corrigir, anular ou dar eficácia."]],
+  leg:["Legalidade",true,"Anulação",["Verifica a conformidade com normas e preceitos administrativos.", "Administração: de ofício ou por provocação; Judiciário: só se provocado.", "Ato ilegal admite só anulação."]],
+  mer:["Mérito",false,"Conveniência",["Conveniência e oportunidade, só em atos discricionários.", "Em regra só o Poder que editou o ato; o Judiciário nunca.", "Legislativo: só nas hipóteses da Constituição (controle político)."]]};
+  return vzGen('x3','hie',S,"As <b>quatro lentes</b> do controle: fundamento, momento e aspecto.",["Hierárquico: <b>pleno e absoluto</b>.", "Finalístico: <b>vinculação</b>, depende de lei.", "Judicial: legalidade, <b>nunca mérito</b>."]);
+}
+function vzXca(){
+  const S={aut:["Autotutela",true,"Súmula 473",["Anula atos ilegais e revoga por conveniência e oportunidade.", "Respeita direitos adquiridos e a apreciação judicial.", "De ofício ou por provocação; sempre interno."]],
+  ins:["Instrumentos",true,"Cinco",["Fiscalização hierárquica e direito de petição.", "Processo administrativo e recursos.", "Arbitragem."]],
+  rec:["Recursos",true,"Seis modalidades",["Reclamação (direito próprio) e representação (denúncia).", "Reconsideração (mesma autoridade) e revisão (fatos novos).", "Hierárquico próprio (superior) e impróprio (fora da hierarquia, só com lei)."]],
+  dec:["Decadência",true,"Art. 54",["Cinco anos para anular atos com efeitos favoráveis.", "Salvo comprovada má-fé.", "Demais casos: dez anos, pelo art. 205 do Código Civil."]],
+  sv:["Depósito prévio",false,"SV 21",["É inconstitucional exigir depósito ou arrolamento prévios para recurso administrativo.", "Base: art. 5º, LV.", "Direito de petição independe de taxas."]]};
+  return vzGen('x4','aut',S,"Como a Administração <b>controla a si mesma</b>: autotutela, recursos e prazos.",["Base: <b>Súmula 473/STF</b>.", "Recurso impróprio: <b>só com lei</b>.", "Decadência: <b>5 anos</b>."]);
+}
+function vzXle(){
+  const S={sus:["Sustar atos (49, V)",true,"Normativos",["Atos que exorbitem o poder regulamentar ou os limites da delegação.", "Controle de legalidade e legitimidade, sem mérito.", "Alcança portarias normativas de ministros."]],
+  con:["Contas e fiscalização",true,"49, IX e X",["Julgar anualmente as contas do Presidente.", "TC dá parecer prévio; o Congresso julga.", "Fiscalizar atos do Executivo, incluída a indireta."]],
+  cvo:["Convocação (art. 50)",true,"Informações",["Casas e comissões convocam ministros.", "Mesas enviam pedidos escritos de informação.", "Recusa, não atendimento em 30 dias e falsidade são crime de responsabilidade."]],
+  sen:["Senado (art. 52)",true,"Aprovação prévia",["Voto secreto após arguição pública: STF, tribunais superiores, TCU, Banco Central, PGR.", "Chefes de missão diplomática: sessão secreta.", "Autoriza operações externas de natureza financeira."]],
+  cpi:["CPI (art. 58, § 3º)",false,"Investigação",["Poderes de investigação próprios das autoridades judiciais.", "Um terço dos membros, fato determinado e prazo certo.", "Conclusões vão ao Ministério Público."]]};
+  return vzGen('x5','sus',S,"O que o <b>Congresso</b> faz diretamente e o que cabe a outros órgãos.",["Susta <b>atos normativos</b>.", "<b>Julga</b> as contas do Presidente.", "CPI: <b>um terço</b>, fato determinado, prazo certo."]);
+}
+function vzXtc(){
+  const S={nat:["Natureza",true,"Auxílio",["Titular do controle externo é o Congresso.", "O TC tem competências próprias e privativas.", "Alcança direta e indireta, inclusive EP e SEM."]],
+  con:["Contas",true,"Art. 71, I e II",["Presidente: parecer prévio em 60 dias.", "Administradores: o TC julga as contas.", "Recurso só ao próprio TC; Judiciário apenas anula."]],
+  reg:["Registro",true,"Art. 71, III",["Admissão de pessoal, exceto cargo em comissão.", "Aposentadorias, reformas e pensões.", "Melhorias que não mudam o fundamento legal dispensam registro."]],
+  sus:["Sustação",true,"Ato e contrato",["Ato: assina prazo e, se não atendido, o TC susta.", "Contrato: o Congresso susta e pede medidas ao Executivo.", "Em 90 dias sem providência, o TC decide."]],
+  san:["Sanções",false,"Título executivo",["Multa proporcional ao dano; multa é sanção prescritível.", "Imputação de débito ou multa tem eficácia de título executivo.", "Convênios da União com Estados e Municípios também são fiscalizados."]]};
+  return vzGen('x6','nat',S,"O que o <b>TCU</b> faz e como se divide o controle externo.",["Auxílio não é <b>subordinação</b>.", "Parecer prévio: <b>60 dias</b>.", "Multa e débito: <b>título executivo</b>."]);
+}
+function vzXec(){
+  const S={ec:["EC 139/2026",true,"Art. 75",["Instituições permanentes, essenciais ao controle externo.", "Vedada extinção, criação ou instalação.", "Simetria com o TCU: 9 ministros na União, 7 conselheiros nos estados."]],
+  tcm:["Tribunais municipais",true,"Congelamento",["TCM-SP e TCM-RJ mantidos; TCM-BA, TCM-PA e TCM-GO continuam.", "TCM-CE foi extinto em 2017 (ADI 5763).", "Hoje nenhum pode ser extinto nem criado."]],
+  pre:["Contas de prefeitos",true,"Governo e gestão",["Governo: TC dá parecer, a Câmara julga; parecer cai por 2/3.", "Gestão: o TC julga, imputa débito e sanciona.", "Julgamento ficto por decurso de prazo é vedado."]],
+  pes:["Atos de pessoal",true,"Tema 445",["Cinco anos para julgar a concessão inicial de aposentadoria.", "Contagem da chegada do processo ao TC.", "SV 3: contraditório, exceto concessão inicial."]],
+  exe:["Execução e prescrição",false,"Débito e multa",["O TC e o MP de Contas não executam as próprias decisões.", "Município executa débito e multa proporcional; Estado, multa simples.", "Tema 899: ressarcimento por decisão de TC é prescritível."]]};
+  return vzGen('x7','ec',S,"A <b>EC 139/2026</b> e as principais teses sobre contas.",["TCs: <b>permanentes</b>.", "Parecer de prefeito: afastado por <b>2/3</b>.", "Aposentadoria: <b>5 anos</b> no TC."]);
+}
+function vzXcj(){
+  const S={ale:["Alcance",true,"Legalidade",["Analisa legalidade e legitimidade, com moralidade, razoabilidade e proporcionalidade.", "Anula atos ilegais, ilegítimos ou imorais.", "Não analisa o mérito e só age se provocado."]],
+  esp:["Controle especial",true,"Atos especiais",["Atos políticos: só se excederem os limites da competência.", "Atos legislativos: ADI e ADC.", "Interna corporis: quase inexistente."]],
+  pad:["PAD (Súmula 665)",true,"STJ",["Regularidade do procedimento e legalidade do ato.", "Sem incursão no mérito administrativo.", "Ressalva: flagrante ilegalidade, teratologia ou desproporcionalidade manifesta."]],
+  pol:["Políticas públicas",true,"Tema 220",["Intervenção em caso de ausência ou deficiência grave do serviço.", "Não viola a separação dos Poderes.", "Em regra, aponta finalidades e manda apresentar plano."]],
+  via:["Via administrativa",false,"Regra e exceções",["Regra: independe de requerimento administrativo.", "Exceções: justiça desportiva, súmula vinculante, previdenciário e DPVAT.", "Habeas data não exige esgotar a via administrativa."]]};
+  return vzGen('x8','ale',S,"O que o <b>Judiciário</b> pode e não pode controlar.",["Legalidade, <b>nunca mérito</b>.", "Só por <b>provocação</b>.", "Súmula 665/STJ: PAD sem mérito."]);
+}
+function vzXms(){
+  const S={ms:["Mandado de segurança",true,"Art. 5º, LXIX",["Direito líquido e certo, provado de plano, não amparado por HC ou HD.", "Contra ilegalidade ou abuso de autoridade pública.", "Repressivo ou preventivo; natureza mandamental."]],
+  par:["Partes",true,"Impetrante e coator",["Ativa: pessoas, universalidades, órgãos independentes e agentes políticos.", "Passiva: autoridade com poder decisório; delegação: autoridade delegada.", "MS coletivo: partido e entidades com um ano."]],
+  nca:["Não cabe MS",true,"Restrições",["Recurso com efeito suspensivo e decisão transitada em julgado.", "Lei em tese, interna corporis e gestão comercial.", "Substituto de cobrança, de HC ou HD e da ação popular."]],
+  pop:["Ação popular e ACP",true,"Legitimados",["Ação popular: qualquer cidadão, isento de custas salvo má-fé.", "ACP: MP, Defensoria, entes, estatais e associações.", "Protegem patrimônio público, meio ambiente e interesses difusos."]],
+  out:["MI, HD e improbidade",false,"Outros",["Mandado de injunção: falta de norma regulamentadora.", "Habeas data: conhecer ou retificar dados do impetrante.", "Improbidade: arts. 9º, 10 e 11 da Lei 8.429/1992."]]};
+  return vzGen('x9','ms',S,"O <b>mandado de segurança</b> e os outros <b>instrumentos</b> de controle judicial.",["MS: direito <b>líquido e certo</b>.", "Súmula 266: <b>lei em tese</b>.", "Ação popular: <b>qualquer cidadão</b>."]);
+}
+Object.assign(VZ_DEF,{
+xct:{t:"Conceito e natureza do controle",f:vzXct,d:{x1:'con'}},
+xin:{t:"Controle interno, externo e popular",f:vzXin,d:{x2:'int'}},
+xhf:{t:"Hierárquico, finalístico, momento e aspecto",f:vzXhf,d:{x3:'hie'}},
+xca:{t:"Controle administrativo",f:vzXca,d:{x4:'aut'}},
+xle:{t:"Controle legislativo",f:vzXle,d:{x5:'sus'}},
+xtc:{t:"Tribunal de Contas da União",f:vzXtc,d:{x6:'nat'}},
+xec:{t:"Tribunais de Contas e jurisprudência",f:vzXec,d:{x7:'ec'}},
+xcj:{t:"Controle judicial",f:vzXcj,d:{x8:'ale'}},
+xms:{t:"Mandado de segurança e demais ações",f:vzXms,d:{x9:'ms'}}});
+
 function vzPaint(){const el=$('#vz');if(!el||!VZ.k)return;const d=VZ_DEF[VZ.k];el.innerHTML=(VZ.quiz==='1'&&VZ.k==='card')?vzQuiz():d.f();}
 ACT.viz=b=>{const k=b.dataset.t,d=VZ_DEF[k];if(!d)return;Object.keys(VZ).forEach(x=>delete VZ[x]);Object.assign(VZ,d.d,{k});sheet(d.t,'<div id="vz" class="vz"></div>',()=>{},{save:'Fechar',noSave:true,nofocus:true});vzPaint()};
 ACT.vzset=b=>{VZ[b.dataset.k]=b.dataset.v;VZ.last=b.dataset.k;vzPaint()};
