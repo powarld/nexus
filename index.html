@@ -2573,6 +2573,81 @@ zoe:{t:"Ocupação, enfiteuse e institutos urbanísticos",f:vzZoe,d:{z5:'ocu'}},
 zes:{t:"Espécies de bens públicos",f:vzZes,d:{z6:'dev'}},
 zup:{t:"Uso privativo de bens públicos",f:vzZup,d:{z7:'aut'}}});
 
+/* ---------- Direito Administrativo (PMDF) aula 15: Lei de Acesso à Informação ---------- */
+function vzHap(){
+  const S={nac:["Lei nacional",true,"Todos os Poderes e entes",["Aplica-se à administração direta e indireta de todos os Poderes.", "Vale para União, Estados, DF e Municípios.", "Regulamenta o art. 5º, XXXIII, o art. 37, § 3º, II e o art. 216, § 2º da CF."]],
+  sub:["Quem se subordina",true,"Art. 1º",["Órgãos da administração direta, inclusive Cortes de Contas, Judiciário e Ministério Público.", "Autarquias, fundações, empresas públicas, sociedades de economia mista e demais entidades controladas.", "Empresas que operam em concorrência também se submetem."]],
+  pri:["Entidades privadas",true,"Sem fins lucrativos",["Recebem recursos públicos para ações de interesse público.", "Cumprem a lei só quanto à parcela dos recursos recebidos e à sua destinação.", "Serviço social autônomo com recursos federais divulga dados dos empregados (art. 8º-A)."]],
+  con:["Conceitos gerais",true,"Art. 4º",["Informação: dados, processados ou não, em qualquer meio.", "Informação sigilosa: restrição temporária, por segurança da sociedade e do Estado.", "Informação pessoal: relacionada à pessoa natural identificada ou identificável."]],
+  qua:["Qualidades da informação",false,"Palavras-chave",["Disponibilidade: pode ser conhecida e utilizada por autorizados.", "Autenticidade: produzida, expedida, recebida ou modificada por determinado indivíduo ou sistema.", "Integridade: não modificada. Primariedade: coletada na fonte, sem modificações."]]};
+  return vzGen('h1','nac',S,"Quem se submete à <b>LAI</b> e o que significa cada <b>conceito</b>.",["Acesso é a <b>regra</b>; sigilo, a <b>exceção</b>.", "Lei <b>nacional</b>: todos os Poderes e entes.", "<b>Integridade</b> = não modificada; <b>autenticidade</b> = autoria."]);
+}
+function vzHac(){
+  const S={com:["O que compreende",true,"Art. 7º",["Orientação sobre os procedimentos e o local da informação.", "Informação primária, íntegra, autêntica e atualizada.", "Atividades dos órgãos, patrimônio, licitações, contratos, programas, auditorias e prestações de contas, inclusive de exercícios anteriores."]],
+  neg:["Limites e decisão",true,"Exceções",["Negativa de acesso deve ser fundamentada, sob pena de medidas disciplinares.", "Fora do acesso: pesquisa e desenvolvimento cujo sigilo seja imprescindível à segurança da sociedade e do Estado.", "Documentos que fundamentam decisão: acesso com a edição do ato decisório."]],
+  ati:["Transparência ativa",true,"Art. 8º",["Divulgar, independentemente de requerimentos, informações de interesse coletivo ou geral.", "Mínimo: competências, repasses, despesas, licitações e contratos, dados de programas e perguntas frequentes.", "Divulgação obrigatória em sítios oficiais da internet."]],
+  por:["Portais",true,"Requisitos",["Ferramenta de pesquisa, relatórios em formatos abertos e acesso automatizado por máquina.", "Garantir autenticidade e integridade, manter atualizado e indicar contato.", "Garantir acessibilidade a pessoas com deficiência."]],
+  mun:["Municípios e remuneração",false,"Exceção e STF",["Município até 10 mil habitantes dispensado da internet, mas mantém a execução orçamentária e financeira em tempo real.", "STF: legítima a publicação do nome e dos vencimentos dos servidores.", "Conselhos de fiscalização divulgam, de forma nominal, as parcelas remuneratórias (art. 8º-B)."]]};
+  return vzGen('h2','com',S,"O que o <b>acesso</b> compreende e o que deve ser divulgado <b>sem pedido</b>.",["<b>Transparência ativa</b>: divulgar sem requerimento.", "Negativa deve ser <b>fundamentada</b>.", "Município até <b>10 mil</b> habitantes: dispensa da internet."]);
+}
+function vzHpe(){
+  const S={req:["O pedido",true,"Art. 10",["Qualquer interessado, por qualquer meio legítimo.", "Contém só a identificação do requerente e a especificação da informação.", "Vedadas exigências sobre os motivos determinantes."]],
+  pra:["Prazo",true,"Art. 11",["Acesso imediato, se a informação estiver disponível.", "Se não for possível, até 20 dias, prorrogáveis por mais 10, de forma justificada.", "Na resposta: data, local e modo da consulta."]],
+  res:["Possíveis respostas",true,"Três hipóteses",["Comunicar data, local e modo para consulta, reprodução ou certidão.", "Indicar as razões de fato ou de direito da recusa, total ou parcial.", "Informar que não possui a informação e indicar quem a detém ou remeter o pedido."]],
+  cus:["Custos",true,"Art. 12",["Busca e fornecimento da informação são gratuitos.", "Reprodução: cobra-se só o ressarcimento do custo dos serviços e materiais.", "Isento quem não puder pagar sem prejuízo do sustento próprio ou da família."]],
+  sic:["SIC e cópia",false,"Arts. 9º e 13",["SIC: atende e orienta o público, informa a tramitação e protocoliza pedidos.", "Documento frágil: consulta de cópia, com certificação de que confere com o original.", "Direito ao inteiro teor da decisão de negativa, por certidão ou cópia."]]};
+  return vzGen('h3','req',S,"Como se <b>pede</b> a informação, em quanto tempo e a que <b>custo</b>.",["Pedido: <b>identificação</b> e <b>especificação</b>.", "<b>Vedado</b> exigir o motivo.", "<b>20 dias</b>, prorrogáveis por <b>10</b>."]);
+}
+function vzHre(){
+  const S={pri:["Primeiro recurso",true,"Recurso inicial",["Cabe contra o indeferimento de acesso ou das razões da negativa.", "Prazo de 10 dias, a contar da ciência.", "Dirigido à autoridade hierarquicamente superior, que decide em 5 dias."]],
+  cgu:["Controladoria-Geral da União",true,"Art. 16",["Se o recurso for indeferido, cabe recurso à CGU, que delibera em 5 dias.", "Hipóteses: acesso a informação não sigilosa negado, falta de indicação da autoridade classificadora, classificação irregular e prazos descumpridos.", "Só depois de passar por ao menos uma autoridade superior."]],
+  min:["Ministro de Estado",true,"Art. 17",["Cabe contra a negativa do pedido de desclassificação.", "Dirige-se ao Ministro de Estado da área.", "Também só depois de apreciado por autoridade superior."]],
+  por:["Poderes e andamento",true,"Art. 18",["Legislativo, Judiciário e Ministério Público regulamentam a revisão no seu âmbito.", "Em qualquer caso, o solicitante tem direito de ser informado sobre o andamento.", "A negativa por sigilo deve indicar recurso, prazos e a autoridade que o aprecia."]],
+  dif:["Art. 16 × art. 17",false,"Quadro comparativo",["Art. 16: descumprimento da LAI; vai à CGU.", "Art. 17: negativa de desclassificação; vai ao Ministro de Estado.", "Os dois exigem passagem prévia por autoridade superior."]]};
+  return vzGen('h4','pri',S,"Quem julga o <b>recurso</b>, em que prazo e em qual hipótese.",["Primeiro recurso: <b>10 dias</b>, autoridade <b>superior</b>.", "Depois: <b>CGU</b>, em 5 dias.", "Desclassificação: <b>Ministro de Estado</b>."]);
+}
+function vzHcl(){
+  const S={res:["Limites ao sigilo",true,"Art. 21",["Não se nega acesso a informação necessária à tutela de direitos fundamentais.", "Violações de direitos humanos por agentes públicos não se restringem.", "Não excluem outras hipóteses legais de sigilo, segredo de justiça e segredo industrial."]],
+  gra:["Graus e prazos",true,"Art. 24",["Ultrassecreta: 25 anos. Secreta: 15 anos. Reservada: 5 anos.", "Pode-se fixar como termo final um evento, que ocorra antes do prazo máximo.", "Findo o prazo ou o evento, a informação torna-se automaticamente pública."]],
+  aut:["Quem classifica",true,"Art. 27",["Ultrassecreta: Presidente, Vice, Ministros, Comandantes das Forças e Chefes de Missões no exterior.", "Secreta: essas e os titulares de autarquias, fundações, empresas públicas e sociedades de economia mista.", "Reservada: essas e as de direção, chefia ou comando, DAS 101.5 ou superior."]],
+  dec:["Decisão e publicação",true,"Arts. 28 e 30",["Decisão com assunto, fundamento, prazo ou evento final e autoridade classificadora.", "Divulgação anual: rol dos desclassificados nos últimos 12 meses, rol dos classificados e relatório estatístico.", "Exemplar na sede para consulta pública e extrato com data, grau e fundamentos."]],
+  par:["Delegação e parte sigilosa",false,"Detalhes",["Ultrassecreta e secreta podem ser delegadas, vedada a subdelegação.", "Risco ao Presidente, Vice e familiares: reservada, até o fim do mandato.", "Parte não sigilosa: acesso por certidão, extrato ou cópia com ocultação."]]};
+  return vzGen('h5','res',S,"<b>Graus, prazos</b> e <b>competência</b> para classificar a informação.",["<b>25, 15 e 5</b> anos: ultrassecreta, secreta, reservada.", "Prazo vence: acesso <b>público automático</b>.", "Quanto maior o sigilo, <b>mais alta</b> a autoridade."]);
+}
+function vzHpr(){
+  const S={sig:["Informação sigilosa",true,"Art. 25",["Dever do Estado de controlar o acesso e assegurar a proteção.", "Acesso restrito a quem precisa conhecer e é credenciado, sem prejuízo dos agentes autorizados por lei.", "Quem acessa fica obrigado a resguardar o sigilo."]],
+  seg:["Segurança",true,"Art. 26",["Autoridades orientam o pessoal subordinado sobre as medidas de segurança.", "Particular que trate informação sigilosa por vínculo com o Poder Público também adota as providências.", "Aplica-se a empregados, prepostos ou representantes."]],
+  pes:["Informação pessoal",true,"Art. 31",["Tratamento com transparência e respeito à intimidade, vida privada, honra e imagem.", "Acesso restrito por até 100 anos da produção, independentemente de classificação.", "Só a agentes públicos legalmente autorizados e à pessoa a que se refere."]],
+  dis:["Dispensa de consentimento",true,"Cinco hipóteses",["Prevenção e diagnóstico médico, com a pessoa incapaz.", "Estatísticas e pesquisas de interesse público, vedada a identificação.", "Ordem judicial, defesa de direitos humanos e proteção do interesse público preponderante."]],
+  lim:["Limites à restrição",false,"Ressalvas",["Terceiros: previsão legal ou consentimento expresso.", "A restrição não pode prejudicar processo de apuração de irregularidades.", "Nem ações de recuperação de fatos históricos de maior relevância."]]};
+  return vzGen('h6','sig',S,"Quem pode <b>acessar</b> a informação sigilosa e a <b>pessoal</b>.",["Sigilosa: só quem <b>precisa conhecer</b> e é credenciado.", "Pessoal: até <b>100 anos</b>.", "<b>Independe</b> de classificação de sigilo."]);
+}
+function vzHrs(){
+  const S={ili:["Condutas ilícitas",true,"Art. 32",["Recusar, retardar ou fornecer informação incorreta, incompleta ou imprecisa.", "Divulgar ou permitir acesso indevido a informação sigilosa ou pessoal.", "Impor sigilo para proveito próprio ou ocultar ato ilegal; destruir documentos sobre violações de direitos humanos."]],
+  age:["Agentes públicos",true,"Penas",["Forças Armadas: transgressões militares médias ou graves.", "Servidores civis: infrações apenadas, no mínimo, com suspensão.", "Conforme a conduta, também improbidade administrativa."]],
+  par:["Particulares",true,"Art. 33",["Advertência, multa e rescisão do vínculo com o Poder Público.", "Suspensão de licitar e impedimento de contratar por até 2 anos.", "Declaração de inidoneidade para licitar ou contratar."]],
+  ina:["Inidoneidade",true,"Competência",["Competência exclusiva da autoridade máxima do órgão ou entidade.", "Defesa no prazo de 10 dias da abertura de vista.", "Reabilitação com ressarcimento dos prejuízos e após o prazo da suspensão."]],
+  dir:["Responsabilidade direta",false,"Art. 34",["Órgão ou entidade responde diretamente por divulgação não autorizada ou uso indevido.", "Apura-se a responsabilidade funcional por dolo ou culpa.", "Direito de regresso contra o agente; vale também para o particular com vínculo."]]};
+  return vzGen('h7','ili',S,"As <b>condutas ilícitas</b>, as <b>sanções</b> e quem responde.",["Servidor civil: no mínimo <b>suspensão</b>.", "<b>Inidoneidade</b>: só a autoridade <b>máxima</b>.", "Estado responde e tem <b>regresso</b>."]);
+}
+function vzHdf(){
+  const S={cmr:["Comissão Mista",true,"Art. 35",["Âmbito federal: decide sobre tratamento e classificação das informações sigilosas.", "Requisita esclarecimento ou conteúdo da informação ultrassecreta e secreta.", "Revê a classificação, de ofício (a cada 4 anos, no máximo) ou por provocação."]],
+  pro:["Prorrogação",true,"Ultrassecreta",["Prorroga, por uma única vez, o prazo da ultrassecreta.", "Sempre por prazo determinado, respeitado o máximo da lei.", "Cabe enquanto houver ameaça externa à soberania ou à integridade do território, ou grave risco às relações internacionais."]],
+  tra:["Tratados",true,"Art. 36",["Informação sigilosa de tratados, acordos ou atos internacionais.", "Segue as normas e recomendações desses instrumentos.", "Núcleo de Segurança e Credenciamento também as protege."]],
+  nsc:["NSC",true,"Art. 37",["Criado no Gabinete de Segurança Institucional da Presidência.", "Propõe a regulamentação do credenciamento de segurança.", "Garante a segurança das informações sigilosas, inclusive as de outros países."]],
+  rea:["Reavaliação e art. 41",false,"Arts. 39 e 41",["Reavaliação das ultrassecretas e secretas em até 2 anos da vigência; sem reavaliação, ficam de acesso público.", "Art. 41: o Executivo federal designa órgão para fomentar a transparência, treinar agentes e monitorar a LAI.", "Esse órgão envia relatório anual ao Congresso Nacional."]]};
+  return vzGen('h8','cmr',S,"Os dispositivos finais mais lembrados da <b>LAI</b>.",["<b>CMRI</b> reavalia ultrassecretas e secretas.", "<b>NSC</b>: no Gabinete de Segurança Institucional.", "Reavaliação em <b>2 anos</b>, ou acesso público."]);
+}
+Object.assign(VZ_DEF,{
+hap:{t:"Aplicação e conceitos da LAI",f:vzHap,d:{h1:'nac'}},
+hac:{t:"Acesso e transparência ativa",f:vzHac,d:{h2:'com'}},
+hpe:{t:"Pedido de acesso",f:vzHpe,d:{h3:'req'}},
+hre:{t:"Recursos",f:vzHre,d:{h4:'pri'}},
+hcl:{t:"Classificação do sigilo",f:vzHcl,d:{h5:'res'}},
+hpr:{t:"Proteção do sigilo e informações pessoais",f:vzHpr,d:{h6:'sig'}},
+hrs:{t:"Responsabilidade",f:vzHrs,d:{h7:'ili'}},
+hdf:{t:"Disposições finais e transitórias",f:vzHdf,d:{h8:'cmr'}}});
+
 function vzPaint(){const el=$('#vz');if(!el||!VZ.k)return;const d=VZ_DEF[VZ.k];el.innerHTML=(VZ.quiz==='1'&&VZ.k==='card')?vzQuiz():d.f();}
 ACT.viz=b=>{const k=b.dataset.t,d=VZ_DEF[k];if(!d)return;Object.keys(VZ).forEach(x=>delete VZ[x]);Object.assign(VZ,d.d,{k});sheet(d.t,'<div id="vz" class="vz"></div>',()=>{},{save:'Fechar',noSave:true,nofocus:true});vzPaint()};
 ACT.vzset=b=>{VZ[b.dataset.k]=b.dataset.v;VZ.last=b.dataset.k;vzPaint()};
