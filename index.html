@@ -2900,6 +2900,90 @@ kan:{t:"Extinção, anulação e decadência",f:vzKan,d:{k8:'ext'}},
 krv:{t:"Revogação",f:vzKrv,d:{k9:'con'}},
 kcv:{t:"Convalidação",f:vzKcv,d:{k0:'teo'}}});
 
+/* ---------- Direito Administrativo (PMDF) aula 05: Licitações (Lei 14.133/2021) ---------- */
+function vzMlc(){
+  const S={com:["Competência",true,"Art. 22, XXVII",["Normas gerais: privativas da União.", "Estados, DF e Municípios editam normas específicas, sem delegação.", "A União também pode editar normas específicas, só para ela."]],
+  apl:["Quem se submete",true,"Art. 1º",["Administrações diretas, autárquicas e fundacionais de todos os entes.", "Legislativo e Judiciário em função administrativa.", "Fundos especiais e entidades controladas."]],
+  est:["Estatais",true,"Lei 13.303",["Em regra seguem a Lei 13.303/2016.", "As disposições penais da 14.133 se aplicam a elas (art. 185).", "Licitam, e não estão isentas."]],
+  exc:["Exceções",true,"Arts. 1º e 3º",["Exterior: só princípios básicos, com regulamento específico.", "Recursos de agência estrangeira: condições especiais.", "Operação de crédito e dívida pública ficam fora (art. 3º)."]],
+  tra:["Transição",false,"30/12/2023",["Leis 8.666, 10.520 e RDC valeram até 30/12/2023.", "Contrato segue a lei adotada na licitação.", "Vedada a aplicação combinada dos regimes (art. 191)."]]};
+  return vzGen('q1','com',S,"Quem edita a norma geral e a quem a <b>Lei 14.133</b> se aplica.",["Norma geral: <b>privativa da União</b>.", "Estatais: <b>Lei 13.303</b>.", "Exterior: só <b>princípios básicos</b>."]);
+}
+function vzMpr(){
+  const S={lis:["Lista do art. 5º",true,"Mais a LINDB",["Legalidade, impessoalidade, moralidade, publicidade, eficiência, interesse público, probidade e igualdade.", "Planejamento, transparência, eficácia, segregação, motivação e vinculação ao edital.", "Julgamento objetivo, segurança jurídica, razoabilidade, competitividade, proporcionalidade, celeridade, economicidade e desenvolvimento sustentável."]],
+  leg:["Legalidade",true,"Só o que a lei autoriza",["Devido processo legal e modalidade prevista.", "Dispensa só nos casos legais.", "Formalismo deve ser moderado."]],
+  imp:["Impessoalidade",true,"Finalidade",["Atuação voltada ao interesse público.", "Nega subjetividade, capricho e arbitrariedade.", "Afasta o patrimonialismo."]],
+  mor:["Moralidade e probidade",true,"Não é improbidade",["Atuação pautada na moral, na honestidade e na boa administração.", "Moralidade equivale a probidade; imoralidade não é igual a improbidade.", "Improbidade é mais ampla (Lei 8.429/1992)."]],
+  int:["Integridade e nepotismo",false,"Arts. 25 e 48",["Grande vulto (acima de R$ 200 milhões): programa de integridade em 6 meses.", "Não vale para locação.", "Terceirização: vedado contratar parente até 3º grau de dirigente ou agente da licitação."]]};
+  return vzGen('q2','lis',S,"Os <b>princípios</b> da lei e o que cada um exige.",["Lista longa, cobrada <b>literalmente</b>.", "Moralidade = probidade; não é improbidade.", "Grande vulto: integridade em <b>6 meses</b>."]);
+}
+function vzMig(){
+  const S={ved:["Art. 9º",true,"Vedações ao agente",["Restringir a competitividade ou preferir por naturalidade, sede ou domicílio.", "Exigências impertinentes ao objeto.", "Tratamento diferente entre brasileiras e estrangeiras; agente público não participa."]],
+  imp:["Art. 14",true,"Impedidos",["Autor do projeto básico ou executivo e quem tem mais de 5% do capital.", "Impedido por sanção e vinculado a agente por parentesco até 3º grau.", "Condenado em 5 anos por trabalho infantil ou análogo ao de escravo."]],
+  exc:["Exceções",true,"Pode apoiar",["Autor pode apoiar a administração, a critério dela e sob supervisão de agentes públicos.", "Contratação integrada: o contratado elabora o projeto básico.", "Projeto executivo posterior pode ficar com o contratado."]],
+  t10:["Tema 1001",true,"STF",["Lei municipal pode proibir agentes eletivos, cargos em comissão e parentes até 3º grau.", "Pode alcançar os demais servidores municipais.", "Não alcança parente de servidor sem cargo em comissão, função de confiança ou mandato."]],
+  fle:["Flexibilizações",false,"Preferências",["Desempate e preferência: sede no ente, empresas brasileiras, P&D no país.", "Margem de preferência de até 10%, e até 20% para inovação.", "ME e EPP pela LC 123/2006."]]};
+  return vzGen('q3','ved',S,"Quem <b>não pode licitar</b> e o que flexibiliza a isonomia.",["Autor do projeto não disputa.", "Parentesco até <b>3º grau</b>; capital acima de <b>5%</b>.", "Margem de preferência: até <b>10%</b> e <b>20%</b>."]);
+}
+function vzMpu(){
+  const S={reg:["Regra",true,"Art. 13",["Os atos são públicos.", "Exceção: sigilo imprescindível à segurança da sociedade e do Estado.", "Contratos e aditivos são divulgados (art. 91)."]],
+  pnc:["PNCP",true,"Art. 174",["Divulgação centralizada e obrigatória dos atos.", "Entes podem ter sítio oficial complementar (art. 175).", "Forma eletrônica é a preferencial."]],
+  dif:["Publicidade diferida",true,"Propostas",["Sigilo do conteúdo das propostas até a abertura.", "Violar é crime do art. 337-J do CP: detenção de 2 a 3 anos e multa.", "Orçamento também, nas hipóteses da lei."]],
+  orc:["Orçamento sigiloso",true,"Art. 24",["Possível, com justificativa.", "Não vale para o controle interno e externo.", "No maior desconto, o preço estimado consta do edital."]],
+  efi:["Eficiência e correlatos",false,"Quatro conceitos",["Eficiência: custo/benefício. Economicidade: menor custo com qualidade.", "Eficácia: cumprir objetivos.", "Efetividade: resultados e impactos."]]};
+  return vzGen('q4','reg',S,"O que é <b>público</b>, o que é <b>sigiloso</b> e para quem.",["Regra: atos <b>públicos</b>.", "Propostas: sigilo até a <b>abertura</b>.", "Orçamento sigiloso: <b>não vale</b> para o controle."]);
+}
+function vzMdp(){
+  const S={pla:["Planejamento",true,"Fase interna",["PCA divulgado em sítio oficial e observado pelo ente.", "ETP é a primeira etapa do planejamento.", "Evita desperdícios e urgências."]],
+  seg:["Segregação de funções",true,"Funções de risco",["Separar autorização, aprovação, execução, controle e contabilização.", "Vedado o mesmo agente em funções suscetíveis a risco.", "Vale também para o jurídico e o controle interno."]],
+  edi:["Vinculação ao edital",true,"Lei interna",["Vincula a administração e os licitantes.", "Descumprir gera desclassificação ou anulação.", "Carta-convite extinta; edital é o instrumento."]],
+  adj:["Adjudicação compulsória",true,"Expectativa",["Se contratar, será com o vencedor.", "Veda dar o objeto a terceiro enquanto válida.", "Mera expectativa de direito: cabem anulação ou revogação."]],
+  cel:["Celeridade e formalismo",false,"Rito",["Julgamento antes da habilitação e uma só fase recursal.", "Falha formal sem prejuízo não afasta o licitante.", "Só vícios insanáveis desclassificam."]]};
+  return vzGen('q5','pla',S,"Os princípios da <b>fase interna</b> e do <b>julgamento</b>.",["Edital vincula <b>os dois lados</b>.", "Adjudicar não garante o contrato.", "Vícios <b>insanáveis</b> desclassificam."]);
+}
+function vzMob(){
+  const S={obj:["Objetivos",true,"Art. 11",["Proposta apta ao resultado mais vantajoso, inclusive o ciclo de vida.", "Tratamento isonômico e justa competição.", "Evitar sobrepreço e superfaturamento; incentivar inovação e sustentabilidade."]],
+  sob:["Sobrepreço e superfaturamento",true,"Preço e dano",["Sobrepreço: preço orçado ou contratado acima do mercado, sem dano ainda.", "Superfaturamento: dano ao patrimônio.", "Exequibilidade em engenharia considera preço global e unitários relevantes."]],
+  gov:["Governança",true,"Alta administração",["Processos e estruturas de gestão de riscos e controles internos.", "Avaliar, direcionar e monitorar.", "Busca eficiência, efetividade e eficácia."]],
+  age:["Agente de contratação",true,"Art. 8º",["Servidor efetivo ou empregado de quadro permanente.", "A equipe de apoio auxilia e responde individualmente.", "No pregão, é o pregoeiro."]],
+  com:["Comissão",false,"Mínimo 3",["Em bens e serviços especiais, substitui o agente, se a administração quiser.", "Responsabilidade solidária, salvo divergência registrada em ata.", "No diálogo competitivo é obrigatória."]]};
+  return vzGen('q6','obj',S,"Os <b>objetivos</b> do art. 11 e quem conduz a licitação.",["Sobrepreço: preço; superfaturamento: <b>dano</b>.", "Agente de contratação: servidor <b>efetivo</b>.", "Comissão: <b>mínimo 3</b>, solidária."]);
+}
+function vzMmo(){
+  const S={cin:["Cinco modalidades",true,"Art. 28",["Pregão, concorrência, concurso, leilão e diálogo competitivo.", "Sem tomada de preços, convite e RDC.", "Credenciamento e registro de preços não são modalidades."]],
+  ved:["Vedação",true,"Art. 28, § 2º",["Proibido criar outras modalidades.", "Proibido combinar modalidades.", "Vale para o administrador e para normas específicas."]],
+  pre:["Pregão",true,"Bens e serviços comuns",["Obrigatório para bens e serviços comuns.", "Critério: menor preço ou maior desconto.", "Não cabe em obras e serviços especiais de engenharia."]],
+  con:["Concorrência",true,"Especiais e obras",["Bens e serviços especiais, obras e engenharia.", "Todos os critérios, exceto maior lance.", "Serviço comum de engenharia: pregão ou concorrência."]],
+  rit:["Rito",false,"Comum e especial",["Concorrência e pregão seguem o rito comum do art. 17.", "Concurso, leilão e diálogo têm rito especial.", "Consulta é só das agências reguladoras federais."]]};
+  return vzGen('q7','cin',S,"As <b>cinco modalidades</b> e quando usar <b>pregão</b> ou <b>concorrência</b>.",["Modalidade pelo <b>objeto</b>, não pelo valor.", "<b>Vedado</b> criar ou combinar.", "Pregão não serve para <b>obras</b>."]);
+}
+function vzMcn(){
+  const S={cnc:["Concurso",true,"Trabalho técnico ou artístico",["Prêmio ou remuneração; critério melhor técnica ou conteúdo artístico.", "Divulgação mínima de 35 dias úteis.", "Em projeto, o vencedor cede os direitos patrimoniais."]],
+  lei:["Leilão",true,"Alienação",["Alienação de bens a quem der o maior lance.", "Leiloeiro oficial ou servidor designado; divulgação mínima de 15 dias úteis.", "Sem habilitação nem registro cadastral."]],
+  cab:["Cabimento do diálogo",true,"Art. 32",["Objeto com inovação, necessidade de adaptar soluções do mercado ou especificações imprecisas.", "E necessidade de definir meios e alternativas.", "Modalidade excepcional, com justificativa."]],
+  eta:["Etapas do diálogo",true,"Cinco passos",["Edital de pré-seleção, com 25 dias úteis.", "Diálogos registrados em ata e gravados em áudio e vídeo.", "Propostas finais em no mínimo 60 dias úteis."]],
+  cmi:["Comissão",false,"Obrigatória",["Mínimo de 3 servidores efetivos ou empregados permanentes.", "Admite assessoramento técnico contratado.", "Não é conduzido por agente de contratação."]]};
+  return vzGen('q8','cnc',S,"Três modalidades de <b>rito especial</b> e seus prazos.",["Concurso: <b>35</b> dias úteis.", "Leilão: <b>15</b> dias úteis, sem habilitação.", "Diálogo: <b>25</b> e <b>60</b> dias úteis."]);
+}
+function vzMcr(){
+  const S={mpd:["Menor preço e maior desconto",true,"Menor dispêndio",["Atendidos os parâmetros mínimos de qualidade; excedente não gera pontos.", "Maior desconto incide sobre o preço global e se estende aos aditivos.", "Cabem no pregão e na concorrência."]],
+  mtc:["Melhor técnica ou conteúdo artístico",true,"Sem preço",["Considera exclusivamente propostas técnicas ou artísticas.", "Prêmio ou remuneração definidos no edital.", "Concurso e concorrência."]],
+  tep:["Técnica e preço",true,"Ponderação",["Duas propostas, ponderadas por fatores do edital.", "Técnica com no máximo 70%; sem limite para o preço.", "Uso excepcional e só na concorrência."]],
+  esp:["Caso especial",true,"Art. 37, § 2º",["Serviços intelectuais das alíneas a, d e h acima de R$ 300 mil.", "Melhor técnica ou técnica e preço com exatos 70% para a técnica.", "É o único caso em que a lei fixa a proporção."]],
+  mre:["Maior retorno e maior lance",false,"Exclusivos",["Maior retorno econômico: só contrato de eficiência, remuneração por percentual da economia.", "Retorno é a economia estimada menos a proposta de preço.", "Maior lance: só o leilão."]]};
+  return vzGen('q9','mpd',S,"Os <b>seis critérios</b> do art. 33 e onde cada um cabe.",["Maior lance: só <b>leilão</b>.", "Técnica e preço: técnica até <b>70%</b>.", "Retorno econômico: <b>contrato de eficiência</b>."]);
+}
+Object.assign(VZ_DEF,{
+mlc:{t:"Âmbito e competência",f:vzMlc,d:{q1:'com'}},
+mpr:{t:"Princípios do art. 5º",f:vzMpr,d:{q2:'lis'}},
+mig:{t:"Igualdade e impedimentos",f:vzMig,d:{q3:'ved'}},
+mpu:{t:"Publicidade e sigilo",f:vzMpu,d:{q4:'reg'}},
+mdp:{t:"Planejamento e demais princípios",f:vzMdp,d:{q5:'pla'}},
+mob:{t:"Objetivos, governança e agentes",f:vzMob,d:{q6:'obj'}},
+mmo:{t:"Modalidades, pregão e concorrência",f:vzMmo,d:{q7:'cin'}},
+mcn:{t:"Concurso, leilão e diálogo",f:vzMcn,d:{q8:'cnc'}},
+mcr:{t:"Critérios de julgamento",f:vzMcr,d:{q9:'mpd'}}});
+
 function vzPaint(){const el=$('#vz');if(!el||!VZ.k)return;const d=VZ_DEF[VZ.k];el.innerHTML=(VZ.quiz==='1'&&VZ.k==='card')?vzQuiz():d.f();}
 ACT.viz=b=>{const k=b.dataset.t,d=VZ_DEF[k];if(!d)return;Object.keys(VZ).forEach(x=>delete VZ[x]);Object.assign(VZ,d.d,{k});sheet(d.t,'<div id="vz" class="vz"></div>',()=>{},{save:'Fechar',noSave:true,nofocus:true});vzPaint()};
 ACT.vzset=b=>{VZ[b.dataset.k]=b.dataset.v;VZ.last=b.dataset.k;vzPaint()};
