@@ -2191,6 +2191,81 @@ atq:{t:"Autarquias",f:vzAtq,d:{t6:'con'}},
 cpf:{t:"Conselhos profissionais e OAB",f:vzCpf,d:{t7:'con'}},
 agr:{t:"Agências reguladoras e executivas",f:vzAgr,d:{t8:'nat'}}});
 
+/* ---------- Direito Administrativo (PMDF) aula 02: Empresas estatais e fundações públicas ---------- */
+function vzEpc(){
+  const S={fun:["Fundamento",true,"Art. 173",["Exploração direta de atividade econômica só por segurança nacional ou relevante interesse coletivo.", "Função social: realizar o interesse coletivo ou atender a segurança nacional.", "Exemplos: Imbel e Caixa Econômica Federal."]],
+  epu:["Empresa pública",true,"Art. 3º, Lei 13.303",["Direito privado, autorização por lei e patrimônio próprio.", "Capital social integralmente detido pelos entes federados.", "Exemplos: Correios, Caixa, BNDES e Serpro."]],
+  sem:["Sociedade de economia mista",true,"Art. 4º, Lei 13.303",["Direito privado, autorização por lei, forma de sociedade anônima.", "Ações com voto majoritariamente do ente público ou de entidade da indireta.", "Exemplos: Banco do Brasil e Petrobras."]],
+  com:["Traços comuns",true,"Di Pietro",["Criação e extinção autorizadas por lei e personalidade de direito privado.", "Controle estatal e vinculação aos fins da lei.", "Derrogação parcial do direito privado por normas públicas."]],
+  sup:["Supranacionais",false,"Itaipu",["Capital de mais de um país soberano.", "Não são empresas públicas nem sociedades de economia mista.", "Não se submetem à Lei 13.303/2016."]]};
+  return vzGen('u1','fun',S,"O que são <b>empresas públicas</b> e <b>sociedades de economia mista</b>.",["Sempre <b>direito privado</b>.", "Criação <b>autorizada por lei</b>.", "Regime <b>híbrido</b>."]);
+}
+function vzEsu(){
+  const S={cri:["Criação",true,"Art. 37, XIX",["Lei específica autoriza a instituição.", "Decreto dá publicidade ao ato constitutivo.", "A personalidade nasce com o registro."]],
+  ext:["Extinção",true,"ADI 6.241",["Não exige lei específica.", "Basta autorização genérica em programa de desestatização.", "O Executivo não extingue por ato próprio."]],
+  sub:["Subsidiárias",true,"Art. 37, XX",["Empresa controlada, com personalidade própria.", "Autorização genérica basta (ADI 1.649).", "Não integra a Administração Pública."]],
+  ali:["Alienação do controle",true,"ADI 5.624",["Da estatal: exige autorização legislativa e licitação.", "De subsidiárias e controladas: não exige nenhuma das duas.", "Deve haver competitividade e respeito ao art. 37."]],
+  esp:["Lei específica",false,"Conteúdo",["O assunto deve se relacionar com a entidade.", "Não vale autorização genérica em lei de outro tema.", "Finalidade, diretrizes e competências na lei."]]};
+  return vzGen('u2','cri',S,"Como as estatais <b>nascem</b>, <b>se extinguem</b> e criam <b>subsidiárias</b>.",["Lei <b>autoriza</b>; registro <b>cria</b>.", "Extinção: autorização <b>genérica</b>.", "Subsidiária: autorização <b>genérica</b>."]);
+}
+function vzAtc(){
+  const S={ati:["Atividades",true,"Duas",["Explorar atividade econômica (regra) ou prestar serviço público.", "Serviço público em sentido amplo inclui atividades sociais.", "Em regra, não exercem atividade típica de Estado."]],
+  pol:["Poder de polícia",true,"Tema 532",["Delegação por lei a estatal de capital majoritariamente público.", "Só se presta exclusivamente serviço próprio do Estado.", "Em regime não concorrencial."]],
+  con:["Controle",true,"Vinculação",["Tutela ou supervisão ministerial.", "Não há hierarquia com o ente instituidor.", "Mandado de segurança só contra atos de autoridade."]],
+  tcu:["Tribunal de Contas",true,"MS 25.092",["EP e SEM se sujeitam à fiscalização.", "Devem prestar contas e podem sofrer tomada de contas especial.", "Lei 13.303: controle sem reduzir a autonomia."]],
+  res:["Responsabilidade civil",false,"Duas regras",["Prestadora de serviço público: risco administrativo, objetiva.", "Exploradora de atividade econômica: direito privado, em regra subjetiva.", "Ente instituidor responde subsidiariamente."]]};
+  return vzGen('u3','ati',S,"O que as estatais fazem, quem as controla e como <b>respondem</b>.",["Atividade <b>econômica ou serviço público</b>.", "<b>Vinculação</b>, não hierarquia.", "Serviço público: <b>objetiva</b>."]);
+}
+function vzRgj(){
+  const S={reg:["Regime híbrido",true,"Pela atividade",["Personalidade sempre de direito privado.", "Exploradora: predomina o regime das empresas privadas.", "Prestadora: predomina o direito público."]],
+  ben:["Bens",true,"Privados",["Em regra, bens privados.", "Bens afetados ao serviço público têm atributos de bens públicos.", "Correios: impenhoráveis e precatórios."]],
+  fal:["Falência",true,"Lei 11.101",["Não se aplica a EP e SEM.", "Vale qualquer que seja a atividade.", "Ente instituidor pode responder subsidiariamente."]],
+  pri:["Privilégios fiscais",true,"Art. 173, § 2º",["Vedados se não extensivos ao setor privado.", "Exceção: estatal em monopólio.", "Privilégio estendido a todo o setor é válido."]],
+  imu:["Imunidade e prescrição",false,"ACO 3.410",["Imunidade: serviço público, sem lucro e sem concorrência.", "Prescrição: regra do Código Civil.", "Exceção: danos por prestadora de serviço público, 5 anos."]]};
+  return vzGen('u4','reg',S,"Como o regime <b>híbrido</b> muda conforme a atividade.",["Atividade econômica: <b>privado</b>.", "Serviço público: <b>público</b>.", "<b>Sem falência</b>."]);
+}
+function vzPla(){
+  const S={emp:["Empregados",true,"CLT",["Emprego público, com concurso e sem estabilidade.", "Vedação de acumulação e RGPS.", "Teto só se a estatal recebe recursos do ente."]],
+  dem:["Demissão",true,"RE 688.267",["Exige motivação em ato formal.", "Não exige processo administrativo.", "Não exige justa causa; motivo razoável."]],
+  adm:["Administradores",true,"Art. 17",["Reputação ilibada, notório conhecimento e formação compatível.", "Experiência: 10 anos ou 4 anos em cargo equivalente.", "Legislativo não aprova nomeação nem exoneração."]],
+  ved:["Vedações",true,"ADI 7.331",["Ministros, secretários, dirigentes de partido e parlamentares.", "Quem atuou em partido ou campanha nos últimos 36 meses.", "Constitucionais segundo o STF."]],
+  lic:["Licitação",false,"Lei 13.303",["Não segue a Lei 14.133, salvo pregão, crimes e desempate.", "Dispensa por baixo valor: até R$ 100 mil e até R$ 50 mil.", "Dispensada para atividades do objeto social."]]};
+  return vzGen('u5','emp',S,"Empregados, <b>dirigentes</b> e regras de <b>licitação</b> das estatais.",["Concurso, CLT, <b>sem estabilidade</b>.", "Demissão <b>motivada</b>.", "Licitação: <b>Lei 13.303</b>."]);
+}
+function vzDsp(){
+  const S={for:["Forma jurídica",true,"Primeira",["EP: qualquer forma admitida em direito.", "SEM: somente sociedade anônima.", "Cooperativa e nome coletivo são incompatíveis com a EP."]],
+  cap:["Capital",true,"Segunda",["EP: integralmente público.", "SEM: público e privado, com ações com voto majoritariamente públicas.", "SEM pode participar do capital de EP."]],
+  fed:["Foro da EP",true,"Terceira",["EP federal: Justiça Federal (art. 109, I).", "EP estadual ou municipal: Justiça Estadual.", "Relações de trabalho: Justiça do Trabalho."]],
+  fsm:["Foro da SEM",true,"Súmulas",["Justiça Estadual (Súmula 556/STF).", "Federal se a União for assistente ou oponente (Súmula 517/STF).", "Vale para SEM de qualquer ente."]],
+  iou:["O que não distingue",false,"Igualdades",["As duas são de direito privado.", "As duas integram a Administração indireta.", "As duas precisam de autorização legal."]]};
+  return vzGen('u6','for',S,"As <b>três diferenças</b> entre EP e SEM.",["EP: <b>qualquer forma</b>, capital público.", "SEM: <b>só S/A</b>, capital misto.", "Foro: Federal ou Estadual."]);
+}
+function vzFpc(){
+  const S={con:["Conceito",true,"Patrimônio personalizado",["Instituidor, fim social e ausência de lucro.", "Dotação patrimonial do Estado; doações viram bens públicos.", "Di Pietro: atividades de ordem social, com autoadministração."]],
+  nat:["Natureza",true,"Dois modelos",["STF e STJ admitem direito público ou privado.", "Direito público: espécie de autarquia (fundação autárquica).", "Direito privado: regime híbrido."]],
+  cri:["Criação",true,"Lei ou autorização",["Direito público: criada por lei, sem registro.", "Direito privado: autorizada por lei, registro no Registro Civil.", "Lei complementar define as áreas (ainda não editada)."]],
+  ati:["Atividades",true,"Caráter social",["Saúde, assistência social, ensino, pesquisa e cultura.", "Sem atividade econômica em sentido estrito.", "ADI 4.197: fundação privada pode prestar serviço de saúde."]],
+  dl2:["DL 200",false,"Definição antiga",["Define a fundação como de direito privado.", "Autorização legislativa e fins que não exijam execução por entidade pública.", "Não coincide com a Constituição atual."]]};
+  return vzGen('u7','con',S,"O que é <b>fundação pública</b> e como nasce cada modalidade.",["Patrimônio com <b>fim social</b>.", "Direito público: <b>lei cria</b>.", "Direito privado: <b>autoriza + registro</b>."]);
+}
+function vzFpr(){
+  const S={imu:["Imunidade tributária",true,"As duas",["Art. 150, § 2º: fundações instituídas e mantidas pelo Poder Público.", "Vale para direito público e para direito privado.", "Impostos sobre patrimônio, renda e serviços."]],
+  pro:["Prerrogativas",true,"Só público",["Prazo em dobro e duplo grau obrigatório.", "Regime de precatórios (art. 100).", "A de direito privado não tem."]],
+  pat:["Patrimônio",true,"Bens",["Direito público: bens públicos.", "Direito privado: bens privados.", "Os usados no serviço público podem ser impenhoráveis."]],
+  lic:["Licitações",true,"Lei 14.133",["Aplica-se integralmente às duas.", "Não há distinção entre as modalidades.", "Dever de licitar e contratar na forma da lei."]],
+  pes:["Pessoal e foro",false,"Regimes",["Público: estatutário ou celetista; privado: celetista.", "Direito público federal: Justiça Federal.", "Direito privado federal: STJ equipara à empresa pública."]]};
+  return vzGen('u8','imu',S,"O que muda entre a fundação de <b>direito público</b> e a de <b>direito privado</b>.",["Imunidade: <b>as duas</b>.", "Precatório e prazo em dobro: <b>só público</b>.", "Licitação: <b>Lei 14.133</b>."]);
+}
+Object.assign(VZ_DEF,{
+epc:{t:"Empresas estatais: conceito",f:vzEpc,d:{u1:'fun'}},
+esu:{t:"Criação, extinção e subsidiárias",f:vzEsu,d:{u2:'cri'}},
+atc:{t:"Atividades, controle e responsabilidade",f:vzAtc,d:{u3:'ati'}},
+rgj:{t:"Regime jurídico das estatais",f:vzRgj,d:{u4:'reg'}},
+pla:{t:"Pessoal, administradores e licitações",f:vzPla,d:{u5:'emp'}},
+dsp:{t:"Empresa pública e sociedade de economia mista",f:vzDsp,d:{u6:'for'}},
+fpc:{t:"Fundações públicas: conceito e criação",f:vzFpc,d:{u7:'con'}},
+fpr:{t:"Fundações públicas: regime jurídico",f:vzFpr,d:{u8:'imu'}}});
+
 function vzPaint(){const el=$('#vz');if(!el||!VZ.k)return;const d=VZ_DEF[VZ.k];el.innerHTML=(VZ.quiz==='1'&&VZ.k==='card')?vzQuiz():d.f();}
 ACT.viz=b=>{const k=b.dataset.t,d=VZ_DEF[k];if(!d)return;Object.keys(VZ).forEach(x=>delete VZ[x]);Object.assign(VZ,d.d,{k});sheet(d.t,'<div id="vz" class="vz"></div>',()=>{},{save:'Fechar',noSave:true,nofocus:true});vzPaint()};
 ACT.vzset=b=>{VZ[b.dataset.k]=b.dataset.v;VZ.last=b.dataset.k;vzPaint()};
