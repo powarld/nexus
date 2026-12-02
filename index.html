@@ -2341,6 +2341,89 @@ vpo:{t:"Poder de polícia",f:vzPol,d:{v6:'con'}},
 vcd:{t:"Ciclo e delegação do poder de polícia",f:vzCdp,d:{v7:'cic'}},
 vab:{t:"Uso e abuso de poder",f:vzAbu,d:{v8:'gen'}}});
 
+/* ---------- Direito Administrativo (PMDF) aula 08: Serviços públicos, concessão e PPP ---------- */
+function vzWco(){
+  const S={tit:["Titularidade",true,"Art. 175",["Cabe ao Poder Público a prestação, direta ou sob concessão ou permissão.", "A titularidade permanece com o Estado; só a execução vai ao particular.", "A autorização é uma terceira forma de prestação indireta."]],
+  ess:["Escola essencialista",true,"Não adotada",["Serviço público seria o de importância crucial para a população.", "Saúde privada não é serviço público.", "A atividade lotérica, de menor relevância, é serviço público."]],
+  sub:["Escola subjetivista",true,"Não adotada",["Serviço público seria o prestado pelo Estado ou suas entidades.", "Há serviço público prestado por delegatários.", "Empresas estatais podem explorar atividade econômica (art. 173)."]],
+  for:["Escola formalista",true,"Adotada no Brasil",["É serviço público o que o ordenamento submete ao regime de direito público.", "Constituição e lei definem; não se analisa o conteúdo da atividade.", "Bandeira de Mello: substrato material e traço formal."]],
+  soc:["Ordem social",false,"Saúde e educação",["Livres à iniciativa privada (arts. 199 e 209).", "Prestados por particulares são serviços privados, sem delegação.", "Controle apenas pelo poder de polícia."]]};
+  return vzGen('w1','tit',S,"Como o <b>Brasil</b> define serviço público e o que o Estado <b>delega</b>.",["Brasil: escola <b>formalista</b>.", "<b>Titularidade</b> é do Estado.", "Delega-se só a <b>execução</b>."]);
+}
+function vzWpr(){
+  const S={ade:["Serviço adequado",true,"Art. 6º, § 1º",["Regularidade, continuidade, eficiência e segurança.", "Atualidade, generalidade, cortesia e modicidade das tarifas.", "Atualidade: modernidade das técnicas, conservação, melhoria e expansão."]],
+  bel:["Princípios de Bandeira de Mello",true,"Dez princípios",["Dever inescusável do Estado, supremacia do interesse público e adaptabilidade.", "Universalidade, impessoalidade, continuidade e transparência.", "Motivação, modicidade das tarifas e controle interno e externo."]],
+  int:["Interrupção lícita",true,"Art. 6º, § 3º",["Emergência: não exige aviso prévio.", "Razões técnicas ou de segurança: exige aviso prévio.", "Inadimplência do usuário: exige aviso e considera o interesse da coletividade."]],
+  lim:["Limite do corte",true,"Calendário",["Não pode iniciar na sexta, no sábado ou no domingo.", "Também não pode iniciar em feriado ou no dia anterior a feriado.", "Vale para o corte por inadimplência."]],
+  usu:["Usuários",false,"Arts. 7º, 7º-A e 22",["Direito a serviço adequado, informações e liberdade de escolha entre prestadores.", "Mínimo de seis datas de vencimento por mês.", "Qualquer pessoa obtém certidão, sem demonstrar interesse."]]};
+  return vzGen('w2','ade',S,"Os <b>atributos</b> do serviço adequado e quando a interrupção <b>não é descontinuidade</b>.",["Oito atributos do art. 6º, § 1º.", "Emergência: <b>sem aviso</b>.", "Corte por inadimplência: <b>aviso</b> e não em fim de semana."]);
+}
+function vzWcl(){
+  const S={uni:["Uti universi",true,"Gerais",["Prestados a usuários indeterminados, sem mensurar o uso.", "Exemplos: iluminação pública, varrição e conservação de vias.", "São indivisíveis e não admitem taxa."]],
+  sin:["Uti singuli",true,"Singulares",["É possível medir o uso de cada usuário.", "Exemplos: energia, água, telefonia, gás e coleta domiciliar de lixo.", "São divisíveis e admitem taxa (art. 145, II)."]],
+  del:["Delegáveis e indelegáveis",true,"Quem presta",["Indelegáveis: só Estado ou entidades de direito público, como poder de polícia e serviços judiciários.", "Delegáveis: transporte público, energia e telefonia.", "Equivalem aos próprios e impróprios na visão de Meirelles."]],
+  pro:["Próprios e impróprios",false,"Duas concepções",["Primeira: próprios são comodidades sob direito público; impróprios são sociais prestados sem delegação, sob direito privado.", "Meirelles: próprios ligam-se à supremacia do Poder Público e não se delegam.", "Impróprios de Meirelles podem ser diretos ou delegados."]]};
+  return vzGen('w3','uni',S,"Os critérios que separam <b>gerais</b> de <b>singulares</b> e <b>delegáveis</b> de <b>indelegáveis</b>.",["Universi: <b>sem taxa</b>.", "Singuli: <b>taxa possível</b>.", "Poder de polícia: <b>indelegável</b>."]);
+}
+function vzWde(){
+  const S={con:["Concessão",true,"Art. 2º, II",["Delegação mediante concorrência ou diálogo competitivo, a pessoa jurídica ou consórcio.", "Por conta e risco do concessionário e por prazo determinado.", "Formalizada por contrato; exceção de modalidade: leilão do art. 27 da Lei 9.074."]],
+  per:["Permissão",true,"Art. 2º, IV",["Delegação a título precário, mediante licitação, a pessoa física ou jurídica.", "Contrato de adesão, com precariedade e revogabilidade unilateral.", "A lei não fixa a modalidade de licitação."]],
+  aut:["Autorização",true,"Ato unilateral",["Ato administrativo unilateral, discricionário e precário.", "Sem licitação, sem lei autorizativa e, em regra, sem prazo.", "Exceção vinculada: telecomunicações (art. 131, § 1º, da Lei 9.472)."]],
+  lei:["Lei autorizativa",true,"Lei 9.074, art. 2º",["Concessão e permissão exigem lei autorizativa específica.", "Dispensada para saneamento básico e limpeza urbana.", "Dispensada também nos serviços previstos como delegáveis na Constituição e nas leis orgânicas."]],
+  tre:["Três concessões",false,"Comum, patrocinada e administrativa",["Comum: Lei 8.987, remuneração por tarifa e receitas alternativas.", "Patrocinada: tarifa mais contraprestação do parceiro público.", "Administrativa: remuneração básica paga pela Administração."]]};
+  return vzGen('w4','con',S,"As <b>três delegações</b> e o que as diferencia.",["Concessão: <b>contrato</b>, PJ ou consórcio.", "Permissão: <b>precária</b>, PF ou PJ.", "Autorização: <b>ato unilateral</b>, sem licitação."]);
+}
+function vzWli(){
+  const S={lic:["Licitação",true,"Art. 14",["Toda concessão e permissão é precedida de licitação, sem exceção de dispensa.", "Julgamento por critérios objetivos e vinculação ao instrumento convocatório.", "Em igualdade de condições, prefere-se a empresa brasileira."]],
+  cri:["Critérios de julgamento",true,"Art. 15",["Menor tarifa, maior oferta pela outorga e combinações previstas no edital.", "Melhor proposta técnica com preço fixado e melhor oferta após qualificação técnica.", "Propostas inexequíveis são recusadas."]],
+  con:["Contrato",true,"Art. 23",["Cláusulas essenciais: objeto, prazo, preço, reajuste, fiscalização, penalidades e bens reversíveis.", "Admite arbitragem, no Brasil e em português (art. 23-A).", "Contratações da concessionária com terceiros seguem o direito privado."]],
+  enc:["Encargos e responsabilidade",true,"Arts. 25 e 31",["A concessionária presta serviço adequado, presta contas e permite a fiscalização.", "Responde por todos os prejuízos a usuários e terceiros.", "A fiscalização não exclui nem atenua essa responsabilidade."]],
+  int:["Intervenção",false,"Arts. 32 a 34",["Decreto com interventor, prazo e objetivos e limites.", "Procedimento com ampla defesa instaurado em 30 dias.", "Conclusão em 180 dias, sob pena de invalidade."]]};
+  return vzGen('w5','lic',S,"Da <b>licitação</b> ao <b>contrato</b> e à <b>intervenção</b> do poder concedente.",["Licitação <b>sempre</b>.", "Responsabilidade da concessionária <b>não é atenuada</b>.", "Intervenção: <b>30 dias</b> e <b>180 dias</b>."]);
+}
+function vzWex(){
+  const S={ter:["Termo e reversão",true,"Fim natural",["Término do prazo contratual, também chamado de reversão da concessão.", "Bens reversíveis passam ao poder concedente.", "Indeniza-se a parcela não amortizada ou depreciada."]],
+  enc:["Encampação",true,"Art. 37",["Retomada durante o prazo, por motivo de interesse público.", "Exige lei autorizativa específica e prévio pagamento de indenização.", "Não cobre lucros cessantes; não há falta da concessionária."]],
+  cad:["Caducidade",true,"Inexecução",["Inexecução total ou parcial; hipóteses discricionárias, salvo transferência sem anuência.", "Rito: comunicação com prazo, processo com ampla defesa e decreto.", "Indenização calculada no processo, com desconto de multas e danos."]],
+  res:["Rescisão",true,"Art. 39",["Inadimplência do poder concedente.", "Iniciativa da concessionária, sempre por ação judicial.", "O serviço não pode ser interrompido até o trânsito em julgado."]],
+  anu:["Anulação e falência",false,"Outras hipóteses",["Anulação decorre de ilegalidade na licitação ou no contrato e tem efeitos retroativos.", "Falência ou extinção da concessionária e falecimento ou incapacidade do titular.", "Decorrem da natureza intuitu personae da concessão."]]};
+  return vzGen('w6','ter',S,"As <b>seis hipóteses</b> do art. 35 e quem dá causa a cada uma.",["Encampação: <b>interesse público</b>.", "Caducidade: <b>culpa da concessionária</b>.", "Rescisão: <b>judicial</b>."]);
+}
+function vzWre(){
+  const S={tar:["Tarifa",true,"Art. 9º",["Fixada pelo preço da proposta vencedora da licitação.", "Preservada pelas regras de revisão da lei, do edital e do contrato.", "Pode ser diferenciada por segmento de usuários (art. 13)."]],
+  rec:["Receitas alternativas",true,"Art. 11",["Previstas no edital, com ou sem exclusividade.", "Favorecem a modicidade das tarifas.", "Contam para o equilíbrio econômico-financeiro inicial."]],
+  rea:["Reajuste",true,"Atualização",["Mera atualização, por periodicidade e critérios do contrato.", "Decorre, por exemplo, da variação de índices de preços.", "O poder concedente homologa."]],
+  rev:["Revisão",true,"Reequilíbrio",["Mantém o equilíbrio inicial diante de fatos excepcionais e extraordinários.", "Cabe em alteração unilateral, em novos tributos (salvo imposto de renda) e na teoria da imprevisão.", "A alteração unilateral exige restabelecimento concomitante."]],
+  ale:["Álea ordinária",false,"Risco do concessionário",["Prejuízos por ineficiência ou imperícia ficam com a concessionária.", "Também as estimativas inexatas de clientela e receitas alternativas frustradas.", "Cumpridas as condições do contrato, o equilíbrio é mantido (art. 10)."]]};
+  return vzGen('w7','tar',S,"Como a <b>tarifa</b> nasce e como o <b>equilíbrio</b> é preservado.",["Tarifa: <b>proposta vencedora</b>.", "Reajuste: <b>atualização</b>.", "Revisão: <b>reequilíbrio</b>."]);
+}
+function vzWju(){
+  const S={sv:["Súmulas vinculantes",true,"SV 19 e 41",["SV 19: a taxa exclusiva de coleta, remoção e tratamento de lixo não viola o art. 145, II.", "SV 41: iluminação pública não pode ser remunerada por taxa.", "SV 2: lei estadual não legisla sobre consórcios e sorteios."]],
+  lic:["Dever de licitar",true,"STF",["ADI 7.241: lei estadual não pode prorrogar permissões sem licitação.", "Tema 854: transporte coletivo pressupõe licitação, salvo situações excepcionais.", "Táxi: serviço de utilidade pública, basta autorização."]],
+  con:["Concessão",true,"ADI 2.946 e IAC 8",["É constitucional a transferência do controle societário com anuência do poder concedente.", "Autarquia de saneamento não paga à concessionária pelo uso da faixa de domínio.", "Entre concessionárias, a cobrança é legítima se prevista no contrato."]],
+  int:["Intervenção",true,"STJ",["A defesa do concessionário vem após o decreto, no procedimento administrativo.", "A intervenção tem finalidade investigatória e fiscalizatória, não punitiva.", "ADI 5.371: processos sancionadores de agências obedecem à publicidade."]],
+  cor:["Corte do serviço",false,"STJ, edição 13",["Legítimo por inadimplência ou razão técnica, com notificação prévia.", "Ilegítimo se afetar a saúde, contra unidade de saúde ou por débito de usuário anterior.", "Ilegítimo por débito irrisório, débito pretérito ou medidor apurado unilateralmente."]]};
+  return vzGen('w8','sv',S,"As <b>súmulas e teses</b> que mais aparecem em prova.",["SV 19: lixo <b>paga taxa</b>.", "SV 41: iluminação <b>não paga taxa</b>.", "Corte exige <b>notificação</b>."]);
+}
+function vzWpp(){
+  const S={mod:["Modalidades",true,"Art. 2º",["Patrocinada: tarifa dos usuários mais contraprestação do parceiro público.", "Administrativa: a Administração é usuária direta ou indireta.", "Mais de 70% de remuneração pública exige autorização legislativa."]],
+  ved:["Vedações",true,"Art. 2º, § 4º",["Valor do contrato inferior a R$ 10 milhões.", "Prazo de prestação inferior a 5 anos.", "Objeto único de mão de obra, equipamentos ou obra pública."]],
+  cla:["Cláusulas e garantias",true,"Arts. 5º, 6º e 8º",["Prazo de 5 a 35 anos; garantia de execução limitada a 10% do valor.", "Repartição de riscos e penalidades proporcionais para ambas as partes.", "Garantias do parceiro público: fundos, seguro-garantia, organismos e fundo garantidor."]],
+  spe:["Sociedade de propósito específico",true,"Art. 9º",["Constituída antes da celebração do contrato.", "A Administração não pode ter a maioria do capital votante.", "Transferência do controle exige autorização expressa."]],
+  lic:["Licitação",false,"Art. 10",["Concorrência ou diálogo competitivo, com estudo técnico e consulta pública.", "Lances em viva voz na ordem inversa; edital pode limitar a licitantes até 20% acima da melhor proposta.", "Autores dos projetos podem participar da licitação."]]};
+  return vzGen('w9','mod',S,"O desenho da <b>PPP</b>: modalidades, limites e licitação.",["Mínimo de <b>R$ 10 milhões</b>.", "Prazo de <b>5 a 35 anos</b>.", "<b>SPE</b> antes do contrato."]);
+}
+Object.assign(VZ_DEF,{
+wco:{t:"Serviço público: conceito e escolas",f:vzWco,d:{w1:'tit'}},
+wpr:{t:"Serviço adequado e continuidade",f:vzWpr,d:{w2:'ade'}},
+wcl:{t:"Classificação dos serviços públicos",f:vzWcl,d:{w3:'uni'}},
+wde:{t:"Concessão, permissão e autorização",f:vzWde,d:{w4:'con'}},
+wli:{t:"Licitação, contrato e intervenção",f:vzWli,d:{w5:'lic'}},
+wex:{t:"Extinção da concessão",f:vzWex,d:{w6:'ter'}},
+wre:{t:"Tarifa e equilíbrio econômico-financeiro",f:vzWre,d:{w7:'tar'}},
+wju:{t:"Jurisprudência de serviços públicos",f:vzWju,d:{w8:'sv'}},
+wpp:{t:"Parcerias Público-Privadas",f:vzWpp,d:{w9:'mod'}}});
+
 function vzPaint(){const el=$('#vz');if(!el||!VZ.k)return;const d=VZ_DEF[VZ.k];el.innerHTML=(VZ.quiz==='1'&&VZ.k==='card')?vzQuiz():d.f();}
 ACT.viz=b=>{const k=b.dataset.t,d=VZ_DEF[k];if(!d)return;Object.keys(VZ).forEach(x=>delete VZ[x]);Object.assign(VZ,d.d,{k});sheet(d.t,'<div id="vz" class="vz"></div>',()=>{},{save:'Fechar',noSave:true,nofocus:true});vzPaint()};
 ACT.vzset=b=>{VZ[b.dataset.k]=b.dataset.v;VZ.last=b.dataset.k;vzPaint()};
