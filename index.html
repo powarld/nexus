@@ -3169,6 +3169,81 @@ rap:{t:"Declaração e apuração",f:vzRap,d:{d8:'dec'}},
 rac:{t:"Ação de improbidade",f:vzRac,d:{d9:'leg'}},
 rpe:{t:"Indisponibilidade e prescrição",f:vzRpe,d:{d0:'ind'}}});
 
+/* ---------- Direito Administrativo (PMDF) aula 12: Agentes públicos ---------- */
+function vzQag(){
+  const S={pol:["Políticos",true,"Primeiro escalão",["Chefes do Executivo, ministros, secretários e parlamentares.", "Plena liberdade funcional e remuneração por subsídio.", "Magistrados são políticos para o STF; membros de TC, não."]],
+  adm:["Administrativos",true,"Profissão",["Servidores públicos (cargo), empregados públicos (emprego) e temporários (função).", "Vínculo e remuneração dos cofres públicos, em hierarquia.", "Para fins penais são funcionários públicos (CP, art. 327)."]],
+  hon:["Honoríficos",true,"Múnus público",["Jurado, mesário, conselheiro tutelar.", "Serviço relevante e transitório, sem vínculo.", "Não incide a vedação de acumulação."]],
+  del:["Delegados e credenciados",true,"Particulares",["Delegado: nome próprio, conta e risco, fiscalizado (concessionário, leiloeiro).", "Credenciado: representa a Administração e é remunerado por ela.", "Nenhum dos dois é servidor."]],
+  fat:["Agentes de fato",false,"Sem investidura regular",["Necessários: emergência; putativos: investidura irregular.", "Atos em regra válidos (teoria da aparência).", "Direito à remuneração, sem devolução."]]};
+  return vzGen('e1','pol',S,"Quem é <b>agente público</b> e como se divide.",["Pessoa <b>física</b>, mesmo sem remuneração.", "Delegado age em <b>nome próprio</b>.", "Credenciado <b>representa</b> a Administração."]);
+}
+function vzQcr(){
+  const S={car:["Cargo",true,"Estatutário",["Criado por lei; efetivo (concurso) ou em comissão.", "Titular é servidor público.", "Estatuto muda por lei, sem anuência."]],
+  emp:["Emprego",true,"Celetista",["Vínculo contratual pela CLT; titular é empregado público.", "Sem estabilidade, mas com concurso e vedação de acumulação.", "Estatal motiva a demissão, sem processo (RE 688.267)."]],
+  fun:["Função",true,"Atribuições",["Conjunto de atribuições de órgãos, cargos e agentes.", "Função autônoma: temporária e de confiança.", "Todo cargo e emprego tem função."]],
+  rju:["Fim do RJU",true,"EC 19",["ADI 2.135: validade reconhecida em 2024.", "Eficácia ex nunc.", "O ente pode ter carreiras estatutárias e celetistas."]],
+  jus:["Competência",false,"Justiça",["Estatutários: Justiça Comum.", "Empregados de direito privado: Justiça do Trabalho.", "Greve de celetistas da direta: Justiça Comum."]]};
+  return vzGen('e2','car',S,"Como o vínculo define o <b>regime jurídico</b>.",["Cargo: <b>estatutário</b>, por lei.", "Emprego: <b>CLT</b>, sem estabilidade.", "RJU <b>não é mais obrigatório</b>."]);
+}
+function vzQco(){
+  const S={req:["Requisitos",true,"Reserva de lei",["Edital não cria requisito (RE 898.450).", "Idade: Súmulas 14 e 683; tatuagem: Tema 838.", "Comprovação na posse (Súmula 266 STJ)."]],
+  com:["Composição",true,"Provas e títulos",["Nunca só de títulos.", "Prova de títulos só classifica.", "Barreira limita candidatos; eliminatória exige nota mínima."]],
+  sv4:["SV 43 e SV 44",true,"Vedações",["SV 43: sem ascensão ou transposição.", "SV 44: psicotécnico só por lei, com recurso.", "Previsão também no edital."]],
+  res:["Reservas",true,"Cotas",["PcD: até 20% (Lei 8.112), mínimo de 5%.", "Negros: ADC 41, heteroidentificação.", "Lei 15.142/2025 vale só no âmbito federal."]],
+  ctl:["Controle judicial",false,"Tema 485",["Não reexamina questões nem correção.", "Controla ilegalidade e compatibilidade com o edital.", "Isenção por baixa renda vale; por ser servidor, não."]]};
+  return vzGen('e3','req',S,"Regras do <b>ingresso</b> por concurso.",["Requisito: <b>só por lei</b>.", "Títulos: <b>só classificatórios</b>.", "SV 43 e SV 44."]);
+}
+function vzQva(){
+  const S={val:["Validade",true,"Art. 37, III",["Até 2 anos, da homologação, prazo fixado no edital.", "Prorrogação uma vez, por igual período.", "Descumprir gera nulidade."]],
+  pre:["Preferência",true,"Art. 37, IV",["Aprovado tem prioridade sobre novos concursados.", "Convoca-se primeiro o concurso anterior.", "Lei 14.965/2024 restringe novo concurso."]],
+  dir:["Direito subjetivo",true,"Tema 784",["Dentro das vagas; preterição (Súmula 15).", "Novas vagas mais preterição arbitrária e imotivada.", "Cadastro de reserva é expectativa."]],
+  sig:["Exceção SIGN",true,"RE 598.099",["Superveniência, imprevisibilidade, gravidade e necessidade.", "Requisitos cumulativos, com motivação.", "Tema 1164: extinção motivada de cargos antes do fim da validade."]],
+  tar:["Nomeação tardia",false,"Sem retroação",["Sem indenização, salvo arbitrariedade flagrante (Tema 671).", "Sem tempo de serviço retroativo.", "Sem promoções (Tema 454)."]]};
+  return vzGen('e4','val',S,"Prazo do concurso e <b>direito à nomeação</b>.",["Até <b>2 anos</b>, prorroga <b>uma vez</b>.", "Dentro das vagas: <b>direito subjetivo</b>.", "Exceção: <b>SIGN</b>, cumulativos."]);
+}
+function vzQcm(){
+  const S={com:["Cargo em comissão",true,"Livre nomeação",["Exoneração sem processo nem motivação.", "Sem estabilidade; vinculado ao RGPS.", "Só direção, chefia e assessoramento (Tema 1.010)."]],
+  con:["Função de confiança",true,"Só efetivo",["Não é cargo; designação e dispensa.", "Servidor mantém o cargo efetivo.", "Art. 37, V."]],
+  nep:["Nepotismo",true,"SV 13",["Até o 3º grau, linha reta, colateral e afinidade.", "Inclui nepotismo cruzado; tio vedado, primo permitido.", "Não alcança cargo efetivo; cargos políticos têm ressalva."]],
+  tem:["Contratação temporária",true,"Art. 37, IX",["Lei, prazo determinado, necessidade temporária e excepcional.", "Função autônoma; Justiça Comum.", "Vedada para serviço permanente."]],
+  dtm:["Direitos do temporário",false,"Temas 551 e 916",["Sem 13º e férias, salvo previsão ou desvirtuamento.", "Contrato nulo: salários e FGTS.", "Quarentena de 24 meses para professor é constitucional."]]};
+  return vzGen('e5','com',S,"Quem ocupa <b>comissão</b> e <b>confiança</b>, e o limite da SV 13.",["Comissão: <b>ad nutum</b>.", "Confiança: <b>só efetivo</b>.", "SV 13: <b>3º grau</b>."]);
+}
+function vzQgr(){
+  const S={gre:["Greve",true,"Art. 37, VII",["MI 708: aplica-se a Lei 7.783.", "Policiais civis: vedada (Tema 541).", "Militares: vedação expressa."]],
+  des:["Desconto",true,"Tema 531",["Dever de descontar os dias parados.", "Incabível se a greve decorre de ilícito do poder público.", "Cabe parcelamento, sem processo prévio."]],
+  acu:["Acumulação",true,"Art. 37, XVI",["Vedada na administração direta e indireta, inclusive subsidiárias.", "Máximo de dois; só a CF excepciona.", "Compatibilidade de horários, sem limite de horas."]],
+  exc:["Exceções",true,"Três hipóteses",["Dois de professor.", "Professor e outro de qualquer natureza (EC 138/2025).", "Dois de profissionais de saúde."]],
+  man:["Mandato eletivo",false,"Art. 38",["Federal, estadual e distrital: afasta-se, recebe o subsídio.", "Prefeito: afasta-se, com opção.", "Vereador: acumula se houver compatibilidade."]]};
+  return vzGen('e6','gre',S,"Greve, <b>acumulação</b> e mandato eletivo.",["Policial civil: <b>sem greve</b>.", "Acumula: <b>professor</b> e <b>saúde</b>.", "Só o <b>vereador</b> acumula mandato."]);
+}
+function vzQre(){
+  const S={fix:["Fixação",true,"Art. 37, X",["Lei específica, de iniciativa de cada Poder.", "Não por decreto, decisão judicial ou convenção coletiva.", "SV 37: sem aumento por isonomia."]],
+  sub:["Subsídio",true,"Parcela única",["Obrigatório para agentes políticos, policiais e outras carreiras.", "Não impede 13º, férias, hora extra e indenizações.", "Importa a natureza da verba."]],
+  tet:["Teto",true,"Art. 37, XI",["Subsídio dos Ministros do STF.", "Subteto judicial estadual: 90,25%.", "Estatais só se receberem recursos de pessoal ou custeio."]],
+  vin:["Vinculação",true,"Art. 37, XIII",["Vedada vinculação e equiparação.", "SV 42: reajuste não acompanha índice federal.", "Efeito cascata vedado."]],
+  min:["Salário mínimo",false,"SVs 16, 15 e 4",["SV 16: vale para o total da remuneração.", "SV 15: gratificação não incide sobre o abono.", "SV 4: mínimo não é indexador."]]};
+  return vzGen('e7','fix',S,"Como se <b>fixa</b>, limita e protege a remuneração.",["Fixação só por <b>lei</b>.", "Teto: <b>Ministro do STF</b>.", "Irredutibilidade protege o valor <b>nominal</b>."]);
+}
+function vzQes(){
+  const S={aqu:["Aquisição",true,"Art. 41",["Cargo efetivo, 3 anos e avaliação especial.", "Não há para comissionado, empregado ou temporário.", "Estágio: 36 meses para o STF."]],
+  per:["Perda do cargo",true,"Quatro hipóteses",["Sentença transitada e PAD com ampla defesa.", "Avaliação periódica (lei complementar) e excesso de despesa.", "Denúncia criminal sozinha não basta."]],
+  efv:["Efetividade e vitaliciedade",true,"Garantias",["Efetividade é atributo do cargo.", "Vitalício: perda só por sentença transitada, aposenta aos 75.", "Vitaliciedade por concurso exige 2 anos."]],
+  dis:["Disponibilidade",true,"Cargo extinto",["Reintegração com indenização; reconduzido sem indenização.", "Disponibilidade com remuneração proporcional.", "Aproveitamento em cargo compatível."]],
+  res:["Responsabilidades",false,"Três esferas",["Civil, penal e administrativa, independentes.", "Absolvição só afasta se negar fato ou autoria.", "Estado indeniza e move ação regressiva."]]};
+  return vzGen('e8','aqu',S,"Como se <b>adquire</b> e se <b>perde</b> a estabilidade.",["<b>3 anos</b> e avaliação <b>especial</b>.", "Perda: <b>S-P-A-D</b>.", "Vitalício: só <b>sentença</b>."]);
+}
+Object.assign(VZ_DEF,{
+qag:{t:"Espécies de agentes públicos",f:vzQag,d:{e1:'pol'}},
+qcr:{t:"Cargo, emprego, função e regime",f:vzQcr,d:{e2:'car'}},
+qco:{t:"Concurso público",f:vzQco,d:{e3:'req'}},
+qva:{t:"Validade e nomeação",f:vzQva,d:{e4:'val'}},
+qcm:{t:"Comissão, confiança e nepotismo",f:vzQcm,d:{e5:'com'}},
+qgr:{t:"Greve e acumulação",f:vzQgr,d:{e6:'gre'}},
+qre:{t:"Remuneração e teto",f:vzQre,d:{e7:'fix'}},
+qes:{t:"Estabilidade e responsabilidade",f:vzQes,d:{e8:'aqu'}}});
+
 function vzPaint(){const el=$('#vz');if(!el||!VZ.k)return;const d=VZ_DEF[VZ.k];el.innerHTML=(VZ.quiz==='1'&&VZ.k==='card')?vzQuiz():d.f();}
 ACT.viz=b=>{const k=b.dataset.t,d=VZ_DEF[k];if(!d)return;Object.keys(VZ).forEach(x=>delete VZ[x]);Object.assign(VZ,d.d,{k});sheet(d.t,'<div id="vz" class="vz"></div>',()=>{},{save:'Fechar',noSave:true,nofocus:true});vzPaint()};
 ACT.vzset=b=>{VZ[b.dataset.k]=b.dataset.v;VZ.last=b.dataset.k;vzPaint()};
