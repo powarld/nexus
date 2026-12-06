@@ -3857,7 +3857,7 @@ ACT.rkper=b=>{V.rk.per=b.dataset.k;render()};
 ACT.rktip=b=>toast(b.dataset.t||'');
 ACT.rkmes=b=>{V.rkm=Math.min(0,Math.max(-2,(V.rkm||0)+(+b.dataset.d)));render()};
 /* descanso e falha deduzidos dos dias: 1º dia sem estudo da semana vira descanso; os seguintes viram falha (mesmo sem a pessoa abrir o app) */
-function rkDer(x){if(x._der)return x._der;const td=today(),rs=new Set(x.rest||[]),fl=new Set(x.fail||[]),at=new Set(x.atest||[]),sh=new Set(x.shd||[]),dm=x.dm||{},f=Object.keys(dm).concat(x.rest||[],x.fail||[]).sort()[0],wr={};rs.forEach(r=>wr[weekStart(r)]=1);
+function rkDer(x){if(x._der)return x._der;const td=today(),rs=new Set(x.rest||[]),fl=new Set(x.fail||[]),at=new Set(x.atest||[]),sh=new Set(x.shd||[]),dm=x.dm||{},f=Object.keys(dm).concat(x.rest||[],x.fail||[]).sort()[0],wr={};rs.forEach(r=>{if(!okDay((dm||{})[r]||0,(x.dq||{})[r]||0,r))wr[weekStart(r)]=1});
   if(f){let d=f,g=0;while(d<td&&g++<120){if(!okDay(dm[d]||0,(x.dq||{})[d]||0,d)&&!rs.has(d)&&!fl.has(d)&&!at.has(d)&&!sh.has(d)){const w=weekStart(d);if(wr[w])fl.add(d);else{rs.add(d);wr[w]=1}}d=addDays(d,1)}}
   try{Object.defineProperty(x,'_der',{value:{rest:rs,fail:fl,at:at},enumerable:false,configurable:true})}catch(e){}return {rest:rs,fail:fl,at:at}}
 function atRanges(){const a=(cfg().atest||[]).slice().sort(),o=[];a.forEach(d=>{const l=o[o.length-1];if(l&&addDays(l[1],1)===d)l[1]=d;else o.push([d,d])});return o}
@@ -3871,7 +3871,7 @@ ACT.atestadd=()=>{const t=today();sheet('Registrar atestado',`<p class="tiny mut
     await put('settings','main',Object.assign({},strip(c),{atest:at,fail:(c.fail||[]).filter(x=>!ds.includes(x))}));toast('Atestado registrado');try{rkSync(true)}catch(e){}},{save:'Registrar'})};
 ACT.atestdel=async b=>{const a=b.dataset.a,e=b.dataset.b,c=cfg();await put('settings','main',Object.assign({},strip(c),{atest:(c.atest||[]).filter(x=>x<a||x>e)}));toast('Atestado removido');try{rkSync(true)}catch(e2){}};
 const RK_START='2026-11-22';
-function rkCh(x){const td=today(),dm=x.dm,rs=new Set(x.rest||[]),fl=new Set(x.fail||[]),at=new Set(x.atest||[]),sh=new Set(x.shd||[]),wr={},o={ok:0,fl:0,mins:0,st:[],nd:!dm};rs.forEach(r=>wr[weekStart(r)]=1);
+function rkCh(x){const td=today(),dm=x.dm,rs=new Set(x.rest||[]),fl=new Set(x.fail||[]),at=new Set(x.atest||[]),sh=new Set(x.shd||[]),wr={},o={ok:0,fl:0,mins:0,st:[],nd:!dm};rs.forEach(r=>{if(!okDay((dm||{})[r]||0,(x.dq||{})[r]||0,r))wr[weekStart(r)]=1});
   for(let i=0;i<30;i++){const d=addDays(RK_START,i);let s='';
     if(d>td)s='fut';else if(!dm)s='nd';else{const mn=dm[d]||0,qn=(x.dq||{})[d]||0;o.mins+=mn;
       if(okDay(mn,qn,d)){s='l'+(mn>=180?4:mn>=90?3:mn>=30?2:1);o.ok++}
