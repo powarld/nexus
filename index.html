@@ -3859,6 +3859,7 @@ ACT.rkmes=b=>{V.rkm=Math.min(0,Math.max(-2,(V.rkm||0)+(+b.dataset.d)));render()}
 /* descanso e falha deduzidos dos dias: 1º dia sem estudo da semana vira descanso; os seguintes viram falha (mesmo sem a pessoa abrir o app) */
 function rkDer(x){if(x._der)return x._der;const td=today(),rs=new Set(x.rest||[]),fl=new Set(x.fail||[]),at=new Set(x.atest||[]),sh=new Set(x.shd||[]),dm=x.dm||{},f=Object.keys(dm).concat(x.rest||[],x.fail||[]).sort()[0],wr={};rs.forEach(r=>{if(!okDay((dm||{})[r]||0,(x.dq||{})[r]||0,r))wr[weekStart(r)]=1});
   if(f){let d=f,g=0;while(d<td&&g++<120){if(!okDay(dm[d]||0,(x.dq||{})[d]||0,d)&&!rs.has(d)&&!fl.has(d)&&!at.has(d)&&!sh.has(d)){const w=weekStart(d);if(wr[w])fl.add(d);else{rs.add(d);wr[w]=1}}d=addDays(d,1)}}
+  [...fl].sort().forEach(d=>{const w=weekStart(d);if(!wr[w]){fl.delete(d);rs.add(d);wr[w]=1}});
   try{Object.defineProperty(x,'_der',{value:{rest:rs,fail:fl,at:at},enumerable:false,configurable:true})}catch(e){}return {rest:rs,fail:fl,at:at}}
 function atRanges(){const a=(cfg().atest||[]).slice().sort(),o=[];a.forEach(d=>{const l=o[o.length-1];if(l&&addDays(l[1],1)===d)l[1]=d;else o.push([d,d])});return o}
 function rkAtCard(){const R=atRanges(),t=today();
@@ -3879,7 +3880,7 @@ function rkCh(x){const td=today(),dm=x.dm,rs=new Set(x.rest||[]),fl=new Set(x.fa
       else if(sh.has(d))s='rs';
       else if(d===td)s=rs.has(d)?'rs':'';
       else if(rs.has(d))s='rs';
-      else if(fl.has(d)){s='fl';o.fl++}
+      else if(fl.has(d)&&wr[weekStart(d)]){s='fl';o.fl++}
       else{const w=weekStart(d);if(wr[w]){s='fl';o.fl++}else{s='rs';wr[w]=1}}}
     o.st.push([d,s])}
   return o}
