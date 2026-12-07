@@ -4862,13 +4862,72 @@ function qCard(q,n,tot,hd){
     const bt=`<button class="item" ${has&&!ans&&!uns?`data-act="qans" data-id="${q.id}" data-v="${v}"`:'disabled'} style="display:flex;gap:8px;text-align:left;flex:1;min-width:0;margin:4px 0;${st}${!has?'opacity:.6;':''}${isCut?'opacity:.38;':''}"><b>${qAlts(q).length?v+')':''}</b><span class="t" style="white-space:normal;${isCut?'text-decoration:line-through;':''}">${esc(t)}</span>${(ans||uns)&&isG?'<span>'+qe('ok','var(--ok)')+'</span>':ans&&isM?'<span>'+qe('no','var(--bad)')+'</span>':''}</button>`;
     return multi?`<div class="row" style="gap:6px;align-items:stretch;flex-wrap:nowrap">${bt}${canCut?`<button type="button" class="btn sm ${isCut?'':'ghost'}" data-act="qcut" data-id="${q.id}" data-v="${v}" title="${isCut?'Restaurar alternativa':'Eliminar alternativa'}" aria-label="${isCut?'Restaurar':'Eliminar'} alternativa ${v}" style="margin:4px 0;min-width:64px;font-size:13px">${isCut?'Voltar':'Cortar'}</button>`:''}</div>`:bt};
   const ok=ans&&m===g;
-  return `<div class="card" style="margin:8px 0;padding:12px;${uns?'border-left:5px solid #f5b301;background:rgba(245,179,1,.10);':''}">${hd?`<div style="padding-bottom:8px;margin-bottom:6px;border-bottom:1px solid var(--line)">${hd}</div>`:''}<div class="tiny muted">${(()=>{const p=[q.banca?esc(q.banca):'',q.src==='pdf'?'do PDF':'',q.covt&&!qHid(q)?qe('target')+' '+esc(q.covt):''].filter(Boolean);return (uns?qe('idk')+' ':'')+(hd?'':'Questão '+n+(tot?' de '+tot:''))+(p.length?(hd?'':' · ')+p.join(' · '):'')})()}</div><div style="margin:6px 0 8px;line-height:1.5;white-space:pre-wrap">${esc(q.statement)}</div>${o.map(btn).join('')}
+  return `<div class="card" data-qk="${q.id}" style="margin:8px 0;padding:12px;${uns?'border-left:5px solid #f5b301;background:rgba(245,179,1,.10);':''}">${hd?`<div style="padding-bottom:8px;margin-bottom:6px;border-bottom:1px solid var(--line)">${hd}</div>`:''}<div class="tiny muted">${(()=>{const p=[q.banca?esc(q.banca):'',q.src==='pdf'?'do PDF':'',q.covt&&!qHid(q)?qe('target')+' '+esc(q.covt):''].filter(Boolean);return (uns?qe('idk')+' ':'')+(hd?'':'Questão '+n+(tot?' de '+tot:''))+(p.length?(hd?'':' · ')+p.join(' · '):'')})()}</div><div style="margin:6px 0 8px;line-height:1.5;white-space:pre-wrap">${esc(q.statement)}</div>${o.map(btn).join('')}
   ${multi&&cutS&&!ans&&!uns?`<div class="tiny" style="margin:4px 0">${qe('cut')} ${cutS.length} eliminada${cutS.length>1?'s':''} · restam: <b>${o.map(x=>x[0]).filter(x=>!cutS.includes(x)).join(', ')||'nenhuma'}</b> <button class="btn sm ghost" data-act="qcutclr" data-id="${q.id}">restaurar todas</button></div>`:''}
   ${uns?`<div class="row" style="margin-top:8px;gap:8px;flex-wrap:wrap;align-items:center"><b style="color:#f5b301">${qe('idk')} Não sei — revisar depois</b><span class="tiny">Gabarito: <b>${esc(qGabTxt(q))}</b></span>${qSolBtn(q)}<span class="grow"></span><button class="btn sm" data-act="qredo" data-id="${q.id}">${qe('redo')} Refazer</button></div>${qSol(q,()=>qExpl(q,'',g,false))}`:''}
   ${ans&&has?`<div class="row" style="margin-top:8px;gap:8px;flex-wrap:wrap;align-items:center"><b style="color:${ok?'var(--ok)':'var(--bad)'}">${ok?qe('ok')+' Acertou':qe('no')+' Errou'}</b><span class="tiny">Gabarito: <b>${esc(qGabTxt(q))}</b></span>${qSolBtn(q)}<span class="grow"></span><button class="btn sm" data-act="qredo" data-id="${q.id}">${qe('redo')} Refazer</button></div>${qSol(q,()=>qExpl(q,m,g,ok))}`:''}
   <div class="row qtools" style="margin-top:8px">${has&&!ans&&!uns?`<button class="btn sm" data-act="qdk" data-id="${q.id}" title="Não sei — ver o gabarito">${qe('idk')} Não sei</button>`:''}${has?(qCardOf(q)?(CURSOS&&!ADMIN?'<button class="btn sm" data-act="qcard" data-id="'+q.id+'" title="Ver ou editar o flashcard">'+qe('card')+' Card ✓ editar</button>':'<span class="chip dominado" title="Card criado">'+qe('card')+' Card ✓</span>'):`<button class="btn sm" data-act="qcard" data-id="${q.id}" title="Gerar flashcard">Gerar card</button>`)+(ADMIN?`<button class="btn sm" data-act="qsum" data-id="${q.id}" title="Comentar no resumo">Resumo</button>`:''):''}<button class="btn sm" data-act="qmap" data-id="${q.id}" title="Ver nos mapas mentais">Mapa</button>${(ans&&has)||uns?((S.errnotes||[]).some(x=>x.qid===q.id)?'<span class="chip dominado" title="Já está no caderno de erros">Caderno ✓</span>':`<button class="btn sm" data-act="qerr" data-id="${q.id}" title="Guardar no caderno de erros">Caderno de erros</button>`):''}${ADMIN?`<button class="btn sm pri" data-act="qask" data-id="${q.id}" title="Tirar dúvida com a IA">Tirar dúvida</button>`:''}<button class="btn sm ghost" data-act="qdel" data-id="${q.id}" title="Excluir (mal formulada / impossível de responder)" aria-label="Excluir questão" style="color:var(--bad)">Excluir</button></div>
   ${!has?`<div class="tiny" style="margin-top:8px;color:var(--gold)">${qe('warn')} Gabarito não encontrado no PDF. Defina para poder responder:</div><div class="row" style="gap:6px;margin-top:6px;flex-wrap:wrap">${o.map(([v])=>`<button class="btn sm" data-act="qsetgab" data-id="${q.id}" data-v="${v}">${v}</button>`).join('')}</div>`:''}</div>`;
 }
+
+/* ---- lápis sobre a questão: um único botão liga/desliga; rabisco some ao passar para outra questão ---- */
+const INK={on:false,min:false,col:'#ff3d81',er:false,s:{},last:''};
+(function(){
+  const st=document.createElement('style');
+  st.textContent='body.inkon [data-qk]{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#inkbar{position:fixed;right:12px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:58;display:flex;flex-direction:column-reverse;gap:8px;align-items:center}#inkbar .ikx{display:none;flex-direction:column;gap:8px;align-items:center;padding:6px;border-radius:999px;background:var(--surface,#141414);border:1px solid var(--line,#2b2b2b);box-shadow:0 4px 16px rgba(0,0,0,.4)}#inkbar.open .ikx{display:flex}#inkbar .ikm{display:none;width:36px;height:36px}#inkbar.on .ikm{display:grid}#inkbar .ikm .i{width:20px;height:20px;transition:transform .15s}#inkbar.min .ikm .i{transform:rotate(180deg)}#inkbar .ikx button{width:40px;height:40px;box-shadow:none;border-color:transparent;background:transparent}#inkbar .ikx button.sel{border-color:var(--fg,#eee)}#inkbar .ikx button.on{background:var(--accent,#C6F432);color:var(--accent-fg,#0A0A0A);border-color:var(--accent,#C6F432)}#inkbar .ikd{width:24px;height:24px;border-radius:50%;display:block;border:1px solid rgba(255,255,255,.35)}#inkbar[hidden]{display:none}#inkbar button{width:52px;height:52px;border-radius:50%;border:1px solid var(--line,#2b2b2b);background:var(--surface,#141414);color:var(--fg,#eee);padding:0;display:grid;place-items:center;box-shadow:0 4px 16px rgba(0,0,0,.4);touch-action:manipulation}#inkbar #inkon.on{background:var(--accent,#C6F432);color:var(--accent-fg,#0A0A0A);border-color:var(--accent,#C6F432)}#inkbar .i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}canvas.inkc{position:absolute;left:0;top:0;pointer-events:none;z-index:3}';
+  document.head.appendChild(st);
+  const bar=document.createElement('div');bar.id='inkbar';bar.hidden=true;
+  const CC=[['#ff3d81','Rosa'],['#22d3ee','Ciano'],['#ff9f1c','Laranja'],['#ffffff','Branco']];
+  bar.innerHTML='<button type="button" data-act="inkon" id="inkon" aria-label="Lápis: ligar ou desligar" aria-pressed="false"><svg viewBox="0 0 24 24" class="i" aria-hidden="true"><path d="M4 20l1-4L16.5 4.5a2 2 0 0 1 3 3L8 19z"/><path d="M14 7l3 3"/></svg></button><button type="button" class="ikm" data-act="inkmin" id="inkmin" aria-label="Minimizar ou abrir cores"><svg viewBox="0 0 24 24" class="i" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="ikx">'+CC.map(c=>'<button type="button" data-act="inkcol" data-v="'+c[0]+'" aria-label="'+c[1]+'"><i class="ikd" style="background:'+c[0]+'"></i></button>').join('')+'<button type="button" data-act="inker" aria-label="Borracha" title="Borracha"><svg viewBox="0 0 24 24" class="i" aria-hidden="true"><path d="M7 21h12"/><path d="M5 13l8-8 6 6-8 8H8z"/></svg></button><button type="button" data-act="inkundo" aria-label="Desfazer traço" title="Desfazer"><svg viewBox="0 0 24 24" class="i" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button></div>';
+  document.body.appendChild(bar);
+  const dpr=()=>Math.min(2,window.devicePixelRatio||1);
+  function paint(card){
+    const cv=card.querySelector(':scope>canvas.inkc');if(!cv)return;
+    const w=card.offsetWidth,h=card.offsetHeight,d=dpr();
+    if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d);cv.style.width=w+'px';cv.style.height=h+'px'}
+    const x=cv.getContext('2d');x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);x.lineCap='round';x.lineJoin='round';(INK.s[card.dataset.qk]||[]).forEach(s=>{const p=s.p;x.globalCompositeOperation=s.e?'destination-out':'source-over';x.strokeStyle=s.e?'#000':s.c;x.globalAlpha=s.e?1:.9;x.lineWidth=s.e?24:3.5;x.beginPath();p.forEach((q,i)=>{if(i)x.lineTo(q[0],q[1]);else x.moveTo(q[0],q[1])});if(p.length===1)x.lineTo(p[0][0]+.1,p[0][1]);x.stroke()});
+    x.globalCompositeOperation='source-over';x.globalAlpha=1;
+  }
+  function flush(){
+    const cards=Array.from(document.querySelectorAll('#main [data-qk]')),ids=new Set(cards.map(c=>c.dataset.qk));
+    Object.keys(INK.s).forEach(k=>{if(!ids.has(k))delete INK.s[k]});
+    cards.forEach(c=>{if(getComputedStyle(c).position==='static')c.style.position='relative';if(!c.querySelector(':scope>canvas.inkc')){const cv=document.createElement('canvas');cv.className='inkc';c.appendChild(cv)}paint(c)});
+    bar.hidden=!cards.length;if(!cards.length&&INK.on){INK.on=false;sync()}
+  }
+  function sync(){document.body.classList.toggle('inkon',INK.on);const b=document.getElementById('inkon');if(b){b.classList.toggle('on',INK.on);b.setAttribute('aria-pressed',INK.on?'true':'false')}bar.classList.toggle('open',INK.on&&!INK.min);bar.classList.toggle('on',INK.on);bar.classList.toggle('min',INK.min);bar.querySelectorAll('[data-act="inkcol"]').forEach(x=>x.classList.toggle('sel',!INK.er&&x.dataset.v===INK.col));const e=bar.querySelector('[data-act="inker"]');if(e)e.classList.toggle('on',INK.er);if(!INK.on)cur=null}
+  let raf=0;const sched=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;flush()})};
+  const main=document.getElementById('main');
+  if(main)new MutationObserver(ms=>{if(ms.every(m=>Array.from(m.addedNodes).concat(Array.from(m.removedNodes)).every(n=>n.nodeName==='CANVAS')))return;sched()}).observe(main,{childList:true,subtree:true});
+  window.addEventListener('resize',sched);
+  ACT.inkon=()=>{INK.on=!INK.on;sync()};
+  ACT.inkmin=()=>{INK.min=!INK.min;sync()};
+  ACT.inkundo=()=>{const id=INK.last,a=INK.s[id];if(a&&a.length){a.pop();const c=document.querySelector('#main [data-qk="'+id+'"]');if(c)paint(c)}};
+  ACT.inkcol=b=>{INK.col=b.dataset.v;INK.er=false;sync()};
+  ACT.inker=()=>{INK.er=!INK.er;sync()};
+  let cur=null;
+  document.addEventListener('pointerdown',e=>{
+    cur=null;
+    if(!INK.on||(e.button!=null&&e.button>0)||e.target.closest('#inkbar'))return;
+    const card=e.target.closest&&e.target.closest('#main [data-qk]');if(!card)return;
+    const r=card.getBoundingClientRect();
+    cur={card,id:card.dataset.qk,st:{c:INK.col,e:INK.er,p:[[e.clientX-r.left,e.clientY-r.top]]},pid:e.pointerId,x0:e.clientX,y0:e.clientY,drawn:false};
+  },true);
+  document.addEventListener('pointermove',e=>{
+    if(!cur||e.pointerId!==cur.pid)return;
+    if(!cur.card.isConnected){cur=null;return}
+    if(!cur.drawn){const dx=e.clientX-cur.x0,dy=e.clientY-cur.y0;if(dx*dx+dy*dy<25)return;cur.drawn=true;(INK.s[cur.id]=INK.s[cur.id]||[]).push(cur.st);INK.last=cur.id}
+    const r=cur.card.getBoundingClientRect();cur.st.p.push([e.clientX-r.left,e.clientY-r.top]);
+    if(e.cancelable)e.preventDefault();paint(cur.card);
+  },{capture:true,passive:false});
+  const end=e=>{
+    if(!cur)return;
+    if(cur.drawn){const sup=ev=>{ev.stopPropagation();ev.preventDefault()};document.addEventListener('click',sup,{capture:true,once:true});setTimeout(()=>document.removeEventListener('click',sup,true),120)}
+    cur=null;
+  };
+  ['pointerup','pointercancel','lostpointercapture','touchend','touchcancel','blur'].forEach(n=>(n==='blur'?window:document).addEventListener(n,end,true));
+  document.addEventListener('visibilitychange',()=>{cur=null});
+  sync();sched();
+})();
 
 const qBusy={};
 function qExpl(q,m,g,ok){
