@@ -5061,7 +5061,8 @@ function qCenter(){
   const f0=box.firstElementChild,sid=f0&&f0.dataset.s||(V.p||{}).subject,cur=box.querySelector('[data-i="'+(V.qi[sid]||0)+'"]');if(!cur)return;
   box.scrollLeft=cur.offsetLeft-(box.clientWidth-cur.offsetWidth)/2;
 }
-function qTopFix(){const t=document.querySelector('.top');if(t)document.documentElement.style.setProperty('--topH',t.offsetHeight+'px')}
+function qTopFix(){const t=document.querySelector('.top');if(!t)return;const cs=getComputedStyle(t),b=cs.position==='static'?Math.max(0,Math.round(t.getBoundingClientRect().bottom)):t.offsetHeight;document.documentElement.style.setProperty('--topH',b+'px')}
+if(!window._qtf){window._qtf=1;let _r=0;const f=()=>{if(_r)return;_r=requestAnimationFrame(()=>{_r=0;if(document.querySelector('.cadbar'))qTopFix()})};window.addEventListener('scroll',f,{passive:true});window.addEventListener('resize',f)}
 ACT.qnext=b=>{const sid=b.dataset.s,sn=V.qsnap[sid];if(!sn)return;const ids=sn.ids,n=ids.length,cur=V.qi[sid]||0;
   for(let k=1;k<=n;k++){const j=(cur+k)%n,q=get('questions',ids[j]);if(q&&qState(q)==='pend'){if(j<=cur&&k>0&&j!==cur)toast('Voltei ao início: sem pendentes à frente');ACT.qgo({dataset:{s:sid,i:j}});return}}
   toast('Todas as questões deste filtro já foram respondidas')};
