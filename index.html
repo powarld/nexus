@@ -6296,7 +6296,7 @@ function cadBar(){
   const row1=`<select id="cadfmt" class="cadfmt" title="Formato do parágrafo" aria-label="Formato do parágrafo"><option value="p">Parágrafo</option><option value="h2">Título</option><option value="h3">Subtítulo</option></select>${tb('bold','<b>B</b>','Negrito (Ctrl+B)')}${tb('italic','<i style="font-family:serif">I</i>','Itálico (Ctrl+I)')}${tb('strikeThrough','<s>abc</s>','Tachado','','font-size:12px;width:auto;padding:0 8px')}${tb('underline','<u>U</u>','Sublinhado (Ctrl+U)')}${sep}${ib('insertUnorderedList','ul','Lista com marcadores')}${ib('insertOrderedList','ol','Lista numerada')}${tb('quote','<span style="font-size:24px;line-height:1;font-family:Georgia,serif">“</span>','Citação')}${ib('insertHorizontalRule','hr','Linha horizontal')}${sep}${ib('justifyLeft','left','Alinhar à esquerda')}${ib('justifyCenter','center','Centralizar')}${ib('justifyRight','right','Alinhar à direita')}${ib('justifyFull','just','Justificar')}${sep}${ib('link','link','Inserir link')}${ib('unlink','unlink','Remover link')}`;
   const row2=`${menu('cores','<span style="font-weight:800;border-bottom:3px solid #e11d48;line-height:1">A</span>','Cor do texto e marca-texto')}${tb('mark','Destaque','Destacar o trecho','','font-size:12px;width:auto;padding:0 8px')}${ib('removeFormat','eraser','Limpar formatação')}${sep}${menu('tabela',svg(IC.table),'Tabela')}${menu('imagem',svg(IC.image),'Imagem')}${sep}${tb('delblock',svg(IC.trash)+'<span style="font-size:12px;margin-left:4px">Questão</span>','Apagar a questão inteira','','width:auto;padding:0 8px')}${sep}${ib('undo','undo','Desfazer')}${ib('redo','redo','Refazer')}`;
   const P={cores:`<span class="tiny muted">Texto</span>${fc.map(([c,t])=>sw('fore',c,t)).join('')}<span class="tiny muted">Marca-texto</span>${bc.map(([c,t])=>sw('back',c,t)).join('')}${sw('back','transparent','Sem marca')}`,
-    tabela:`${cb2('table','Inserir tabela','pri')}${cb2('addrow','+ Linha')}${cb2('addcol','+ Coluna')}${cb2('deltable','Apagar tabela')}`,
+    tabela:`${cb2('table','Inserir tabela','pri')}${cb2('addrow','+ Linha')}${cb2('addcol','+ Coluna')}${cb2('delrow','− Linha')}${cb2('delcol','− Coluna')}${cb2('deltable','Apagar tabela')}`,
     imagem:`<label class="btn sm pri" for="cadimgin" style="cursor:pointer">Enviar imagem</label><input id="cadimgin" type="file" accept="image/*" multiple style="display:none">${cb2('pasteimg','Colar imagem','pri')}${cb2('delimg','Apagar imagem')}`};
   return `<div class="cadbar" data-open="${open}" data-min="${min}" style="margin:4px 0;position:sticky;top:var(--topH,56px);z-index:15;background:var(--bg);padding:6px 0;border-bottom:1px solid var(--line)"><div class="cadrows"><div class="row cadrow">${row1}</div><div class="row cadrow" style="margin-top:6px">${row2}</div></div>${Object.keys(P).map(k=>`<div class="row" data-pn="${k}" ${open===k?'':'hidden'} style="gap:6px;margin-top:8px;align-items:center;flex-wrap:wrap">${P[k]}</div>`).join('')}<button type="button" class="btn sm ghost cadmin" data-wc="collapse" title="Minimizar ou mostrar a barra" style="margin-top:4px;width:100%">${min?'Mostrar ferramentas ▾':'Minimizar ▴'}</button></div>`}
 
@@ -6324,7 +6324,7 @@ function CADX(c,ed){
     const fr=rg.extractContents();fr.querySelectorAll&&fr.querySelectorAll('mark').forEach(m=>{while(m.firstChild)m.parentNode.insertBefore(m.firstChild,m);m.remove()});
     const m=document.createElement('mark');m.appendChild(fr);rg.insertNode(m);const r2=document.createRange();r2.selectNodeContents(m);sl.removeAllRanges();sl.addRange(r2);return true}
   if(c==='h3'||c==='para'){document.execCommand('formatBlock',false,c==='h3'?'h3':'p');return true}
-  if(!['title','table','addrow','addcol','deltable'].includes(c))return false;
+  if(!['title','table','addrow','addcol','deltable','delrow','delcol'].includes(c))return false;
   const sel=window.getSelection();if(!sel||!sel.rangeCount)return true;
   const n=sel.anchorNode,el=n&&(n.nodeType===1?n:n.parentElement),cell=el&&el.closest&&el.closest('td,th'),tb=el&&el.closest&&el.closest('table');
   if(c==='title'){const h=el&&el.closest&&el.closest('h2');document.execCommand('formatBlock',false,h?'p':'h2');
@@ -6333,6 +6333,13 @@ function CADX(c,ed){
     document.execCommand('insertHTML',false,'<table><thead><tr>'+th+'</tr></thead><tbody>'+tr+tr+'</tbody></table><p><br></p>');return true}
   if(!tb||!ed.contains(tb)){toast('Toque dentro da tabela');return true}
   if(c==='deltable'){tb.remove();return true}
+  if(c==='delrow'||c==='delcol'){if(!cell){toast('Toque dentro de uma célula');return true}
+    const row=cell.closest('tr'),idx=cell.cellIndex,rows=[...tb.rows];let focus=null;
+    if(c==='delrow'){const nx=row.nextElementSibling||row.previousElementSibling,ri=rows.indexOf(row);focus=nx?nx.cells[Math.min(idx,nx.cells.length-1)]:(rows[ri+1]||rows[ri-1]||{cells:[]}).cells[Math.min(idx,0)];row.remove();
+      if(tb.tHead&&!tb.tHead.rows.length)tb.tHead.remove();[...tb.tBodies].forEach(b=>{if(!b.rows.length)b.remove()})}
+    else{if(rows[0]&&rows[0].cells.length<=1){tb.remove();return true}focus=cell.nextElementSibling||cell.previousElementSibling;rows.forEach(r=>{if(r.cells[idx])r.cells[idx].remove()})}
+    if(!tb.rows.length){tb.remove();return true}
+    if(focus&&focus.isConnected){const r=document.createRange();r.selectNodeContents(focus);r.collapse(true);sel.removeAllRanges();sel.addRange(r)}return true}
   if(c==='addrow'){const row=cell?cell.closest('tr'):tb.querySelector('tbody tr:last-child'),k=row.children.length,nr=document.createElement('tr');for(let i=0;i<k;i++){const d=document.createElement('td');d.innerHTML='<br>';nr.appendChild(d)}
     if(row.parentElement.tagName==='THEAD'){(tb.tBodies[0]||tb.appendChild(document.createElement('tbody'))).prepend(nr)}else row.after(nr);return true}
   if(c==='addcol'){const i=cell?cell.cellIndex:tb.rows[0].cells.length-1;[...tb.rows].forEach(r=>{const hd=r.parentElement.tagName==='THEAD',d=document.createElement(hd?'th':'td');d.innerHTML=hd?'Coluna':'<br>';r.cells[Math.min(i,r.cells.length-1)].after(d)});return true}
