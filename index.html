@@ -4767,7 +4767,7 @@ VIEWS.study=()=>{
   if(V.p.topic&&get('topics',V.p.topic))return topicChoice(get('topics',V.p.topic));
   if(V.p.subject&&get('subjects',V.p.subject))return subjectView(get('subjects',V.p.subject));
   if(V.p.concurso&&get('concursos',V.p.concurso))return concursoView(get('concursos',V.p.concurso));
-  return head('Conteúdo',(CURSOS&&ADMIN?'<span class="chip">Admin</span>':'')+(CURSOS&&!ADMIN?`<button class="btn sm" data-act="cursosw" style="background:var(--violet-soft);color:var(--violet);border-color:var(--violet);font-weight:700;max-width:min(62vw,300px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc('Trocar concurso'+(cursoAct()?': '+((get('concursos',cursoAct())||{}).name||'Concurso'):''))}</button>`:'')+`<button class="btn sm" data-act="new" data-c="subjects">＋ Disciplina</button>${CURSOS&&!ADMIN&&cursoAct()&&cursoAct()!=='c_pmdf'?`<button class="btn sm" data-act="subjadd">Adicionar existente</button>`:''}${ADMIN?`<button class="btn sm" data-act="pjlib">Vários PDFs</button><button class="btn sm" data-act="pjnew">Novo PDF</button>`:''}`)+mMat();
+  return head('Conteúdo',(CURSOS&&ADMIN?'<span class="chip">Admin</span>':'')+(CURSOS&&!ADMIN?`<button class="btn sm" data-act="cursosw" style="background:var(--violet-soft);color:var(--violet);border-color:var(--violet);font-weight:700;max-width:min(62vw,300px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc('Trocar concurso'+(cursoAct()?': '+((get('concursos',cursoAct())||{}).name||'Concurso'):''))}</button>`:'')+`${CURSOS&&!ADMIN&&cursoAct()&&cursoAct()!=='c_pmdf'?`<button class="btn sm" data-act="subjmenu">＋ Matéria</button>`:`<button class="btn sm" data-act="new" data-c="subjects">＋ Disciplina</button>`}${ADMIN?`<button class="btn sm" data-act="pjlib">Vários PDFs</button><button class="btn sm" data-act="pjnew">Novo PDF</button>`:''}`)+mMat();
 };
 function topicChoice(t){
   const sj=get('subjects',t.subjectId)||{};
@@ -4849,6 +4849,10 @@ function concursoView(c){
 }
 ACT.cursosw=()=>cursoChooser(false);
 /* adicionar disciplina que já existe (de outro concurso ou do conteúdo PMDF) ao concurso ativo: vínculo, sem copiar */
+ACT.subjmenu=()=>{const big='display:block;width:100%;text-align:left;padding:14px;border-radius:14px;margin-top:10px';
+  sheet('Adicionar matéria',`<div class="tiny muted">Escolha como você quer colocar uma matéria neste concurso.</div>
+  <button type="button" class="btn pri" style="${big}" data-act="subjadd"><b style="font-size:16px">1. Pegar uma matéria pronta</b><span class="tiny" style="display:block;margin-top:4px;font-weight:500">Escolha numa lista, como Português ou Direito Constitucional. Os resumos e as questões dela já vêm junto.</span></button>
+  <button type="button" class="btn" style="${big}" data-act="new" data-c="subjects"><b style="font-size:16px">2. Criar uma matéria nova</b><span class="tiny" style="display:block;margin-top:4px;font-weight:500">Use quando a matéria que você quer não está na lista. Você escolhe o nome e depois monta o conteúdo.</span></button>`,()=>{},{noSave:true,save:'Fechar'})};
 ACT.subjadd=()=>{const act=cursoAct();if(!act||act==='c_pmdf')return;
   const own=(OWN.subjects||[]).filter(x=>!x._del&&!/^sj_af_/.test(x.id)&&!csVis(x)),have=new Set(S.subjects.map(x=>tplKey(x.name)));
   const own2=own.filter(x=>!have.has(tplKey(x.name))&&!/sefaz/i.test(x.name||'')),ownK=new Set(own2.map(x=>tplKey(x.name)));
@@ -4858,7 +4862,7 @@ ACT.subjadd=()=>{const act=cursoAct();if(!act||act==='c_pmdf')return;
   const row=(v,s,sub)=>`<label class="chk"><input type="checkbox" name="s" value="${v}"><span style="flex:1;min-width:0"><b style="font-size:15px">${esc(s.name)}</b></span></label>`;
   const h=own2.map(x=>row('o:'+x.id,x,[(x.concursoIds||[]).map(i=>(get('concursos',i)||{}).name).filter(Boolean).join(', ')||'Suas disciplinas',sm(nS(OWN.summaries,x.id)+nS(TPL.summaries,(TPL.subjects||[]).find(t=>tplKey(t.name)===tplKey(x.name))?.id))].join(' · '))).join('')
    +tp.map(t=>row('t:'+t.id,t,'PMDF · '+sm(nS(TPL.summaries,t.id)))).join('');
-  sheet('Adicionar disciplina existente',h?`<div class="tiny muted" style="margin-bottom:8px">A disciplina continua uma só: o que você editar nela vale também nos outros concursos em que ela estiver.</div>${h}`:'<div class="muted">Não há outras disciplinas para adicionar a este concurso.</div>',async(o,fd)=>{
+  sheet('Pegar uma matéria pronta',h?`<div class="tiny muted" style="margin-bottom:8px">Marque as matérias que você quer trazer para este concurso e toque em Adicionar. Os resumos e as questões delas vêm junto. Se você mudar algo numa matéria aqui, a mudança aparece também nos outros concursos que usam a mesma matéria.</div>${h}`:'<div class="muted">Não há outras matérias para adicionar a este concurso. Use a opção de criar uma matéria nova.</div>',async(o,fd)=>{
     const sel=fd.getAll('s');if(!sel.length)return false;let n=0;
     for(const v of sel){const [k,id]=[v.slice(0,1),v.slice(2)];
       if(k==='o'){const x=(OWN.subjects||[]).find(y=>y.id===id);if(x&&!(x.concursoIds||[]).includes(act)){await put('subjects',id,Object.assign({},strip(x),{concursoIds:[...(x.concursoIds||[]),act],updatedAt:Date.now()}));n++}}
