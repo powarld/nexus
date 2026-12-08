@@ -4775,7 +4775,7 @@ function topicChoice(t){
   const mk=sm&&S.maps.some(m=>m.srcId==='summaries:'+sm.id)?'summaries:'+sm.id:'topics:'+t.id,nm=S.maps.filter(m=>m.srcId===mk).length,nq=S.questions.filter(q=>q.topicId===t.id).length;
   const big='display:block;width:100%;text-align:left;padding:20px 14px;border-radius:16px;font-size:18px;font-weight:800;min-height:112px';
   const sub=(x)=>`<div class="tiny" style="font-weight:500;margin-top:6px">${x}</div>`;
-  const P=tpParts(t);return head(esc(P.t),'')+`<div class="tiny muted" style="margin:0 0 6px;letter-spacing:.1em;font-weight:700">${esc(P.eb)} · ${esc(sj.name||'')}</div>${P.sb?`<div class="muted" style="margin:0 0 16px;font-size:14px;line-height:1.45">${esc(P.sb)}</div>`:'<div style="margin-bottom:14px"></div>'}
+  const P=tpParts(t);return head(esc(P.t),`<button class="btn sm" data-act="topicren" data-id="${t.id}">Editar nome</button>`)+`<div class="tiny muted" style="margin:0 0 6px;letter-spacing:.1em;font-weight:700">${esc(P.eb)} · ${esc(sj.name||'')}</div>${P.sb?`<div class="muted" style="margin:0 0 16px;font-size:14px;line-height:1.45">${esc(P.sb)}</div>`:'<div style="margin-bottom:14px"></div>'}
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
   <button class="btn pri" style="${big}" data-act="${sm?'rdgo':'tgsum'}" data-c="summaries" data-id="${sm?sm.id:t.id}">Resumo${sub(sm?'Ler o resumo':'Sem resumo ainda')}</button>
   <button class="btn" style="${big}" data-act="${sm||tMapped(t.id)?'mtopic':'tmaplock'}" data-id="${t.id}">Mapeamento de tópicos${sub(sm||tMapped(t.id)?'Onde bater o olho':'🔒 Só após o resumo')}</button>
@@ -4835,6 +4835,9 @@ ACT.tgmap=b=>{const t=get('topics',b.dataset.t);if(!t)return;if(!S.summaries.som
     toast('Mapas mentais gerados ✅');mmCreateSet(P.t,ts,src,hubT);
   }finally{bz.end()}})};
 ACT.stq=b=>{const s=b.dataset.s;V.qm='res';V.qrs=s;V.qf[s]='all';V.qt[s]=b.dataset.t||'';V.qsnap[s]=null;V.qi[s]=0;go('questions',{},true)};
+ACT.topicren=b=>{const t=get('topics',b.dataset.id);if(!t)return;
+  sheet('Editar nome do assunto',`<label>Nome</label><input name="n" value="${esc(t.name)}" maxlength="160" required><div class="tiny muted" style="margin-top:6px">Muda só o nome na sua tela. O resumo, as questões e o mapeamento continuam os mesmos.</div>`,async(o)=>{
+    const v=(o.n||'').trim();if(!v||v===t.name)return;await patch('topics',t.id,{name:v});toast('Nome atualizado');render()},{save:'Salvar'})};
 ACT.stopic=b=>go('study',{topic:b.dataset.id},true);
 ACT.sttab=b=>{V.stt=b.dataset.k;render()};
 ACT.stgoq=b=>{const id=b.dataset.id;go('study',{subject:id,tab:'questoes'},true)};
