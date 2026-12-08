@@ -4835,9 +4835,9 @@ ACT.tgmap=b=>{const t=get('topics',b.dataset.t);if(!t)return;if(!S.summaries.som
     toast('Mapas mentais gerados ✅');mmCreateSet(P.t,ts,src,hubT);
   }finally{bz.end()}})};
 ACT.stq=b=>{const s=b.dataset.s;V.qm='res';V.qrs=s;V.qf[s]='all';V.qt[s]=b.dataset.t||'';V.qsnap[s]=null;V.qi[s]=0;go('questions',{},true)};
-ACT.topicren=b=>{const t=get('topics',b.dataset.id);if(!t)return;
-  sheet('Editar nome do assunto',`<label>Nome</label><input name="n" value="${esc(t.name)}" maxlength="160" required><div class="tiny muted" style="margin-top:6px">Muda só o nome na sua tela. O resumo, as questões e o mapeamento continuam os mesmos.</div>`,async(o)=>{
-    const v=(o.n||'').trim();if(!v||v===t.name)return;await patch('topics',t.id,{name:v});toast('Nome atualizado');render()},{save:'Salvar'})};
+ACT.topicren=b=>{const t=get('topics',b.dataset.id);if(!t)return;const P=tpParts(t);
+  sheet('Editar nome do assunto',`<label>Nome</label><input name="n" value="${esc(P.t)}" maxlength="160" required><div class="tiny muted" style="margin-top:6px">Muda só o nome na sua tela. O resumo, as questões e o mapeamento continuam os mesmos.</div>`,async(o)=>{
+    const v=(o.n||'').trim();if(!v||v===P.t)return;const patchD=(t&&typeof t==='object'&&t.tt)?{tt:v,name:v}:{name:v};await patch('topics',t.id,patchD);toast('Nome atualizado');render()},{save:'Salvar'})};
 ACT.stopic=b=>go('study',{topic:b.dataset.id},true);
 ACT.sttab=b=>{V.stt=b.dataset.k;render()};
 ACT.stgoq=b=>{const id=b.dataset.id;go('study',{subject:id,tab:'questoes'},true)};
