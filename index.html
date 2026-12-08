@@ -4855,7 +4855,7 @@ ACT.subjadd=()=>{const act=cursoAct();if(!act||act==='c_pmdf')return;
   const tp=(TPL.subjects||[]).filter(t=>!/^sj_af_/.test(t.id)&&!/sefaz/i.test(t.name||'')&&!have.has(tplKey(t.name))&&!ownK.has(tplKey(t.name)));
   const nS=(arr,id)=>(arr||[]).filter(x=>!x._del&&x.subjectId===id).length;
   const sm=n=>n?n+' resumo'+(n>1?'s':''):'sem resumos';
-  const row=(v,s,sub)=>`<label class="chk"><input type="checkbox" name="s" value="${v}"><span>${esc(s.emoji||'')} ${esc(s.name)}<span class="tiny muted" style="display:block">${esc(sub)}</span></span></label>`;
+  const row=(v,s,sub)=>`<label class="chk"><input type="checkbox" name="s" value="${v}"><span style="flex:1;min-width:0"><b style="font-size:15px">${esc(s.name)}</b><span class="tiny muted" style="display:block">${esc(sub)}</span></span></label>`;
   const h=own2.map(x=>row('o:'+x.id,x,[(x.concursoIds||[]).map(i=>(get('concursos',i)||{}).name).filter(Boolean).join(', ')||'Suas disciplinas',sm(nS(OWN.summaries,x.id)+nS(TPL.summaries,(TPL.subjects||[]).find(t=>tplKey(t.name)===tplKey(x.name))?.id))].join(' · '))).join('')
    +tp.map(t=>row('t:'+t.id,t,'PMDF · '+sm(nS(TPL.summaries,t.id)))).join('');
   sheet('Adicionar disciplina existente',h?`<div class="tiny muted" style="margin-bottom:8px">A disciplina continua uma só: o que você editar nela vale também nos outros concursos em que ela estiver.</div>${h}`:'<div class="muted">Não há outras disciplinas para adicionar a este concurso.</div>',async(o,fd)=>{
