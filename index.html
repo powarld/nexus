@@ -4767,7 +4767,7 @@ VIEWS.study=()=>{
   if(V.p.topic&&get('topics',V.p.topic))return topicChoice(get('topics',V.p.topic));
   if(V.p.subject&&get('subjects',V.p.subject))return subjectView(get('subjects',V.p.subject));
   if(V.p.concurso&&get('concursos',V.p.concurso))return concursoView(get('concursos',V.p.concurso));
-  return head('Conteúdo',(CURSOS&&ADMIN?'<span class="chip">Admin</span>':'')+(CURSOS&&!ADMIN?`<button class="btn sm" data-act="cursosw" style="background:var(--violet-soft);color:var(--violet);border-color:var(--violet);font-weight:700;max-width:min(62vw,300px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc('Trocar concurso'+(cursoAct()?': '+((get('concursos',cursoAct())||{}).name||'Concurso'):''))}</button>`:'')+`<button class="btn sm" data-act="new" data-c="subjects">＋ Disciplina</button>${ADMIN?`<button class="btn sm" data-act="pjlib">Vários PDFs</button><button class="btn sm" data-act="pjnew">Novo PDF</button>`:''}`)+mMat();
+  return head('Conteúdo',(CURSOS&&ADMIN?'<span class="chip">Admin</span>':'')+(CURSOS&&!ADMIN?`<button class="btn sm" data-act="cursosw" style="background:var(--violet-soft);color:var(--violet);border-color:var(--violet);font-weight:700;max-width:min(62vw,300px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc('Trocar concurso'+(cursoAct()?': '+((get('concursos',cursoAct())||{}).name||'Concurso'):''))}</button>`:'')+`<button class="btn sm" data-act="new" data-c="subjects">＋ Disciplina</button>${CURSOS&&!ADMIN&&cursoAct()&&cursoAct()!=='c_pmdf'?`<button class="btn sm" data-act="subjadd">Adicionar existente</button>`:''}${ADMIN?`<button class="btn sm" data-act="pjlib">Vários PDFs</button><button class="btn sm" data-act="pjnew">Novo PDF</button>`:''}`)+mMat();
 };
 function topicChoice(t){
   const sj=get('subjects',t.subjectId)||{};
@@ -4848,6 +4848,22 @@ function concursoView(c){
   <div class="sec"><h2><span class="grow">Disciplinas deste concurso</span><button class="btn sm" data-act="linksubj" data-id="${c.id}">Vincular disciplinas</button></h2>${ss.length?`<div class="list">${ss.map(s=>{const p=subjProgress(s.id);return `<button class="item" data-act="open" data-c="subjects" data-id="${s.id}"><span class="em">${esc(s.emoji||'📘')}</span><span class="t"><b>${esc(s.name)}</b><div class="bar" style="margin-top:6px"><i style="width:${p.p}%;background:${s.color||'var(--accent)'}"></i></div></span><span class="tiny muted">${p.p}%</span></button>`}).join('')}</div>`:empty('Sem disciplinas vinculadas','Vincule as disciplinas do edital a este concurso.')}</div>`;
 }
 ACT.cursosw=()=>cursoChooser(false);
+/* adicionar disciplina que já existe (de outro concurso ou do conteúdo PMDF) ao concurso ativo: vínculo, sem copiar */
+ACT.subjadd=()=>{const act=cursoAct();if(!act||act==='c_pmdf')return;
+  const own=(OWN.subjects||[]).filter(x=>!x._del&&!/^sj_af_/.test(x.id)&&!csVis(x)),have=new Set(S.subjects.map(x=>tplKey(x.name)));
+  const own2=own.filter(x=>!have.has(tplKey(x.name))),ownK=new Set(own2.map(x=>tplKey(x.name)));
+  const tp=(TPL.subjects||[]).filter(t=>!have.has(tplKey(t.name))&&!ownK.has(tplKey(t.name)));
+  const nS=(arr,id)=>(arr||[]).filter(x=>!x._del&&x.subjectId===id).length;
+  const sm=n=>n?n+' resumo'+(n>1?'s':''):'sem resumos';
+  const row=(v,s,sub)=>`<label class="chk"><input type="checkbox" name="s" value="${v}"><span>${esc(s.emoji||'')} ${esc(s.name)}<span class="tiny muted" style="display:block">${esc(sub)}</span></span></label>`;
+  const h=own2.map(x=>row('o:'+x.id,x,[(x.concursoIds||[]).map(i=>(get('concursos',i)||{}).name).filter(Boolean).join(', ')||'Suas disciplinas',sm(nS(OWN.summaries,x.id)+nS(TPL.summaries,(TPL.subjects||[]).find(t=>tplKey(t.name)===tplKey(x.name))?.id))].join(' · '))).join('')
+   +tp.map(t=>row('t:'+t.id,t,'PMDF · '+sm(nS(TPL.summaries,t.id)))).join('');
+  sheet('Adicionar disciplina existente',h?`<div class="tiny muted" style="margin-bottom:8px">A disciplina continua uma só: o que você editar nela vale também nos outros concursos em que ela estiver.</div>${h}`:'<div class="muted">Não há outras disciplinas para adicionar a este concurso.</div>',async(o,fd)=>{
+    const sel=fd.getAll('s');if(!sel.length)return false;let n=0;
+    for(const v of sel){const [k,id]=[v.slice(0,1),v.slice(2)];
+      if(k==='o'){const x=(OWN.subjects||[]).find(y=>y.id===id);if(x&&!(x.concursoIds||[]).includes(act)){await put('subjects',id,Object.assign({},strip(x),{concursoIds:[...(x.concursoIds||[]),act],updatedAt:Date.now()}));n++}}
+      else{const t=(TPL.subjects||[]).find(y=>y.id===id);if(t){await put('subjects','s_'+uid(),{name:t.name,emoji:t.emoji||'',color:t.color||'#3b82f6',concursoIds:[act],createdAt:Date.now()+n,updatedAt:Date.now()});n++}}}
+    toast(n?n+(n>1?' disciplinas adicionadas':' disciplina adicionada'):'Nada a adicionar');try{TPLC.forEach(applyCol);scheduleRender()}catch(e){}},{save:'Adicionar'})};
 ACT.linksubj=b=>{const c=get('concursos',b.dataset.id);sheet('Disciplinas do concurso',S.subjects.map(s=>`<label class="chk"><input type="checkbox" name="s" value="${s.id}" ${(s.concursoIds||[]).includes(c.id)?'checked':''}>${esc(s.emoji||'')} ${esc(s.name)}</label>`).join('')||'<div class="muted">Crie disciplinas primeiro.</div>',async(o,fd)=>{const sel=fd.getAll('s');for(const s of S.subjects){const has=(s.concursoIds||[]).includes(c.id),want=sel.includes(s.id);if(has!==want)await patch('subjects',s.id,{concursoIds:want?(s.concursoIds||[]).concat([c.id]):(s.concursoIds||[]).filter(x=>x!==c.id)})}})};
 V.stab='visao';
 /* ---- questões em blocos por assunto, com alternativas e gabarito ---- */
@@ -8140,7 +8156,7 @@ ACT.matopen=b=>{V.mt.sub=b.dataset.id;V.mt.job='';render()};
 ACT.topdone=b=>{const t=get('topics',b.dataset.id);if(!t)return;patch('topics',t.id,{estudado:!t.estudado});toast(t.estudado?'Marcado como estudado':'Desmarcado')};
 ACT.topdel=b=>{const t=get('topics',b.dataset.id);if(!t)return;confirmDel('Excluir o assunto “'+t.name+'”'+(S.topics.some(x=>x.parentId===t.id)?' e seus subassuntos':'')+'? Não pode ser desfeito.',async()=>{await cascade('topics',t.id);toast('Assunto excluído');render()})};
 ACT.matback=()=>{V.mt.sub='';V.mt.job='';render()};
-ACT.matdel=b=>{const sj=get('subjects',b.dataset.id);if(!sj)return;confirmDel('Excluir a disciplina “'+sj.name+'” e todos os seus assuntos? Não pode ser desfeito.',async()=>{await cascade('subjects',sj.id);V.mt.sub='';V.mt.job='';toast('Disciplina excluída');render()})};
+ACT.matdel=b=>{const sj=get('subjects',b.dataset.id);if(!sj)return;const act=cursoAct(),ci=sj.concursoIds||[];if(CURSOS&&!ADMIN&&act&&act!=='c_pmdf'&&!sj._tpl&&ci.includes(act)&&ci.length>1){sheet('Tirar do concurso',`<p>${esc('Tirar “'+sj.name+'” deste concurso? Ela continua nos outros e nada é apagado.')}</p>`,async()=>{await patch('subjects',sj.id,{concursoIds:ci.filter(x=>x!==act)});V.mt.sub='';V.mt.job='';toast('Disciplina removida deste concurso');render()},{save:'Tirar'});return}confirmDel('Excluir a disciplina “'+sj.name+'” e todos os seus assuntos? Não pode ser desfeito.',async()=>{await cascade('subjects',sj.id);V.mt.sub='';V.mt.job='';toast('Disciplina excluída');render()})};
 ACT.matrev=b=>{V.mt.pf=b.dataset.id;V.mt.tab='rev';V.mrev=null;render()};
 const matSel=(j,sub)=>sheet('Vincular PDF a uma matéria',`<div class="tiny muted" style="margin-bottom:8px"><b>${esc(j.title)}</b></div><label>Matéria</label><select name="subjectId"><option value="">Sem matéria</option>${S.subjects.map(x=>`<option value="${x.id}" ${x.id===(sub!==undefined?sub:j.subjectId)?'selected':''}>${esc(x.name)}</option>`).join('')}</select><div class="tiny muted">As sessões e questões já criadas continuam como estão.</div>`,async o=>{await patch('method',j.id,{subjectId:o.subjectId||'',topicId:j.subjectId===(o.subjectId||'')?j.topicId:''});toast('PDF vinculado')},{save:'Vincular'});
 ACT.matlink=b=>{const j=get('method',b.dataset.id);if(j)matSel(j)};
