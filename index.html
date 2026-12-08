@@ -4854,18 +4854,16 @@ ACT.subjmenu=()=>{const big='display:block;width:100%;text-align:left;padding:14
   <button type="button" class="btn pri" style="${big}" data-act="subjadd"><b style="font-size:16px">1. Pegar uma matéria pronta</b><span class="tiny" style="display:block;margin-top:4px;font-weight:500">Escolha numa lista, como Português ou Direito Constitucional. Os resumos e as questões dela já vêm junto.</span></button>
   <button type="button" class="btn" style="${big}" data-act="new" data-c="subjects"><b style="font-size:16px">2. Criar uma matéria nova</b><span class="tiny" style="display:block;margin-top:4px;font-weight:500">Use quando a matéria que você quer não está na lista. Você escolhe o nome e depois monta o conteúdo.</span></button>`,()=>{},{noSave:true,save:'Fechar'})};
 ACT.subjadd=()=>{const act=cursoAct();if(!act||act==='c_pmdf')return;
-  const own=(OWN.subjects||[]).filter(x=>!x._del&&!/^sj_af_/.test(x.id)&&!csVis(x)),have=new Set(S.subjects.map(x=>tplKey(x.name)));
-  const own2=own.filter(x=>!have.has(tplKey(x.name))&&!/sefaz/i.test(x.name||'')),ownK=new Set(own2.map(x=>tplKey(x.name)));
-  const tp=(TPL.subjects||[]).filter(t=>!/^sj_af_/.test(t.id)&&!/sefaz/i.test(t.name||'')&&!have.has(tplKey(t.name))&&!ownK.has(tplKey(t.name)));
+  const have=new Set(S.subjects.map(x=>tplKey(x.name)));
+  const tp=(TPL.subjects||[]).filter(t=>!/^sj_af_/.test(t.id)&&!/sefaz/i.test(t.name||'')&&!have.has(tplKey(t.name)));
   const nS=(arr,id)=>(arr||[]).filter(x=>!x._del&&x.subjectId===id).length;
   const sm=n=>n?n+' resumo'+(n>1?'s':''):'sem resumos';
   const row=(v,s,sub)=>`<label class="chk"><input type="checkbox" name="s" value="${v}"><span style="flex:1;min-width:0"><b style="font-size:15px">${esc(s.name)}</b></span></label>`;
-  const h=own2.map(x=>row('o:'+x.id,x,[(x.concursoIds||[]).map(i=>(get('concursos',i)||{}).name).filter(Boolean).join(', ')||'Suas disciplinas',sm(nS(OWN.summaries,x.id)+nS(TPL.summaries,(TPL.subjects||[]).find(t=>tplKey(t.name)===tplKey(x.name))?.id))].join(' · '))).join('')
-   +tp.map(t=>row('t:'+t.id,t,'PMDF · '+sm(nS(TPL.summaries,t.id)))).join('');
-  sheet('Pegar uma matéria pronta',h?`<div class="tiny muted" style="margin-bottom:8px">Marque as matérias que você quer trazer para este concurso e toque em Adicionar. Os resumos e as questões delas vêm junto. Se você mudar algo numa matéria aqui, a mudança aparece também nos outros concursos que usam a mesma matéria.</div>${h}`:'<div class="muted">Não há outras matérias para adicionar a este concurso. Use a opção de criar uma matéria nova.</div>',async(o,fd)=>{
+  const h=tp.map(t=>row('t:'+t.id,t,'PMDF · '+sm(nS(TPL.summaries,t.id)))).join('');
+  sheet('Pegar uma matéria pronta',h?`<div class="tiny muted" style="margin-bottom:8px">Marque as matérias que você quer trazer para este concurso e toque em Adicionar. Os resumos e as questões vêm sempre do conteúdo completo do PMDF.</div>${h}`:'<div class="muted">Não há outras matérias para adicionar a este concurso. Use a opção de criar uma matéria nova.</div>',async(o,fd)=>{
     const sel=fd.getAll('s');if(!sel.length)return false;let n=0;
     for(const v of sel){const [k,id]=[v.slice(0,1),v.slice(2)];
-      if(k==='o'){const x=(OWN.subjects||[]).find(y=>y.id===id);if(x&&!(x.concursoIds||[]).includes(act)){await put('subjects',id,Object.assign({},strip(x),{concursoIds:[...(x.concursoIds||[]),act],updatedAt:Date.now()}));n++}}
+      if(false){}
       else{const t=(TPL.subjects||[]).find(y=>y.id===id);if(t){await put('subjects','s_'+uid(),{name:t.name,tplId:t.id,emoji:t.emoji||'',color:t.color||'#3b82f6',concursoIds:[act],createdAt:Date.now()+n,updatedAt:Date.now()});n++}}}
     toast(n?n+(n>1?' disciplinas adicionadas':' disciplina adicionada'):'Nada a adicionar');try{TPLC.forEach(applyCol);scheduleRender()}catch(e){}},{save:'Adicionar'})};
 ACT.linksubj=b=>{const c=get('concursos',b.dataset.id);sheet('Disciplinas do concurso',S.subjects.map(s=>`<label class="chk"><input type="checkbox" name="s" value="${s.id}" ${(s.concursoIds||[]).includes(c.id)?'checked':''}>${esc(s.emoji||'')} ${esc(s.name)}</label>`).join('')||'<div class="muted">Crie disciplinas primeiro.</div>',async(o,fd)=>{const sel=fd.getAll('s');for(const s of S.subjects){const has=(s.concursoIds||[]).includes(c.id),want=sel.includes(s.id);if(has!==want)await patch('subjects',s.id,{concursoIds:want?(s.concursoIds||[]).concat([c.id]):(s.concursoIds||[]).filter(x=>x!==c.id)})}})};
