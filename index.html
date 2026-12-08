@@ -4851,8 +4851,8 @@ ACT.cursosw=()=>cursoChooser(false);
 /* adicionar disciplina que já existe (de outro concurso ou do conteúdo PMDF) ao concurso ativo: vínculo, sem copiar */
 ACT.subjadd=()=>{const act=cursoAct();if(!act||act==='c_pmdf')return;
   const own=(OWN.subjects||[]).filter(x=>!x._del&&!/^sj_af_/.test(x.id)&&!csVis(x)),have=new Set(S.subjects.map(x=>tplKey(x.name)));
-  const own2=own.filter(x=>!have.has(tplKey(x.name))),ownK=new Set(own2.map(x=>tplKey(x.name)));
-  const tp=(TPL.subjects||[]).filter(t=>!have.has(tplKey(t.name))&&!ownK.has(tplKey(t.name)));
+  const own2=own.filter(x=>!have.has(tplKey(x.name))&&!/sefaz/i.test(x.name||'')),ownK=new Set(own2.map(x=>tplKey(x.name)));
+  const tp=(TPL.subjects||[]).filter(t=>!/^sj_af_/.test(t.id)&&!/sefaz/i.test(t.name||'')&&!have.has(tplKey(t.name))&&!ownK.has(tplKey(t.name)));
   const nS=(arr,id)=>(arr||[]).filter(x=>!x._del&&x.subjectId===id).length;
   const sm=n=>n?n+' resumo'+(n>1?'s':''):'sem resumos';
   const row=(v,s,sub)=>`<label class="chk"><input type="checkbox" name="s" value="${v}"><span>${esc(s.emoji||'')} ${esc(s.name)}<span class="tiny muted" style="display:block">${esc(sub)}</span></span></label>`;
