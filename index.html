@@ -5746,6 +5746,14 @@ async function rvCreate(sj,sd,au,base,tn){
   toast('5 revisões agendadas, a primeira em '+fmtD(addDays(base||today(),RV_GAPS[0])))}
 ACT.rvOk=async b=>{const r=get('metas',b.dataset.id);if(!r)return;await patch('metas',r.id,{done:true,doneAt:Date.now(),doneDate:today()});
   await addMinutes(r.sj,RV_MIN,today(),{sj:r.sj||'geral',tk:'Revisão',au:'Revisão '+r.n+' · '+r.title,sd:r.sd||'',sk:'',cm:'',min:RV_MIN,at:Date.now()});render()};
+ACT.rvUndo=async b=>{const r=get('metas',b.dataset.id);if(!r||!r.done)return;
+  const d=r.doneDate||today(),s=get('sessions',d);
+  if(s){const by=Object.assign({},s.by||{});by[r.sj||'geral']=Math.max(0,(by[r.sj||'geral']||0)-RV_MIN);
+    const log=(s.log||[]).slice(),idx=log.findIndex(l=>l.tk==='Revisão'&&l.au==='Revisão '+r.n+' · '+r.title);if(idx>=0)log.splice(idx,1);
+    await put('sessions',d,Object.assign({},s,{by,minutes:Math.max(0,(s.minutes||0)-RV_MIN),log}))}
+  await patch('metas',r.id,{done:'',doneAt:0,doneDate:''});toast('Revisão desfeita, voltou para pendente');render()};
+ACT.rvCancel=b=>{const sj=b.dataset.sj,ti=b.dataset.ti,ids=rvPend().filter(x=>(x.sj||'')===sj&&x.title===ti).map(x=>x.id);if(!ids.length)return;
+  confirmDel('Cancelar as '+ids.length+' revisão(ões) ainda pendente(s) de "'+ti+'"? Esta aula sai da aba de Revisões. Esta ação não pode ser desfeita.',async()=>{for(const id of ids)await del('metas',id);toast('Revisões desta aula canceladas')})};
 function cicloRev(){
   const pend=rvPend();if(!pend.length)return '';const t=today(),due=pend.filter(x=>x.due<=t),next=pend.filter(x=>x.due>t).slice(0,8);
   const nm=id=>{const x=get('subjects',id);return x?x.name:''};
@@ -5765,12 +5773,13 @@ VIEWS.rev=()=>{
   const fut=fl(all.filter(x=>!x.done&&x.due>t).sort((a,b)=>a.due.localeCompare(b.due)||a.n-b.n),'f');
   const fei=fl(all.filter(x=>x.done).sort((a,b)=>(b.doneAt||0)-(a.doneAt||0)),'d');
   const line=(x,right)=>`<div style="display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid #8883"><div class="grow" style="min-width:0"><div style="font-weight:600">${dot(x.sj)}${esc(nmS(x.sj))}</div><div class="tiny muted" style="margin-top:2px">${esc(clip(x.title,60))} · revisão ${x.n}/5</div></div>${right}</div>`;
-  const dayTag=x=>`<div style="text-align:right"><div style="font-weight:700">${fmtDY(x.due)}</div>${x.due<t?'<span class="tiny" style="background:#c0392b33;color:#ff8a80;padding:1px 8px;border-radius:10px">atrasada</span>':'<span class="tiny muted">hoje</span>'}</div><button class="btn pri sm" data-act="rvOk" data-id="${x.id}">Feita</button>`;
+  const cancelBtn=x=>`<button class="btn sm" data-act="rvCancel" data-sj="${esc(x.sj||'')}" data-ti="${esc(x.title)}" title="Cancela as 5 revisões agendadas desta aula">Cancelar</button>`;
+  const dayTag=x=>`<div style="text-align:right"><div style="font-weight:700">${fmtDY(x.due)}</div>${x.due<t?'<span class="tiny" style="background:#c0392b33;color:#ff8a80;padding:1px 8px;border-radius:10px">atrasada</span>':'<span class="tiny muted">hoje</span>'}</div><div style="display:flex;gap:6px;margin-top:4px"><button class="btn pri sm" data-act="rvOk" data-id="${x.id}">Feita</button>${cancelBtn(x)}</div>`;
   const none=m=>`<div class="tiny muted" style="padding:6px 0">${m}</div>`;
-  return head('Revisões','')+`<div class="muted" style="margin:-2px 0 14px;font-size:14px">Revisão espaçada por tempo: depois de terminar uma aula, revise em +7, +15, +30, +30 e +60 dias (${RV_MIN} min cada). Marque “Terminei este assunto” ao registrar o estudo.</div>
+  return head('Revisões','')+`<div class="muted" style="margin:-2px 0 14px;font-size:14px">Revisão espaçada por tempo: depois de terminar uma aula, revise em +7, +15, +30, +30 e +60 dias (${RV_MIN} min cada). Marque “Terminei este assunto” ao registrar o estudo. Marcou sem querer? Toque em <b>Cancelar</b> para tirar a aula da revisão.</div>
   <div class="card" style="padding:14px;margin:0 0 12px"><b>Revisões a fazer</b> <span class="tiny muted">(${todo.length})</span>${sel('a','rvfa')}${todo.length?todo.map(x=>line(x,dayTag(x))).join(''):none('Nada para revisar hoje.')}</div>
-  <div class="card" style="padding:14px;margin:0 0 12px"><b>Revisões futuras</b> <span class="tiny muted">(${fut.length})</span>${sel('f','rvff')}${fut.length?fut.map(x=>line(x,`<div style="text-align:right"><div class="tiny muted">agendada para</div><b>${fmtDY(x.due)}</b></div>`)).join(''):none('Nenhuma revisão agendada.')}</div>
-  <div class="card" style="padding:14px;margin:0 0 12px"><b>Revisões feitas</b> <span class="tiny muted">(${fei.length})</span>${sel('d','rvfd')}${fei.length?fei.slice(0,60).map(x=>line(x,`<div style="text-align:right"><div class="tiny muted">feita em</div><b>${fmtDY(x.doneDate||'')}</b></div>`)).join(''):none('Nenhuma revisão feita ainda.')}</div>`};
+  <div class="card" style="padding:14px;margin:0 0 12px"><b>Revisões futuras</b> <span class="tiny muted">(${fut.length})</span>${sel('f','rvff')}${fut.length?fut.map(x=>line(x,`<div style="display:flex;align-items:center;gap:8px"><div style="text-align:right"><div class="tiny muted">agendada para</div><b>${fmtDY(x.due)}</b></div>${cancelBtn(x)}</div>`)).join(''):none('Nenhuma revisão agendada.')}</div>
+  <div class="card" style="padding:14px;margin:0 0 12px"><b>Revisões feitas</b> <span class="tiny muted">(${fei.length})</span>${sel('d','rvfd')}${fei.length?fei.slice(0,60).map(x=>line(x,`<div style="display:flex;align-items:center;gap:8px"><div style="text-align:right"><div class="tiny muted">feita em</div><b>${fmtDY(x.doneDate||'')}</b></div><button class="btn sm" data-act="rvUndo" data-id="${x.id}">Desfazer</button></div>`)).join(''):none('Nenhuma revisão feita ainda.')}</div>`};
 document.addEventListener('change',e=>{const el=e.target;if(el&&el.dataset&&el.dataset.rvf){V.rvf[el.dataset.rvf]=el.value;render()}});
 const cicloSess=c=>c.sess||60;
 function cicloGen(c){
