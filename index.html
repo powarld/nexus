@@ -5729,8 +5729,8 @@ function cicloCron(c){
   return `<div class="card" style="padding:12px;margin:10px 0"><b>Horas livres em cada dia</b><div class="tiny muted" style="margin:6px 0 10px">Coloque quantas horas e minutos você consegue estudar em cada dia. Se o dia for corrido, deixe 0. Depois toque em <b>Gerar cronograma</b>.</div><div>${[0,1,2,3,4,5,6].map(inp).join('')}</div><div class="card" style="padding:12px;text-align:center;margin-top:10px"><div style="font-size:26px;font-weight:800">${cicloH(tot)}</div><div class="tiny muted">horas livres na semana</div></div><div class="row" style="gap:8px;margin-top:12px"><button class="btn pri sm" data-act="crGer">Gerar cronograma</button><span class="tiny muted">Toque de novo se mudar as horas.</span></div>${plan}</div>`}
 document.addEventListener('change',e=>{const el=e.target;if(!(el&&el.dataset&&el.dataset.crd!=null))return;const d=+el.dataset.crd,c=cicloDoc(),cur=crMin(c,d),h=Math.floor(cur/60),m=cur%60,v=Math.max(0,parseInt(el.value,10)||0);const nv=el.dataset.u==='h'?Math.min(23,v)*60+m:h*60+Math.min(59,v);cicloSave({dmin:Object.assign({},c.dmin||{},{[d]:nv}),cron:null})});
 ACT.crGer=async()=>{const c=cicloDoc(),pl=crBuild(c);if(!pl){toast('Escolha matérias e defina as horas por semana');return}await cicloSave({cron:Object.assign({},pl)});toast('Cronograma semanal gerado')};
-/* ---- revisão espaçada de aulas concluídas: +7, +15, +30, +30, +60 dias (45 min cada) ---- */
-const RV_GAPS=[7,15,30,30,60],RV_MIN=45;
+/* ---- revisão espaçada de aulas concluídas: +7, +15, +30, +30, +60 dias (30 min cada) ---- */
+const RV_GAPS=[7,15,30,30,60],RV_MIN=30;
 const fmtD=iso=>String(iso||'').slice(8,10)+'/'+String(iso||'').slice(5,7);
 const rvAll=()=>S.metas.filter(x=>x.kind==='rev');
 const rvPend=()=>rvAll().filter(x=>!x.done).sort((a,b)=>(a.due||'').localeCompare(b.due||'')||a.n-b.n);
