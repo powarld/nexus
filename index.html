@@ -328,7 +328,7 @@ const clip=(s,n)=>{s=String(s||'').replace(/\s+/g,' ').trim();return s.length>n?
 const COLORS=['#C6F432','#0d9488','#d97706','#be123c','#7c3aed','#0284c7','#65a30d','#db2777'];
 const STATUS=['novo','estudando','revisar','dominado'];
 const SL={novo:'Novo',estudando:'Estudando',revisar:'Revisar',dominado:'Dominado'};
-const COLS=['subjects','topics','concursos','notes','summaries','materials','cards','decks','questions','errnotes','goals','projects','tasks','events','journal','inbox','sessions','plan','metas','method','maps','mapimgs','cadimgs','lulu','reads','hls','mapreq','timer','settings'];
+const COLS=['subjects','topics','concursos','notes','summaries','materials','cards','decks','questions','errnotes','goals','projects','tasks','events','journal','inbox','sessions','plan','metas','method','maps','mapimgs','cadimgs','cadversions','lulu','reads','hls','mapreq','timer','settings'];
 const S={};COLS.forEach(c=>S[c]=[]);
 const V={view:'dash',p:{},stack:[],csub:'',cmode:'revisar',rev:{id:null,shown:false},done:new Set(),loaded:{}};
 let db=null,dl=null,assets=null,sample=null;
@@ -814,7 +814,7 @@ function sheet(title,html,onSave,o={}){
   $('#shForm').onsubmit=async e=>{e.preventDefault();const fd=new FormData(e.target);const r=await onSave(Object.fromEntries(fd),fd);if(r!==false){closeSheet();try{scheduleRender()}catch(e){}}};
   const f=$('#shForm input:not([type=hidden]):not([type=checkbox]):not([type=radio]),#shForm textarea');if(f&&!o.nofocus)setTimeout(()=>f.focus(),50);
 }
-function confirmDel(msg,fn){sheet('Confirmar exclusão',`<p>${esc(msg)}</p>`,async()=>{Promise.resolve().then(fn).catch(e=>{console.error(e);toast('Não foi possível excluir. Tente de novo.')})},{bad:true,save:'Excluir',nofocus:true})}
+function confirmDel(msg,fn){sheet('Confirmar exclusão',`<p>${esc(msg)}</p>`,async()=>{try{await fn()}catch(e){console.error(e);toast('Não foi possível excluir. Tente de novo.')}},{bad:true,save:'Excluir',nofocus:true})}
 function openForm(c,doc,defs,cb){
   const E=ENT[c],d=doc||defs||{};
   sheet((doc?'Editar ':'Novo ')+E.label.toLowerCase(),E.fields.map(f=>fieldHtml(f,d[f.k],d)).join(''),async(o,fd)=>{
@@ -6236,9 +6236,18 @@ let _cadT=null;
 
 /* ---- caderno do aluno (site): documento livre por disciplina, com questões coladas por assunto ---- */
 const CAD_TAGS=new Set(['P','DIV','BR','B','STRONG','I','EM','U','S','MARK','SPAN','H2','H3','UL','OL','LI','TABLE','THEAD','TBODY','TR','TH','TD','BLOCKQUOTE','HR','FONT','SUB','SUP','CODE','IMG','A','STRIKE','DEL']);
+const CAD_BLOCKY=new Set(['DIV','P','H2','H3','TABLE','UL','OL','LI','BLOCKQUOTE','HR','TR','TD','TH','THEAD','TBODY']);
+const CAD_INLINEY=new Set(['B','STRONG','I','EM','U','S','MARK','SPAN','FONT','SUB','SUP','CODE','A','STRIKE','DEL']);
+function cadUnwrapInvalid(root){let changed=true,guard=0;while(changed&&guard++<40){changed=false;
+  [...root.querySelectorAll('*')].forEach(n=>{if(!CAD_INLINEY.has(n.tagName))return;const hasBlockKid=[...n.children].some(c=>CAD_BLOCKY.has(c.tagName));if(!hasBlockKid)return;
+    const frag=document.createDocumentFragment();[...n.childNodes].forEach(k=>{
+      if(k.nodeType===1&&CAD_BLOCKY.has(k.tagName)){const wrap=n.cloneNode(false);while(k.firstChild)wrap.appendChild(k.firstChild);k.appendChild(wrap);frag.appendChild(k)}
+      else{const wrap=n.cloneNode(false);wrap.appendChild(k);frag.appendChild(wrap)}});
+    n.replaceWith(frag);changed=true})}}
 function cadClean(h){const t=document.createElement('template');t.innerHTML=String(h||'');
   t.content.querySelectorAll('script,style,iframe,object,embed,link,meta,svg,video,audio,form,input,button,textarea,select').forEach(n=>n.remove());
   t.content.querySelectorAll('img').forEach(i=>{if(!/^ci_[\w-]+$/.test(i.getAttribute('data-i')||''))i.remove()});
+  cadUnwrapInvalid(t.content);
   [...t.content.querySelectorAll('*')].forEach(n=>{if(!CAD_TAGS.has(n.tagName)){n.replaceWith(...n.childNodes);return}
     [...n.attributes].forEach(a=>{const k=a.name;
       if(k==='class'){if(n.tagName==='DIV'&&/(^|\s)qb(\s|$)/.test(a.value))n.setAttribute('class','qb');else if(n.tagName==='DIV'&&/(^|\s)cbk(\s|$)/.test(a.value))n.setAttribute('class','cbk');else n.removeAttribute('class');return}
@@ -6267,15 +6276,24 @@ function cadBlock(q,extra,lean){
   if(e){h+=Sx('Por que está correta',e.correta,'ok')+Sx('Em palavras simples',e.leigo,'fac')+Sx('Macete',e.macete,'mac')+Sx('Exemplo',e.exemplo,'ex');
     const T=e.tabela;if(T&&Array.isArray(T.colunas)&&T.colunas.length&&Array.isArray(T.linhas)&&T.linhas.length)h+='<p>'+cadLb(T.titulo||'Quadro comparativo','tab')+'</p><table><thead><tr>'+T.colunas.map(c=>'<th>'+esc(c)+'</th>').join('')+'</tr></thead><tbody>'+T.linhas.map(r=>'<tr>'+T.colunas.map((_,i)=>'<td>'+esc(String((r||[])[i]==null?'':r[i]))+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}
   return h+(extra||'')+'</div><p><br></p>'}
-function cadInsert(sid,q,extra,lean){const t=document.createElement('template');t.innerHTML=cadHtml(sid);const root=t.content,tn=(get('topics',q.topicId)||{}).name||q.assunto||'Sem assunto',key=x=>norm(String(x||'').replace(/\s+/g,' ').trim());
-  const h=[...root.children].find(x=>x.tagName==='H2'&&key(x.textContent)===key(tn)),b=document.createElement('template');b.innerHTML=cadBlock(q,extra,lean);
-  if(!h){const n=document.createElement('h2');n.textContent=tn;root.appendChild(n);root.appendChild(b.content)}
-  else{let last=h,n=h.nextElementSibling;while(n&&n.tagName!=='H2'){last=n;n=n.nextElementSibling}last.after(b.content)}
+function cadOutline(sid){const t=document.createElement('template');t.innerHTML=cadHtml(sid);const out=[];let cur=null;
+  [...t.content.children].forEach(c=>{if(c.tagName==='H2'){cur={t:c.textContent.trim(),h3:[]};out.push(cur)}else if(c.tagName==='H3'&&cur){cur.h3.push(c.textContent.trim())}});
+  return out}
+function cadSecEnd(h2){let last=h2,n=h2.nextElementSibling;while(n&&n.tagName!=='H2'){last=n;n=n.nextElementSibling}return last}
+function cadSubEnd(h3){let last=h3,n=h3.nextElementSibling;while(n&&n.tagName!=='H2'&&n.tagName!=='H3'){last=n;n=n.nextElementSibling}return last}
+function cadInsert(sid,q,extra,lean,h2t,h3t){const t=document.createElement('template');t.innerHTML=cadHtml(sid);const root=t.content,tn=(get('topics',q.topicId)||{}).name||q.assunto||'Sem assunto',key=x=>norm(String(x||'').replace(/\s+/g,' ').trim()),wantH2=h2t!=null?h2t:tn;
+  const b=document.createElement('template');b.innerHTML=cadBlock(q,extra,lean);
+  let h=[...root.children].find(x=>x.tagName==='H2'&&key(x.textContent)===key(wantH2));
+  if(!h){h=document.createElement('h2');h.textContent=wantH2;root.appendChild(h)}
+  if(h3t){let h3=null,n=h.nextElementSibling;while(n&&n.tagName!=='H2'){if(n.tagName==='H3'&&key(n.textContent)===key(h3t)){h3=n;break}n=n.nextElementSibling}
+    if(!h3){h3=document.createElement('h3');h3.textContent=h3t;cadSecEnd(h).after(h3)}
+    cadSubEnd(h3).after(b.content)}
+  else cadSecEnd(h).after(b.content);
   return t.innerHTML}
-function cadPut(sid,q,extra,lean){const t=document.createElement('template');t.innerHTML=cadHtml(sid);const el=t.content.querySelector('.qb[data-q="'+q.id+'"]');
+function cadPut(sid,q,extra,lean,h2t,h3t){const t=document.createElement('template');t.innerHTML=cadHtml(sid);const el=t.content.querySelector('.qb[data-q="'+q.id+'"]');
   if(el){const x=document.createElement('template');x.innerHTML=extra||'';el.appendChild(x.content);return t.innerHTML}
-  return cadInsert(sid,q,extra,lean)}
-async function cadCommit(sid,q,extra,lean){const sj=get('subjects',sid),d=get('errnotes',cadId(sid)),body={kind:'caderno',subjectId:sid,title:'Caderno de erros · '+sj.name,html:cadClean(cadPut(sid,q,extra,lean)),text:'',createdAt:d?d.createdAt||Date.now():Date.now(),updatedAt:Date.now()};
+  return cadInsert(sid,q,extra,lean,h2t,h3t)}
+async function cadCommit(sid,q,extra,lean,h2t,h3t){const sj=get('subjects',sid),d=get('errnotes',cadId(sid)),body={kind:'caderno',subjectId:sid,title:'Caderno de erros · '+sj.name,html:cadClean(cadPut(sid,q,extra,lean,h2t,h3t)),text:'',createdAt:d?d.createdAt||Date.now():Date.now(),updatedAt:Date.now()};
   if(d)Object.assign(d,body);else{(S.errnotes=S.errnotes||[]).push(Object.assign({id:cadId(sid)},body))}
   await put('errnotes',cadId(sid),body)}
 const cadNote=(txt,ti)=>{let out='<p>'+cadLb(ti||'Anotação','duv')+'</p>';const L=String(txt||'').split('\n');let cur=null,buf=[];const flush=()=>{const body=buf.join('\n').trim();if(cur!==null)out+='<p>'+cadLb(cur,cadKey(cur))+'</p>';if(body)out+=md(mdFix(body));buf=[];cur=null};
@@ -6284,8 +6302,25 @@ const cadPvBox=h=>`<div class="md cadw" id="cadpv" style="padding:10px 12px;bord
 ACT.cadadd=b=>{const q=get('questions',b.dataset.id);if(!q)return;const sid=q.subjectId,sj=get('subjects',sid);if(!sj){toast('Questão sem disciplina');return}
   if(cadHas(sid,q.id)){ACT.cadopen(b);return}
   const tn=(get('topics',q.topicId)||{}).name||q.assunto||'Sem assunto';
-  sheet('Prévia do que será adicionado',`<div class="tiny muted" style="margin-bottom:8px">Vai para o caderno de <b>${esc(sj.name)}</b>, no assunto <b>${esc(tn)}</b>. Depois você edita tudo lá.</div>${cadPvBox(cadClean(cadBlock(q)))}`,async()=>{
-    await cadCommit(sid,q);toast('Adicionada ao caderno');document.querySelectorAll('[data-act="cadadd"][data-id="'+q.id+'"]').forEach(x=>{x.textContent='No caderno ✓'})},{save:'Adicionar ao caderno',wide:true,nofocus:true})};
+  const out=cadOutline(sid),h2L=out.map(o=>o.t);if(!h2L.includes(tn))h2L.unshift(tn);
+  const optH2=h2L.map(x=>`<option value="${esc(x)}" ${x===tn?'selected':''}>${esc(x)}</option>`).join('')+'<option value="__new__">+ Novo título…</option>';
+  const h3Opts=h2t=>{const o=out.find(o=>o.t===h2t),L=o?o.h3:[];return '<option value="">(sem subtítulo)</option>'+L.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('')+'<option value="__new__">+ Novo subtítulo…</option>'};
+  sheet('Prévia do que será adicionado',`<div class="tiny muted" style="margin-bottom:8px">Escolha onde esta questão entra no caderno de <b>${esc(sj.name)}</b>. Sugerido pelo assunto: <b>${esc(tn)}</b>.</div>
+  <label>Título da aula</label><select name="h2" id="cadh2sel" data-outline='${esc(JSON.stringify(out))}'>${optH2}</select>
+  <div id="cadh2new" hidden style="margin-top:6px"><input name="h2new" placeholder="Novo título"></div>
+  <label>Subtítulo (opcional)</label><select name="h3" id="cadh3sel">${h3Opts(tn)}</select>
+  <div id="cadh3new" hidden style="margin-top:6px"><input name="h3new" placeholder="Novo subtítulo"></div>
+  ${cadPvBox(cadClean(cadBlock(q)))}`,async o=>{
+    const h2v=o.h2==='__new__'?(String(o.h2new||'').trim()||tn):o.h2,h3v=o.h3==='__new__'?String(o.h3new||'').trim():(o.h3||'');
+    await cadCommit(sid,q,'',false,h2v,h3v||null);toast('Adicionada ao caderno');document.querySelectorAll('[data-act="cadadd"][data-id="'+q.id+'"]').forEach(x=>{x.textContent='No caderno ✓'})},{save:'Adicionar ao caderno',wide:true,nofocus:true})};
+document.addEventListener('change',e=>{const s=e.target;
+  if(s&&s.id==='cadh2sel'){const nw=document.getElementById('cadh2new');if(nw)nw.hidden=s.value!=='__new__';
+    const h3sel=document.getElementById('cadh3sel');if(h3sel){let out=[];try{out=JSON.parse(s.dataset.outline||'[]')}catch(err){}
+      const o=out.find(x=>x.t===s.value),L=o?o.h3:[];
+      h3sel.innerHTML='<option value="">(sem subtítulo)</option>'+L.map(x=>'<option value="'+esc(x)+'">'+esc(x)+'</option>').join('')+'<option value="__new__">+ Novo subtítulo…</option>';
+      const h3new=document.getElementById('cadh3new');if(h3new)h3new.hidden=true}}
+  if(s&&s.id==='cadh3sel'){const nw=document.getElementById('cadh3new');if(nw)nw.hidden=s.value!=='__new__'}
+});
 ACT.cadgo=b=>{const h=document.querySelectorAll('.cadw h2')[+b.dataset.i];if(h)h.scrollIntoView({behavior:'smooth',block:'start'})};
 
 function cadFill(h){const t=document.createElement('template');t.innerHTML=h;t.content.querySelectorAll('img[data-i]').forEach(i=>{const d=get('cadimgs',i.getAttribute('data-i'));if(d&&d.data)i.src=d.data;else i.alt='imagem carregando…'});return t.innerHTML}
@@ -6303,7 +6338,11 @@ async function cadAddImgs(files){const ed=document.querySelector('.wys[data-cad]
   if(n){toast(n>1?n+' imagens adicionadas':'Imagem adicionada: toque nela para ajustar o tamanho');cadSave()}}
 document.addEventListener('change',e=>{if(e.target&&e.target.id==='cadimgin'){const fs=[...e.target.files];e.target.value='';cadAddImgs(fs)}});
 document.addEventListener('paste',e=>{const t=e.target;if(!(t&&t.closest&&t.closest('.wys[data-cad]')))return;const cd=e.clipboardData;let fs=[...((cd&&cd.files)||[])].filter(f=>/^image\//.test(f.type));if(!fs.length)fs=[...((cd&&cd.items)||[])].filter(i=>i.kind==='file'&&/^image\//.test(i.type)).map(i=>i.getAsFile()).filter(Boolean);if(!fs.length)return;e.preventDefault();cadAddImgs(fs)});
-document.addEventListener('change',e=>{const t=e.target;if(!(t&&t.id==='cadfmt'))return;const ed=document.querySelector('.wys[data-cad]');if(!ed)return;ed.focus();const r=V.cadrng,sl=window.getSelection();if(r&&ed.contains(r.commonAncestorContainer)){sl.removeAllRanges();sl.addRange(r)}document.execCommand('formatBlock',false,t.value);clearTimeout(_cadT);_cadT=setTimeout(cadSave,500)});
+document.addEventListener('change',e=>{const t=e.target;if(!(t&&t.id==='cadfmt'))return;const ed=document.querySelector('.wys[data-cad]');if(!ed)return;ed.focus();const r=V.cadrng,sl=window.getSelection();if(r&&ed.contains(r.commonAncestorContainer)){sl.removeAllRanges();sl.addRange(r)}
+  if(t.value==='h2'||t.value==='h3'){const tag=t.value,ph=tag==='h2'?'Título':'Subtítulo';document.execCommand('insertHTML',false,'<'+tag+'>'+ph+'</'+tag+'>');
+    const sl2=window.getSelection();if(sl2&&sl2.rangeCount){const rg=sl2.getRangeAt(0);let node=rg.startContainer;node=node.nodeType===1?node:node.parentElement;const hh=node&&node.closest&&node.closest(tag);if(hh){const r2=document.createRange();r2.selectNodeContents(hh);sl2.removeAllRanges();sl2.addRange(r2)}}}
+  else document.execCommand('formatBlock',false,t.value);
+  clearTimeout(_cadT);_cadT=setTimeout(cadSave,500)});
 document.addEventListener('selectionchange',()=>{const sl=window.getSelection();if(!sl||!sl.rangeCount)return;const r=sl.getRangeAt(0),a=r.commonAncestorContainer,el=a.nodeType===1?a:a.parentElement,ed=el&&el.closest&&el.closest('.wys[data-cad]');if(ed){V.cadrng=r.cloneRange();V.cadqb=(el.closest&&(el.closest('.qb')||el.closest('h2,h3')))||null;if(V.cadqb)cadQHandle();cadPosQ();const f=document.getElementById('cadfmt');if(f)f.value=el.closest('h2')?'h2':el.closest('h3')?'h3':'p'}});
 function cadPosH(){const h=document.getElementById('cadrz'),im=V.cadimg;if(!h)return;if(!im||!im.isConnected){h.style.display='none';return}const r=im.getBoundingClientRect();h.style.display='block';h.style.left=(r.right+window.scrollX-26)+'px';h.style.top=(r.bottom+window.scrollY-26)+'px'}
 function cadHandle(){let h=document.getElementById('cadrz');if(h)return h;h=document.createElement('div');h.id='cadrz';h.title='Arraste para redimensionar';h.setAttribute('aria-label','Redimensionar imagem');h.textContent='↘';
@@ -6323,19 +6362,26 @@ document.addEventListener('click',e=>{if(e.target&&e.target.id==='cadrz')return;
 function cadFoldKeys(sid){try{return (JSON.parse(localStorage.getItem('nx-cadfold')||'{}')||{})[sid]||[]}catch(e){return[]}}
 const cadHK=h=>h.classList.contains('qb')?'q|'+(h.dataset.q||''):(h.tagName==='H2'?'2|':'3|')+norm(String(h.textContent||'').replace(/\s+/g,' ').trim());
 function cadFoldSave(ed){try{const all=JSON.parse(localStorage.getItem('nx-cadfold')||'{}')||{};all[ed.dataset.cad]=[...ed.querySelectorAll('h2.cadfold,h3.cadfold,.qb.cadfold')].map(cadHK);localStorage.setItem('nx-cadfold',JSON.stringify(all))}catch(e){}}
+function cadFoldScroll(fn){const ed=document.querySelector('.wys[data-cad]');let anchor=null,top0=0;
+  if(ed){const y=Math.max(90,Math.min(window.innerHeight-20,ed.getBoundingClientRect().top+60));let el=document.elementFromPoint(Math.round(window.innerWidth/2),y);
+    while(el&&el!==ed&&el.parentElement!==ed)el=el.parentElement;
+    if(el&&el!==ed&&el.getClientRects().length){anchor=el;top0=el.getBoundingClientRect().top}}
+  fn();
+  if(anchor&&anchor.isConnected&&anchor.getClientRects().length){const d=anchor.getBoundingClientRect().top-top0;if(d)window.scrollBy(0,d)}}
 function cadFold(h,on,quiet){const ed=h.closest('.wys[data-cad]');if(!ed)return;const lv=h.tagName==='H2'?2:3;on=on===undefined?!h.classList.contains('cadfold'):on;h.classList.toggle('cadfold',on);
   let n=h.nextElementSibling;while(n){if(n.tagName==='H2'||(lv===3&&n.tagName==='H3'))break;n.classList.toggle('cadhid',on);n=n.nextElementSibling}
   if(!on&&lv===2){let m=h.nextElementSibling;while(m&&m.tagName!=='H2'){if(m.tagName==='H3'&&m.classList.contains('cadfold'))cadFold(m,true,true);m=m.nextElementSibling}}
   if(!quiet)cadFoldSave(ed)}
 function cadFoldApply(){const ed=document.querySelector('.wys[data-cad]');if(!ed)return;const ks=new Set(cadFoldKeys(ed.dataset.cad));if(!ks.size)return;ed.querySelectorAll('h2').forEach(h=>{if(ks.has(cadHK(h)))cadFold(h,true,true)});ed.querySelectorAll('h3').forEach(h=>{if(ks.has(cadHK(h))&&!h.classList.contains('cadhid'))cadFold(h,true,true)});ed.querySelectorAll('.qb').forEach(q=>{if(ks.has(cadHK(q)))q.classList.add('cadfold')})}
-ACT.cadfoldall=b=>{const ed=document.querySelector('.wys[data-cad]');if(!ed)return;
+ACT.cadfoldall=b=>{const ed=document.querySelector('.wys[data-cad]');if(!ed)return;cadFoldScroll(()=>{
   if(b.dataset.v==='1'){ed.querySelectorAll('h2').forEach(h=>cadFold(h,true,true))}else{ed.querySelectorAll('.cadhid').forEach(x=>x.classList.remove('cadhid'));ed.querySelectorAll('.cadfold').forEach(x=>x.classList.remove('cadfold'))}
-  cadFoldSave(ed)};
-document.addEventListener('click',e=>{const h=e.target&&e.target.closest&&e.target.closest('.wys[data-cad] h2,.wys[data-cad] h3');if(!h)return;const r=h.getBoundingClientRect();if(e.clientX-r.left>48)return;e.preventDefault();cadFold(h)});
+  cadFoldSave(ed)})};
+document.addEventListener('mousedown',e=>{const h=e.target&&e.target.closest&&e.target.closest('.wys[data-cad] h2,.wys[data-cad] h3');if(h){const r=h.getBoundingClientRect();if(e.clientX-r.left<=48)e.preventDefault()}const pp=e.target&&e.target.closest&&e.target.closest('.wys[data-cad] .qb>p:first-child');if(pp){const r=pp.getBoundingClientRect();if(e.clientX-r.left<=48)e.preventDefault()}});
+document.addEventListener('click',e=>{const h=e.target&&e.target.closest&&e.target.closest('.wys[data-cad] h2,.wys[data-cad] h3');if(!h)return;const r=h.getBoundingClientRect();if(e.clientX-r.left>48)return;e.preventDefault();cadFoldScroll(()=>cadFold(h))});
 
 function cadFoldQ(q,on,quiet){const ed=q.closest('.wys[data-cad]');if(!ed)return;q.classList.toggle('cadfold',on===undefined?!q.classList.contains('cadfold'):on);if(!quiet)cadFoldSave(ed);cadPosQ()}
-ACT.cadqall=b=>{const ed=document.querySelector('.wys[data-cad]');if(!ed)return;ed.querySelectorAll('.qb').forEach(q=>q.classList.toggle('cadfold',b.dataset.v==='1'));cadFoldSave(ed);cadPosQ()};
-document.addEventListener('click',e=>{const pp=e.target&&e.target.closest&&e.target.closest('.wys[data-cad] .qb>p:first-child');if(!pp)return;const r=pp.getBoundingClientRect();if(e.clientX-r.left>48)return;e.preventDefault();cadFoldQ(pp.parentElement)});
+ACT.cadqall=b=>{const ed=document.querySelector('.wys[data-cad]');if(!ed)return;cadFoldScroll(()=>{ed.querySelectorAll('.qb').forEach(q=>q.classList.toggle('cadfold',b.dataset.v==='1'));cadFoldSave(ed);cadPosQ()})};
+document.addEventListener('click',e=>{const pp=e.target&&e.target.closest&&e.target.closest('.wys[data-cad] .qb>p:first-child');if(!pp)return;const r=pp.getBoundingClientRect();if(e.clientX-r.left>48)return;e.preventDefault();cadFoldScroll(()=>cadFoldQ(pp.parentElement))});
 function cadPosQ(){const h=document.getElementById('cadqh'),q=V.cadqb;if(!h)return;if(!q||!q.isConnected||!q.getClientRects().length){h.style.display='none';return}const r=q.getBoundingClientRect(),hd=/^H[23]$/.test(q.tagName);h.title=hd?'Arraste para mover a seção':'Arraste para mover a questão';h.style.display='block';h.style.left=(r.right+window.scrollX-42)+'px';h.style.top=(r.top+window.scrollY+(hd?Math.max(0,(r.height-34)/2):6))+'px'}
 function cadUnit(q){const L=[q];if(q.tagName==='H2'||q.tagName==='H3'){const lv=q.tagName==='H2'?2:3;let n=q.nextElementSibling;while(n&&n.tagName!=='H2'&&!(lv===3&&n.tagName==='H3')){L.push(n);n=n.nextElementSibling}}
   else{const n1=q.nextElementSibling;if(n1&&n1.tagName==='P'&&!n1.textContent.trim()&&n1.children.length<=1)L.push(n1)}return L}
@@ -6403,7 +6449,7 @@ function cadBar(){
     +g(ib('link','link','Inserir link'),ib('unlink','unlink','Remover link'))
     +g(menu('tabela',svg(IC.table),'Tabela'),menu('imagem',svg(IC.image),'Imagem'))
     +g(ib('undo','undo','Desfazer'),ib('redo','redo','Refazer'))
-    +g(tb('delblock',svg(IC.trash)+'<span style="font-size:12px;margin-left:4px">Questão</span>','Apagar a questão inteira','','width:auto;padding:0 8px'));
+    +g(tb('delhead',svg(IC.trash)+'<span style="font-size:12px;margin-left:4px">Só o título</span>','Apagar só o título (mantém o conteúdo abaixo)','','width:auto;padding:0 8px'),tb('delblock',svg(IC.trash)+'<span style="font-size:12px;margin-left:4px">Questão</span>','Apagar a questão inteira','','width:auto;padding:0 8px'));
   const P={cores:`<span class="tiny muted">Texto</span>${fc.map(([c,t])=>sw('fore',c,t)).join('')}<span class="tiny muted">Marca-texto</span>${bc.map(([c,t])=>sw('back',c,t)).join('')}<span style="flex-basis:100%;height:0"></span>${cb2('unfore','Tirar cor do texto')}${cb2('unback','Tirar marca-texto')}`,
     bloco:`<span class="tiny muted">Bloco colorido (toque no texto, ou selecione várias linhas)</span>${bsw}${cb2('blkx','Tirar bloco')}`,
     tabela:`${cb2('table','Inserir tabela','pri')}${cb2('addrow','+ Linha')}${cb2('addcol','+ Coluna')}${cb2('delrow','− Linha')}${cb2('delcol','− Coluna')}${cb2('deltable','Apagar tabela')}`,
@@ -6418,7 +6464,7 @@ function CADX(c,ed){
     let rg=sl.getRangeAt(0);const ex=el0(rg.startContainer).closest('.cbk');
     if(c==='blkx'){if(ex&&ed.contains(ex)){const pr=ex.parentNode;while(ex.firstChild)pr.insertBefore(ex.firstChild,ex);ex.remove()}else toast('Toque dentro de um bloco colorido');return true}
     const col=CADBLK[+c.slice(4)];if(!col)return true;
-    if(ex&&ed.contains(ex)){ex.removeAttribute('style');ex.dataset.c=col[0];return true}
+    if(ex&&ed.contains(ex)&&sl.isCollapsed){ex.removeAttribute('style');ex.dataset.c=col[0];return true}
     let a=top(rg.startContainer);if(!a){document.execCommand('formatBlock',false,'p');rg=sl.getRangeAt(0);a=top(rg.startContainer)}
     if(!a||/^H[23]$/.test(a.tagName)){toast('Toque num parágrafo (não no título) para criar o bloco');return true}
     let z=top(rg.endContainer)||a;if(z.parentElement!==a.parentElement)z=a;
@@ -6450,7 +6496,14 @@ function CADX(c,ed){
   if(ed.dataset.cad&&c==='collapse'){const bar=ed.closest('.wysw').querySelector('.cadbar'),m=bar.dataset.min==='1'?'':'1';bar.dataset.min=m;V.cadmin=!!m;const bt=bar.querySelector('.cadmin');if(bt)bt.textContent=m?'Mostrar ferramentas ▾':'Minimizar ▴';return true}
   if(ed.dataset.cad&&c==='quote'){const sl=window.getSelection(),n=sl&&sl.anchorNode,el=n&&(n.nodeType===1?n:n.parentElement);document.execCommand('formatBlock',false,el&&el.closest&&el.closest('blockquote')?'p':'blockquote');return true}
   if(ed.dataset.cad&&c==='link'){const sl=window.getSelection();if(!sl||sl.isCollapsed||!ed.contains(sl.anchorNode)){toast('Selecione o texto do link');return true}const u=window.prompt('Endereço do link (https://…)','https://');if(u&&/^(https?:\/\/|mailto:)/i.test(u.trim()))document.execCommand('createLink',false,u.trim());else if(u)toast('Use um endereço começando com https://');return true}
-  if(ed.dataset.cad&&c==='delblock'){const sl=window.getSelection(),n=sl&&sl.anchorNode,el=n&&(n.nodeType===1?n:n.parentElement),bk=el&&el.closest&&el.closest('.qb');if(!bk||!ed.contains(bk)){toast('Toque dentro de uma questão para apagar');return true}bk.remove();return true}
+  if(ed.dataset.cad&&c==='delhead'){const sl=window.getSelection(),n=sl&&sl.anchorNode,el=n&&(n.nodeType===1?n:n.parentElement),h=el&&el.closest&&el.closest('h2,h3');if(!h||!ed.contains(h)){toast('Toque no título (ou logo depois dele) para apagar só ele');return true}
+    const subs=[];if(h.tagName==='H2'){let x=h.nextElementSibling;while(x&&x.tagName!=='H2'){if(x.tagName==='H3')subs.push(x);x=x.nextElementSibling}}
+    const msg=subs.length?'Apagar o título "'+clip(String(h.textContent||'').trim(),60)+'"? Os subtítulos a seguir também serão apagados junto (o conteúdo de cada um continua no caderno, só sem o subtítulo): '+subs.map(x=>'"'+clip(String(x.textContent||'').trim(),60)+'"').join(', ')+'.':'Apagar o título "'+clip(String(h.textContent||'').trim(),60)+'"? O conteúdo abaixo dele continua no caderno.';
+    confirmDel(msg,async()=>{subs.forEach(x=>x.remove());h.remove();clearTimeout(_cadT);await cadSave()});
+    return true}
+  if(ed.dataset.cad&&c==='delblock'){const sl=window.getSelection(),n=sl&&sl.anchorNode,el=n&&(n.nodeType===1?n:n.parentElement),bk=el&&el.closest&&el.closest('.qb');if(!bk||!ed.contains(bk)){toast('Toque dentro de uma questão para apagar');return true}
+    confirmDel('Apagar esta questão inteira do caderno?',async()=>{bk.remove();clearTimeout(_cadT);await cadSave()});
+    return true}
   if(c==='mark'&&(ed.dataset.cad||ed.dataset.wsm)){const sl=window.getSelection();if(!sl||!sl.rangeCount||sl.isCollapsed||!ed.contains(sl.anchorNode)){toast('Selecione o texto para destacar');return true}
     const rg=sl.getRangeAt(0),an=rg.commonAncestorContainer,ae=an.nodeType===1?an:an.parentElement,mk=ae&&ae.closest&&ae.closest('mark');
     if(mk&&ed.contains(mk)){const p=mk.parentNode;while(mk.firstChild)p.insertBefore(mk.firstChild,mk);mk.remove();p.normalize();return true}
@@ -6477,9 +6530,34 @@ function CADX(c,ed){
     if(row.parentElement.tagName==='THEAD'){(tb.tBodies[0]||tb.appendChild(document.createElement('tbody'))).prepend(nr)}else row.after(nr);return true}
   if(c==='addcol'){const i=cell?cell.cellIndex:tb.rows[0].cells.length-1;[...tb.rows].forEach(r=>{const hd=r.parentElement.tagName==='THEAD',d=document.createElement(hd?'th':'td');d.innerHTML=hd?'Coluna':'<br>';r.cells[Math.min(i,r.cells.length-1)].after(d)});return true}
   return true}
+document.addEventListener('keydown',e=>{if(e.key!=='Enter'||e.shiftKey)return;const t=e.target;if(!(t&&t.classList&&t.classList.contains('wys')&&t.dataset.cad))return;const sel=window.getSelection();if(!sel||!sel.isCollapsed)return;let node=sel.anchorNode;let blk=null,box=null;while(node&&node!==t){const pr=node.parentNode;if(pr&&pr.nodeType===1&&pr.classList&&(pr.classList.contains('qb')||pr.classList.contains('cbk'))){blk=node;box=pr;break}node=pr}if(!blk||!box)return;
+  const isEmpty=n=>String(n.textContent||'').trim()===''&&!(n.nodeType===1&&n.querySelector&&n.querySelector('img,table'));
+  if(!isEmpty(blk))return;let s=blk.nextSibling;while(s){if(!isEmpty(s))return;s=s.nextSibling}
+  e.preventDefault();let x=blk;while(x){const nx=x.nextSibling;x.parentNode.removeChild(x);x=nx}
+  const p=document.createElement('p');p.innerHTML='<br>';box.after(p);const r=document.createRange();r.selectNodeContents(p);r.collapse(true);sel.removeAllRanges();sel.addRange(r);clearTimeout(_cadT);_cadT=setTimeout(cadSave,500)});
 document.addEventListener('keydown',e=>{if(e.key!=='Tab')return;const t=e.target;if(!(t&&t.classList&&t.classList.contains('wys')&&t.dataset.cad))return;const sel=window.getSelection(),n=sel&&sel.anchorNode,el=n&&(n.nodeType===1?n:n.parentElement),cell=el&&el.closest&&el.closest('td,th');if(!cell){if(el&&el.closest&&el.closest('li')&&t.contains(el)){e.preventDefault();document.execCommand(e.shiftKey?'outdent':'indent',false,null)}return}e.preventDefault();const all=[...cell.closest('table').querySelectorAll('th,td')],i=all.indexOf(cell);let nx=all[e.shiftKey?i-1:i+1];if(!nx&&!e.shiftKey){CADX('addrow',t);const a2=[...cell.closest('table').querySelectorAll('th,td')];nx=a2[i+1]}if(nx){const r=document.createRange();r.selectNodeContents(nx);r.collapse(true);sel.removeAllRanges();sel.addRange(r)}});
-async function cadSave(){const ed=document.querySelector('.wys[data-cad]');if(!ed)return;clearTimeout(_cadT);const sid=ed.dataset.cad,sj=get('subjects',sid);if(!sj)return;const d=get('errnotes',cadId(sid));const cur=cadClean(ed.innerHTML);if(ed.dataset.h0!==undefined&&cur===ed.dataset.h0){const st0=document.getElementById('cadst');if(st0)st0.textContent='Salvo';return}ed.dataset.h0=cur;
+let _cadSaveChain=Promise.resolve();
+async function cadSave(){const run=_cadSaveChain.then(_cadSaveImpl).catch(e=>{console.error(e)});_cadSaveChain=run;return run}
+async function _cadSaveImpl(){const ed=document.querySelector('.wys[data-cad]');if(!ed)return;clearTimeout(_cadT);const sid=ed.dataset.cad,sj=get('subjects',sid);if(!sj)return;const d=get('errnotes',cadId(sid));const cur=cadClean(ed.innerHTML);if(ed.dataset.h0!==undefined&&cur===ed.dataset.h0){const st0=document.getElementById('cadst');if(st0)st0.textContent='Salvo';return}ed.dataset.h0=cur;
   await put('errnotes',cadId(sid),{kind:'caderno',subjectId:sid,title:'Caderno de erros · '+sj.name,html:cadClean(ed.innerHTML),text:'',createdAt:d?d.createdAt||Date.now():Date.now(),updatedAt:Date.now()});const st=document.getElementById('cadst');if(st)st.textContent='Salvo'}
+function cadVersions(sid){return (S.cadversions||[]).filter(v=>v.subjectId===sid).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0))}
+async function cadSnapshot(sid,label){const sj=get('subjects',sid);if(!sj)return;await cadSave();const d=get('errnotes',cadId(sid));const html=d?d.html||'':'';const id='cv_'+uid();await put('cadversions',id,{subjectId:sid,html,label:label||'',createdAt:Date.now()});return id}
+ACT.cadsnap=async()=>{const ed0=document.querySelector('.wys[data-cad]');const sid=(ed0&&ed0.dataset.cad)||V.ens;if(!sid){toast('Abra um caderno primeiro');return}
+  sheet('Salvar manualmente','<p class="tiny muted" style="margin:0 0 10px">Isso guarda uma cópia do caderno como está agora. Se algo der errado depois (uma exclusão por engano, por exemplo), você pode voltar a esta cópia.</p><label>Nome (opcional)</label><input name="label" placeholder="Ex.: Antes de reorganizar" maxlength="60">',async o=>{await cadSnapshot(sid,(o.label||'').trim());toast('Salvo com sucesso')},{save:'Salvar'})};
+ACT.cadhist=()=>{const ed0=document.querySelector('.wys[data-cad]');const sid=(ed0&&ed0.dataset.cad)||V.ens;if(!sid)return;
+  const vs=cadVersions(sid);
+  const row=v=>{const dt=new Date(v.createdAt||0),ds=dt.toLocaleDateString('pt-BR')+' '+dt.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+    return `<div class="item" style="align-items:center"><span class="t">${esc(v.label||'Backup manual')}<div class="tiny muted">${ds}</div></span><button type="button" class="btn sm pri" data-act="cadverrestore" data-id="${v.id}">Restaurar</button><button type="button" class="btn sm bad" data-act="cadverdel" data-id="${v.id}">Apagar</button></div>`};
+  sheet('Backups',vs.length?`<div class="list">${vs.map(row).join('')}</div>`:'<div class="muted">Nenhum backup manual salvo ainda. Toque em "Salvar Manualmente" para salvar um.</div>',()=>{},{save:'Fechar',noSave:true,nofocus:true,wide:true})};
+ACT.cadverrestore=b=>{const v=get('cadversions',b.dataset.id);if(!v)return;
+  confirmDel('Restaurar este backup? O conteúdo atual do caderno será substituído — mas, por garantia, uma cópia do estado atual é salva automaticamente antes de restaurar.',async()=>{
+    await cadSnapshot(v.subjectId,'Antes de restaurar');
+    const ed=document.querySelector('.wys[data-cad]');
+    if(ed&&ed.dataset.cad===v.subjectId){ed.innerHTML=cadFill(cadClean(v.html||''));delete ed.dataset.h0;await cadSave();try{cadFoldApply()}catch(e){}}
+    else{const sj=get('subjects',v.subjectId);if(sj)await put('errnotes',cadId(v.subjectId),{kind:'caderno',subjectId:v.subjectId,title:'Caderno de erros · '+sj.name,html:cadClean(v.html||''),text:'',createdAt:Date.now(),updatedAt:Date.now()})}
+    toast('Backup restaurado');V.keepScroll=true;render()
+  })};
+ACT.cadverdel=b=>{const v=get('cadversions',b.dataset.id);if(!v)return;confirmDel('Apagar este backup? Isso não pode ser desfeito.',async()=>{await del('cadversions',b.dataset.id);toast('Backup apagado');setTimeout(()=>{try{ACT.cadhist()}catch(e){}},200)})};
 document.addEventListener('input',e=>{const t=e.target;if(t&&t.classList&&t.classList.contains('wys')&&t.dataset.cad){const st=document.getElementById('cadst');if(st)st.textContent='Alterações não salvas'}});
 document.addEventListener('mouseup',e=>{if(e.target.closest&&e.target.closest('[data-wc]')&&document.querySelector('.wys[data-cad]')){const st=document.getElementById('cadst');if(st)st.textContent='Alterações não salvas'}});
 /* salva só quando a pessoa toca em Salvar, ao sair do modo Editar, a cada 60 s se houver mudança, ou ao sair da tela */
@@ -6488,7 +6566,7 @@ setInterval(()=>{try{if(V.cadedit&&document.querySelector('.wys[data-cad]'))cadS
 document.addEventListener('visibilitychange',()=>{if(document.hidden){try{if(document.querySelector('.wys[data-cad]'))cadSave()}catch(e){}}});
 window.addEventListener('pagehide',()=>{try{if(document.querySelector('.wys[data-cad]'))cadSave()}catch(e){}});
 function cadIdx(sid){const sb=cadSearchBox(sid);const t=document.createElement('template');t.innerHTML=cadHtml(sid);const hs=[...t.content.querySelectorAll('h2')].map(h=>h.textContent.trim()).filter(Boolean);
-  return sb+`<div class="tiny muted" style="margin:0 0 8px">Na questão, toque em “Adicionar ao caderno” para colar aqui, no assunto dela. Tudo pode ser editado. Toque na seta ▾ de um título ou de uma questão para recolher ou abrir. Para escrever, toque em Editar. Para mover uma questão, toque nela e arraste o botão ⠿ que aparece no canto.</div><div class="row" style="gap:6px;margin:0 0 8px;flex-wrap:wrap;align-items:center"><button class="btn pri" data-act="cadedit" style="font-weight:800;padding:8px 16px">${V.cadedit?'Parar de editar':'Editar'}</button>${V.cadedit?'<button class="btn" data-act="cadsavenow" style="font-weight:700">Salvar</button>':''}<span id="cadst" class="tiny muted" style="margin-right:6px">Salvo</span><button class="btn sm" data-act="cadfoldall" data-v="1">Recolher tudo</button><button class="btn sm" data-act="cadfoldall" data-v="0">Expandir tudo</button></div>`+(hs.length>1?`<details style="margin:0 0 8px"><summary class="btn sm" style="display:inline-block">Assuntos (${hs.length})</summary><div class="list" style="margin-top:6px">${hs.map((h,i)=>`<button class="item" data-act="cadgo" data-i="${i}"><span class="t">${esc(clip(h,70))}</span></button>`).join('')}</div></details>`:'')}
+  return sb+`<div class="tiny muted" style="margin:0 0 8px">Na questão, toque em “Adicionar ao caderno” para colar aqui, no assunto dela. Tudo pode ser editado. Toque na seta ▾ de um título ou de uma questão para recolher ou abrir. Para escrever, toque em Editar. Para mover uma questão, toque nela e arraste o botão ⠿ que aparece no canto.</div><div class="row" style="gap:6px;margin:0 0 8px;flex-wrap:wrap;align-items:center"><button class="btn pri" data-act="cadedit" style="font-weight:800;padding:8px 16px">${V.cadedit?'Parar de editar':'Editar'}</button>${V.cadedit?'<button class="btn" data-act="cadsavenow" style="font-weight:700">Salvar</button>':''}<button class="btn sm" data-act="cadsnap" title="Salvar uma cópia manual deste caderno, para poder recuperar depois">Salvar Manualmente</button><button class="btn sm" data-act="cadhist" title="Ver e restaurar cópias salvas manualmente">Backups</button><span id="cadst" class="tiny muted" style="margin-right:6px">Salvo</span><button class="btn sm" data-act="cadfoldall" data-v="1">Recolher tudo</button><button class="btn sm" data-act="cadfoldall" data-v="0">Expandir tudo</button></div>`+(hs.length>1?`<details style="margin:0 0 8px"><summary class="btn sm" style="display:inline-block">Assuntos (${hs.length})</summary><div class="list" style="margin-top:6px">${hs.map((h,i)=>`<button class="item" data-act="cadgo" data-i="${i}"><span class="t">${esc(clip(h,70))}</span></button>`).join('')}</div></details>`:'')}
 function errCad(){
   setTimeout(()=>{try{qTopFix();cadFoldApply();cadJump();cadImgSweep();const e0=document.querySelector('.wys[data-cad]');document.body.classList.toggle('cadro',!V.cadedit);if(e0&&e0.dataset.h0===undefined)e0.dataset.h0=cadClean(e0.innerHTML)}catch(e){}},0);
   const sid=V.ens||'',sj=sid&&get('subjects',sid);
