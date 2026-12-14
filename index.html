@@ -4649,7 +4649,7 @@ async function addMinutes(sid,m,date,log){
   const ex=!!(log&&log.ex),b=Object.assign({},cur.by||{}),xb=Object.assign({},cur.xby||{});if(ex)xb[sid||'geral']=(xb[sid||'geral']||0)+m;else b[sid||'geral']=(b[sid||'geral']||0)+m;
   const d={date:id,minutes:(cur.minutes||0)+m,by:b};if(ex||cur.xby)d.xby=xb;if(cur.log||log)d.log=(cur.log||[]).concat(log?[log]:[]);
   await put('sessions',id,d);toast('+'+m+' min registrados');
-  try{const c=cicloDoc();if(!ex&&sid&&sid!=='geral'&&!(log&&log.tk==='Revisão')&&c.seq&&c.seq.length&&c.sv===2){const dn=(c.sdone||[]).slice(),k=c.seq.findIndex((x,i)=>x===sid&&!dn[i]);if(k>=0){dn[k]=true;const fin=c.seq.every((x,i)=>dn[i]);await cicloSave({sdone:dn,cycles:(c.cycles||0)+(fin?1:0)});if(fin)toast('Ciclo completo!')}}}catch(e){console.error(e)}
+  try{const c=cicloDoc();if(!ex&&sid&&sid!=='geral'&&!(log&&log.tk==='Revisão')&&c.seq&&c.seq.length&&c.sv===2){const dn=(c.sdone||[]).slice(),at=(c.sdAt&&c.sdAt.length===c.seq.length?c.sdAt:c.seq.map(()=>0)).slice(),k=c.seq.findIndex((x,i)=>x===sid&&!dn[i]);if(k>=0){dn[k]=true;at[k]=Date.now();const fin=c.seq.every((x,i)=>dn[i]);await cicloSave({sdone:dn,sdAt:at,cycles:(c.cycles||0)+(fin?1:0)});if(fin)toast('Ciclo completo!')}}}catch(e){console.error(e)}
 }
 ACT.tstart=()=>{T.running=true;T.start=Date.now();saveT();if($('#clock'))render();pillUpdate()};
 ACT.tpause=()=>{T.acc=elapsed();T.running=false;saveT();if($('#clock'))render();pillUpdate()};
@@ -5704,9 +5704,12 @@ function cicloView(){
 /* ---- gerador de cronograma semanal: distribui as sessões do ciclo pelos dias, respeitando a ordem e as horas de cada dia ---- */
 const CR_DIAS=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
 const crMin=(c,i)=>{const v=(c.dmin||{})[i];return v==null?(i===0||i===6?120:180):v};
-function cicloSeqNow(c){let seq=(c.seq||[]).slice(),mn=(c.smin&&c.smin.length===seq.length?c.smin:seq.map(()=>cicloSess(c))).slice(),dn=c.sdone||[];
-  if(!seq.length){const ch=cicloSeqBuild(c);seq=ch.seq;mn=ch.smin;dn=[]}
-  const cur=seq.findIndex((x,i)=>!dn[i]),r=cur<0?seq:seq.slice(cur).concat(seq.slice(0,cur));r.m=cur<0?mn:mn.slice(cur).concat(mn.slice(0,cur));return r}
+function cicloSeqNow(c){let seq=(c.seq||[]).slice(),mn=(c.smin&&c.smin.length===seq.length?c.smin:seq.map(()=>cicloSess(c))).slice(),dn=c.sdone||[],at=(c.sdAt&&c.sdAt.length===seq.length?c.sdAt:seq.map(()=>0));
+  if(!seq.length){const ch=cicloSeqBuild(c);seq=ch.seq;mn=ch.smin;dn=[];at=seq.map(()=>0)}
+  const cur=seq.findIndex((x,i)=>!dn[i]);
+  let start;
+  if(cur<0){let lastIdx=0,lastAt=-1;at.forEach((t,i)=>{if((t||0)>=lastAt){lastAt=t||0;lastIdx=i}});start=(lastIdx+1)%seq.length}else start=cur;
+  const r=start===0?seq:seq.slice(start).concat(seq.slice(0,start));r.m=start===0?mn:mn.slice(start).concat(mn.slice(0,start));return r}
 /* tempo do dia já "gasto" pelo plano: sessões concluídas hoje (pelo tempo planejado, não pelo real) e revisões feitas hoje; passar do tempo sugerido não tira tempo das outras matérias */
 function crDone(c){const lg=((get('sessions',today())||{}).log||[]).filter(l=>l.tk!=='Revisão'&&!l.ex&&l.sj&&l.sj!=='geral'),ids=[...new Set(lg.map(l=>l.sj))],seq=c.seq||[],dn=c.sdone||[];let n=0;
   ids.forEach(id=>{let k=-1;seq.forEach((x,i)=>{if(x===id&&dn[i])k=i});if(k>=0)n+=(c.smin&&c.smin[k])||cicloSess(c)});
@@ -5824,8 +5827,8 @@ function cicloPlan0(ss,c){
 const cicloVz=(c,id)=>Math.max(1,Math.min(7,Math.round(+((c.vz||{})[id])||1)));
 const cicloSeqBuild=c=>{const seq=[],smin=[],L=cicloSubs().map(x=>{const pm=Math.round(cicloWeek(x.id,c).plan*60),n=cicloVz(c,x.id);return{id:x.id,n,m:Math.max(5,Math.round(pm/n/5)*5),on:pm>0}}).filter(x=>x.on),mx=Math.max(0,...L.map(x=>x.n));
   for(let r=0;r<mx;r++)L.forEach(x=>{if(x.n>r){seq.push(x.id);smin.push(x.m)}});return {seq,smin}};
-document.addEventListener('change',e=>{const el=e.target;if(el&&el.dataset&&el.dataset.vz){const c=cicloDoc(),vz=Object.assign({},c.vz||{},{[el.dataset.vz]:Math.max(1,Math.min(7,+el.value||1))}),ch=cicloSeqBuild(Object.assign({},c,{vz})),seq=ch.seq;V.cicloSi=-1;cicloSave({vz,seq,smin:ch.smin,sv:2,sdone:seq.map(()=>false)});toast('Ciclo atualizado: '+seq.length+' sessões');return}
-  if(el&&el.dataset&&el.dataset.hrs){const v=Math.max(0,Math.min(40,parseFloat(String(el.value).replace(',','.'))||0)),c=cicloDoc(),hr=Object.assign({},c.hrs||{},{[el.dataset.hrs]:v}),ch=cicloSeqBuild(Object.assign({},c,{hrs:hr})),seq=ch.seq;V.cicloSi=-1;cicloSave({hrs:hr,seq,smin:ch.smin,sv:2,sdone:seq.map(()=>false)});toast('Ciclo atualizado: '+seq.length+' sessões')}});
+document.addEventListener('change',e=>{const el=e.target;if(el&&el.dataset&&el.dataset.vz){const c=cicloDoc(),vz=Object.assign({},c.vz||{},{[el.dataset.vz]:Math.max(1,Math.min(7,+el.value||1))}),ch=cicloSeqBuild(Object.assign({},c,{vz})),seq=ch.seq;V.cicloSi=-1;cicloSave({vz,seq,smin:ch.smin,sv:2,sdone:seq.map(()=>false),sdAt:seq.map(()=>0)});toast('Ciclo atualizado: '+seq.length+' sessões');return}
+  if(el&&el.dataset&&el.dataset.hrs){const v=Math.max(0,Math.min(40,parseFloat(String(el.value).replace(',','.'))||0)),c=cicloDoc(),hr=Object.assign({},c.hrs||{},{[el.dataset.hrs]:v}),ch=cicloSeqBuild(Object.assign({},c,{hrs:hr})),seq=ch.seq;V.cicloSi=-1;cicloSave({hrs:hr,seq,smin:ch.smin,sv:2,sdone:seq.map(()=>false),sdAt:seq.map(()=>0)});toast('Ciclo atualizado: '+seq.length+' sessões')}});
 ACT.cicloReg=b=>{const c=cicloDoc();let m=cicloSess(c);if(b&&b.dataset&&b.dataset.id){T.subj=b.dataset.id;const k=(c.seq||[]).findIndex((x,i)=>x===b.dataset.id&&!(c.sdone||[])[i]);if(k>=0&&c.smin&&c.smin[k])m=c.smin[k]}regSheet(m)};
 const cicloSave=async d=>{await put('metas','ciclo',Object.assign({kind:'ciclo'},cicloDoc(),d));render()};
 ACT.cicloEd=()=>{V.cicloEd=!V.cicloEd;render()};
@@ -5868,20 +5871,20 @@ VIEWS.hist=()=>{
     return h+`<div class="card" style="padding:12px;margin:0 0 8px"><div class="row"><b class="grow">${esc(nm(l.sj))}</b><span class="tiny muted">${esc(l.tk||'Estudo')} · ${cicloH(l.min||0)}</span></div>${w.length?`<div style="margin-top:6px">${w.join(' · ')}</div>`:''}${q?`<div class="tiny" style="margin-top:4px">${q}</div>`:''}${l.cm?`<div class="tiny muted" style="margin-top:4px">${esc(clip(l.cm,200))}</div>`:''}<div style="margin-top:8px;text-align:right"><button class="btn sm" data-act="hedit" data-d="${l.date}" data-i="${l._i}" style="margin-right:6px">Editar registro</button><button class="btn sm" data-act="hdel" data-d="${l.date}" data-i="${l._i}">Excluir registro</button></div></div>`}).join('');
   return head('Histórico de estudo','<button class="btn pri sm" data-act="addmin" data-m="0">Registrar estudo</button>')+restCard()+(all.length?stop+`<div class="sec"><h2 style="font-size:16px">Registros</h2>${chips}${rows}</div>`:`<div class="sec">${empty('Nenhum estudo registrado','Registre um estudo e ele aparece aqui, com a página e a questão onde você parou.')}</div>`)};
 ACT.cicloPlanMin=()=>{V.cicloPlanMin=!cpMin(cicloDoc());render()};
-ACT.cicloSel=async b=>{const all=cicloAll().map(x=>x.id),cur=cicloSubs().map(x=>x.id),id=b.dataset.id,n=cur.includes(id)?cur.filter(x=>x!==id):all.filter(x=>cur.includes(x)||x===id);await cicloSave({sel:n,done:{},seq:[],sdone:[]})};
-ACT.cicloTodas=async()=>{await cicloSave({sel:cicloAll().map(x=>x.id),done:{},seq:[],sdone:[]})};
+ACT.cicloSel=async b=>{const all=cicloAll().map(x=>x.id),cur=cicloSubs().map(x=>x.id),id=b.dataset.id,n=cur.includes(id)?cur.filter(x=>x!==id):all.filter(x=>cur.includes(x)||x===id);await cicloSave({sel:n,done:{},seq:[],sdone:[],sdAt:[]})};
+ACT.cicloTodas=async()=>{await cicloSave({sel:cicloAll().map(x=>x.id),done:{},seq:[],sdone:[],sdAt:[]})};
 ACT.cicloGo=b=>go('study',{topic:b.dataset.id});
 ACT.cicloGer=async()=>{V.cicloEd=false;V.cicloPlanMin=true;const c=cicloDoc(),ch=cicloSeqBuild(c),seq=ch.seq;
   if(!seq.length){toast('Defina horas por semana nas matérias');return}
-  V.cicloSi=-1;await cicloSave({seq,smin:ch.smin,sv:2,sdone:seq.map(()=>false)});toast('Ciclo gerado: '+seq.length+' sessões')};
-ACT.cicloSessB=async()=>{const c=cicloDoc(),o=[30,45,60,90],v=o[(o.indexOf(cicloSess(c))+1)%o.length];await cicloSave({sess:v,seq:[],smin:[],sdone:[]});toast('Sessão de '+cicloH(v)+'. Gere o ciclo de novo.')};
-ACT.cicloTog=async b=>{const i=+b.dataset.i,c=cicloDoc(),seq=(c.seq||[]).slice(),dn=(c.sdone||[]).slice();
+  V.cicloSi=-1;await cicloSave({seq,smin:ch.smin,sv:2,sdone:seq.map(()=>false),sdAt:seq.map(()=>0)});toast('Ciclo gerado: '+seq.length+' sessões')};
+ACT.cicloSessB=async()=>{const c=cicloDoc(),o=[30,45,60,90],v=o[(o.indexOf(cicloSess(c))+1)%o.length];await cicloSave({sess:v,seq:[],smin:[],sdone:[],sdAt:[]});toast('Sessão de '+cicloH(v)+'. Gere o ciclo de novo.')};
+ACT.cicloTog=async b=>{const i=+b.dataset.i,c=cicloDoc(),seq=(c.seq||[]).slice(),dn=(c.sdone||[]).slice(),at=(c.sdAt&&c.sdAt.length===seq.length?c.sdAt:seq.map(()=>0)).slice();
   if(V.cicloRe){V.cicloSi=i;render();return}
-  dn[i]=!dn[i];const fin=seq.length&&seq.every((x,k)=>dn[k]);
-  await cicloSave({sdone:dn,cycles:(c.cycles||0)+(fin&&dn[i]?1:0)});if(fin&&dn[i])toast('Ciclo completo! ')};
+  dn[i]=!dn[i];if(dn[i])at[i]=Date.now();const fin=seq.length&&seq.every((x,k)=>dn[k]);
+  await cicloSave({sdone:dn,sdAt:at,cycles:(c.cycles||0)+(fin&&dn[i]?1:0)});if(fin&&dn[i])toast('Ciclo completo! ')};
 ACT.cicloRe=()=>{V.cicloRe=!V.cicloRe;V.cicloSi=-1;render()};
-ACT.cicloMv=async b=>{const i=V.cicloSi,d=+b.dataset.d,c=cicloDoc(),seq=(c.seq||[]).slice(),dn=(c.sdone||[]).slice(),mn=(c.smin&&c.smin.length===seq.length?c.smin:seq.map(()=>cicloSess(c))).slice(),j=i+d;if(!(i>=0)||j<0||j>=seq.length)return;
-  [seq[i],seq[j]]=[seq[j],seq[i]];[mn[i],mn[j]]=[mn[j],mn[i]];[dn[i],dn[j]]=[!!dn[j],!!dn[i]];V.cicloSi=j;await cicloSave({seq,smin:mn,sdone:dn})};
+ACT.cicloMv=async b=>{const i=V.cicloSi,d=+b.dataset.d,c=cicloDoc(),seq=(c.seq||[]).slice(),dn=(c.sdone||[]).slice(),mn=(c.smin&&c.smin.length===seq.length?c.smin:seq.map(()=>cicloSess(c))).slice(),at=(c.sdAt&&c.sdAt.length===seq.length?c.sdAt:seq.map(()=>0)).slice(),j=i+d;if(!(i>=0)||j<0||j>=seq.length)return;
+  [seq[i],seq[j]]=[seq[j],seq[i]];[mn[i],mn[j]]=[mn[j],mn[i]];[dn[i],dn[j]]=[!!dn[j],!!dn[i]];[at[i],at[j]]=[at[j]||0,at[i]||0];V.cicloSi=j;await cicloSave({seq,smin:mn,sdone:dn,sdAt:at})};
 VIEWS.metas=()=>{
   const TR=S.metas.filter(x=>x.kind==='trilha').sort((a,b)=>(a.num||a.order||0)-(b.num||b.order||0));
   const {unl,ef}=mtkUnl(TR);
