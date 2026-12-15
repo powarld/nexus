@@ -38,7 +38,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15
 h1,h2,h3,h4{font-family:var(--f-display);line-height:1.2;margin:0;text-wrap:balance}
 button{font:inherit;color:inherit;cursor:pointer}
 a{color:var(--accent)}
-input,select,textarea{font:inherit;color:var(--fg);background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;width:100%;min-width:0}
+input,select,textarea{font:inherit;font-size:max(16px,1em);color:var(--fg);background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;width:100%;min-width:0}
 input[type=checkbox],input[type=radio]{width:auto}
 input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid var(--accent-soft);border-color:var(--accent)}
 textarea{resize:vertical;min-height:90px}
@@ -153,8 +153,9 @@ button.item:hover{border-color:var(--accent)}
 @media(min-width:700px){#sheet{align-items:center}#sheet.min{pointer-events:none}#sheet.min .sh-back,#sheet.min .sh-card{display:none}.sh-pill{display:none}#sheet.min .sh-pill{display:block;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 16px);pointer-events:auto;padding:12px 18px;border-radius:999px;border:1px solid var(--line,#8886);background:var(--surface);color:var(--fg);font-weight:600;box-shadow:0 8px 28px #0005;cursor:pointer}.sh-card{border-radius:18px}}
 .chart{width:100%;height:auto;display:block}
 .chart text{fill:var(--muted);font-size:11px;font-family:var(--f-body)}
-.kan{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(240px,1fr);gap:12px;overflow-x:auto;padding-bottom:8px}
-.kcol{background:var(--surface2);border-radius:14px;padding:10px;min-height:140px;display:flex;flex-direction:column;gap:8px}
+.kan{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(240px,1fr);gap:12px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x proximity;scroll-padding-inline:16px}
+.kcol{background:var(--surface2);border-radius:14px;padding:10px;min-height:140px;display:flex;flex-direction:column;gap:8px;scroll-snap-align:start}
+@media(max-width:759px){.kan{grid-auto-columns:minmax(84vw,1fr)}}
 .kcol h4{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);display:flex;justify-content:space-between}
 .kcard{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:6px}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
