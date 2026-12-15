@@ -6251,10 +6251,16 @@ function cadUnwrapInvalid(root){let changed=true,guard=0;while(changed&&guard++<
       if(k.nodeType===1&&CAD_BLOCKY.has(k.tagName)){const wrap=n.cloneNode(false);while(k.firstChild)wrap.appendChild(k.firstChild);k.appendChild(wrap);frag.appendChild(k)}
       else{const wrap=n.cloneNode(false);wrap.appendChild(k);frag.appendChild(wrap)}});
     n.replaceWith(frag);changed=true})}}
+function cadFlattenHeadings(root){const SAFE=new Set(['DIV','P','BLOCKQUOTE','SPAN','B','STRONG','I','EM','U','S','MARK','FONT','SUB','SUP','A']);let guard=0,h;
+  while(guard++<300){h=[...root.querySelectorAll('h2,h3')].find(x=>x.parentElement&&x.parentElement!==root);if(!h)break;
+    const parent=h.parentElement,target=parent.parentNode;if(!target||!SAFE.has(parent.tagName))break;
+    const mv=[];let n=h;while(n){mv.push(n);n=n.nextSibling}
+    const ref=parent.nextSibling;mv.forEach(x=>target.insertBefore(x,ref));
+    if(!parent.firstChild)parent.remove()}}
 function cadClean(h){const t=document.createElement('template');t.innerHTML=String(h||'');
   t.content.querySelectorAll('script,style,iframe,object,embed,link,meta,svg,video,audio,form,input,button,textarea,select').forEach(n=>n.remove());
   t.content.querySelectorAll('img').forEach(i=>{if(!/^ci_[\w-]+$/.test(i.getAttribute('data-i')||''))i.remove()});
-  cadUnwrapInvalid(t.content);
+  cadUnwrapInvalid(t.content);cadFlattenHeadings(t.content);
   [...t.content.querySelectorAll('*')].forEach(n=>{if(!CAD_TAGS.has(n.tagName)){n.replaceWith(...n.childNodes);return}
     [...n.attributes].forEach(a=>{const k=a.name;
       if(k==='class'){if(n.tagName==='DIV'&&/(^|\s)qb(\s|$)/.test(a.value))n.setAttribute('class','qb');else if(n.tagName==='DIV'&&/(^|\s)cbk(\s|$)/.test(a.value))n.setAttribute('class','cbk');else n.removeAttribute('class');return}
