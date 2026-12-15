@@ -5714,11 +5714,11 @@ function cicloSeqNow(c){let seq=(c.seq||[]).slice(),mn=(c.smin&&c.smin.length===
 function crDone(c){const lg=((get('sessions',today())||{}).log||[]).filter(l=>l.tk!=='Revisão'&&!l.ex&&l.sj&&l.sj!=='geral'),ids=[...new Set(lg.map(l=>l.sj))],seq=c.seq||[],dn=c.sdone||[];let n=0;
   ids.forEach(id=>{let k=-1;seq.forEach((x,i)=>{if(x===id&&dn[i])k=i});if(k>=0)n+=(c.smin&&c.smin[k])||cicloSess(c)});
   n+=RV_MIN*rvAll().filter(x=>x.done&&x.doneDate===today()).length;return {n,ids}}
-function crBuild(c){const sq=cicloSeqNow(c);if(!sq.length)return null;const sm=cicloSess(c),mk=()=>sq.map((id,k)=>({id,rem:(sq.m&&sq.m[k])||sm}));let Q=mk(),carry=null;
+function crBuild(c){const sq=cicloSeqNow(c);if(!sq.length)return null;const sm=cicloSess(c),credit={},mk=()=>sq.map((id,k)=>{let r=(sq.m&&sq.m[k])||sm;if(credit[id]==null)credit[id]=cicloWeek(id,c).done;const u=Math.min(credit[id],r);credit[id]-=u;r-=u;return{id,rem:r}}).filter(x=>x.rem>=15);let Q=mk(),carry=null;
   const nextItem=ok=>{for(let t=0;t<2;t++){const j=Q.findIndex(x=>ok(x.id));if(j>=0)return Q.splice(j,1)[0];Q=Q.concat(mk())}return null};
   const sun=addDays(today(),-new Date(today()+'T12:00:00').getDay()),tdw=new Date(today()+'T12:00:00').getDay(),by=(get('sessions',today())||{}).by||{},hoje=crDone(c);
   return [0,1,2,3,4,5,6].map(d=>{if(d<tdw)return [];let cap=Math.max(0,crMin(c,d)-RV_MIN*rvOn(addDays(sun,d)).length-(d===tdw?hoje.n:0));const out=[],used=new Set(d===tdw?hoje.ids:[]);
-    while(cap>0){let it=carry;carry=null;if(it&&used.has(it.id)){Q.unshift(it);it=null}if(!it)it=nextItem(id=>!used.has(id));if(!it)break;const m=Math.min(it.rem,cap);cap-=m;it.rem-=m;used.add(it.id);const l=out[out.length-1];if(l&&l.sid===it.id)l.min+=m;else out.push({sid:it.id,min:m});if(it.rem>0)carry=it}
+    while(cap>0){let it=carry;carry=null;if(it&&used.has(it.id)){Q.unshift(it);it=null}if(!it)it=nextItem(id=>!used.has(id));if(!it)break;const m=Math.min(it.rem,cap);cap-=m;it.rem-=m;used.add(it.id);const l=out[out.length-1];if(l&&l.sid===it.id)l.min+=m;else out.push({sid:it.id,min:m});if(it.rem>=15)carry=it}
     return out})}
 function cicloCron(c){
   const tot=[0,1,2,3,4,5,6].reduce((n,i)=>n+crMin(c,i),0),td=new Date(today()+'T12:00:00').getDay(),cr=c.cron;
