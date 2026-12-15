@@ -6491,7 +6491,7 @@ function cadBar(){
   const sep='<span class="cadsep"></span>',open=V.cadtab||'',min=V.cadmin?'1':'';
   const fc=[['#ffffff','Branco'],['#111111','Preto'],['#6b7280','Cinza'],['#e11d48','Vermelho'],['#f97316','Laranja'],['#facc15','Amarelo'],['#16a34a','Verde'],['#06b6d4','Ciano'],['#2563eb','Azul'],['#9333ea','Roxo'],['#ec4899','Rosa']],bc=[['#fde047','Amarelo'],['#86efac','Verde'],['#f9a8d4','Rosa'],['#93c5fd','Azul'],['#fdba74','Laranja'],['#d8b4fe','Roxo'],['#67e8f9','Ciano'],['#fca5a5','Vermelho'],['#ffffff','Branco'],['#d1d5db','Cinza']];
   const bsw=CADBLK.map((c,i)=>`<button type="button" data-wc="blk:${i}" title="${c[1]}" aria-label="Bloco ${c[1]}" style="width:42px;height:32px;border-radius:8px;border:2px solid;${c[2]};font-weight:800;padding:0;flex:none">A</button>`).join('');
-  const EMO=[['☺︎','Feliz'],['☹︎','Triste'],['★','Estrela'],['☆','Estrela vazia'],['✓','Certo'],['✗','Errado'],['⚠︎','Atenção'],['‼︎','Importante'],['✎','Anotação'],['♥','Favorito']];
+  const EMO=[['☺︎','Feliz'],['☹︎','Triste'],['★','Estrela'],['☆','Estrela vazia'],['✓','Certo'],['✗','Errado'],['⚠︎','Atenção'],['‼︎','Importante'],['✎','Anotação'],['♥','Favorito'],['❔︎','Não sei'],['◉','Ver'],['✂︎','Cortar'],['↻','Refazer'],['▤','Card'],['◎','Alvo'],['⏱︎','Tempo'],['⇄','Fluxo']];
   const esw=EMO.map(([ch,t])=>`<button type="button" data-wc="emo:${ch}" title="${t}" aria-label="${t}" style="width:40px;height:40px;border-radius:8px;border:1.5px solid var(--line);background:var(--surface);font-size:19px;padding:0;flex:none">${ch}</button>`).join('');
   const menu=(k,inner,t)=>tb('tab:'+k,inner+'<span style="font-size:10px;margin-left:2px">▾</span>',t,open===k?'pri':'','width:auto;padding:0 8px');
   const g=(...a)=>'<span class="cadgrp">'+a.join('')+'</span>';
