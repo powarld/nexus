@@ -5805,14 +5805,18 @@ async function rvCreate(sj,sd,au,base,tn){
   let d=base||today();const b=uid();
   for(let n=1;n<=5;n++){d=addDays(d,RV_GAPS[n-1]);await put('metas','rv_'+b+'_'+n,{kind:'rev',sj:sj||'',sd:sd||'',title,n,due:d,base:base||today(),done:false,createdAt:Date.now()})}
   toast('5 revisões agendadas, a primeira em '+fmtD(addDays(base||today(),RV_GAPS[0])))}
-ACT.rvOk=async b=>{const r=get('metas',b.dataset.id);if(!r)return;await patch('metas',r.id,{done:true,doneAt:Date.now(),doneDate:today()});
-  await addMinutes(r.sj,RV_MIN,today(),{sj:r.sj||'geral',tk:'Revisão',au:'Revisão '+r.n+' · '+r.title,sd:r.sd||'',sk:'',cm:'',min:RV_MIN,at:Date.now()});render()};
+ACT.rvOk=async b=>{const r=get('metas',b.dataset.id);if(!r)return;
+  const el=Math.round(elapsed()/60000),min=el>=1?el:RV_MIN;
+  await patch('metas',r.id,{done:true,doneAt:Date.now(),doneDate:today(),min});
+  await addMinutes(r.sj,min,today(),{sj:r.sj||'geral',tk:'Revisão',au:'Revisão '+r.n+' · '+r.title,sd:r.sd||'',sk:'',cm:'',min,at:Date.now()});
+  T={running:false,start:0,acc:0,subj:T.subj};saveT();if($('#clock'))render();
+  render()};
 ACT.rvUndo=async b=>{const r=get('metas',b.dataset.id);if(!r||!r.done)return;
-  const d=r.doneDate||today(),s=get('sessions',d);
-  if(s){const by=Object.assign({},s.by||{});by[r.sj||'geral']=Math.max(0,(by[r.sj||'geral']||0)-RV_MIN);
+  const min=r.min||RV_MIN,d=r.doneDate||today(),s=get('sessions',d);
+  if(s){const by=Object.assign({},s.by||{});by[r.sj||'geral']=Math.max(0,(by[r.sj||'geral']||0)-min);
     const log=(s.log||[]).slice(),idx=log.findIndex(l=>l.tk==='Revisão'&&l.au==='Revisão '+r.n+' · '+r.title);if(idx>=0)log.splice(idx,1);
-    await put('sessions',d,Object.assign({},s,{by,minutes:Math.max(0,(s.minutes||0)-RV_MIN),log}))}
-  await patch('metas',r.id,{done:'',doneAt:0,doneDate:''});toast('Revisão desfeita, voltou para pendente');render()};
+    await put('sessions',d,Object.assign({},s,{by,minutes:Math.max(0,(s.minutes||0)-min),log}))}
+  await patch('metas',r.id,{done:'',doneAt:0,doneDate:'',min:0});toast('Revisão desfeita, voltou para pendente');render()};
 ACT.rvCancel=b=>{const sj=b.dataset.sj,ti=b.dataset.ti,ids=rvPend().filter(x=>(x.sj||'')===sj&&x.title===ti).map(x=>x.id);if(!ids.length)return;
   confirmDel('Cancelar as '+ids.length+' revisão(ões) ainda pendente(s) de "'+ti+'"? Esta aula sai da aba de Revisões. Esta ação não pode ser desfeita.',async()=>{for(const id of ids)await del('metas',id);toast('Revisões desta aula canceladas')})};
 function cicloRev(){
