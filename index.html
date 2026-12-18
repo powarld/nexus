@@ -4219,18 +4219,21 @@ VIEWS.dash=()=>{
   const c=cfg();const dd=c.examDate?Math.ceil((new Date(c.examDate+'T12:00:00')-new Date())/864e5):null;
   const nextExam=S.concursos.filter(x=>x.examDate&&x.examDate>=today()).sort((a,b)=>a.examDate>b.examDate?1:-1)[0];
   const ddays=nextExam?Math.ceil((new Date(nextExam.examDate+'T12:00:00')-new Date())/864e5):null;
+  V.dashDay=V.dashDay||today();const dsel=V.dashDay,isToday=dsel===today();
   const nd=cardsDue().length,tt=S.tasks.filter(x=>taskOpen(x)&&x.due&&x.due<=today()).length;
-  const qh=qAns().filter(q=>q.date===today()),qhOk=qh.filter(isOk).length,runM=T.running?elapsed()/60000:0;
-  const K=[['⏱️','Estudado hoje',hm(minutesOn(today())+runM)+(T.running?' ▸':''),'study'],['📝','Questões hoje',qh.length+(qh.length?' · '+Math.round(qhOk/qh.length*100)+'% ✓':''),'study'],['🃏','Cards a revisar',nd,'cards'],['🔥','Dias seguidos',(()=>{let n=0,k=today();const ok=d=>minutesOn(d)>0||(d===today()&&T.running);if(!ok(k))k=addDays(k,-1);while(ok(k)){n++;k=addDays(k,-1)}return n+(n===1?' dia':' dias')})(),'study']];
+  const qh=qAns().filter(q=>q.date===dsel),qhOk=qh.filter(isOk).length,runM=(isToday&&T.running)?elapsed()/60000:0;
+  const nqDia=S.cards.filter(c=>(c.hist||[]).some(h=>h.d===dsel)).length;
+  const K=[['⏱️','Estudado'+(isToday?' hoje':''),hm(minutesOn(dsel)+runM)+(isToday&&T.running?' ▸':''),'study'],['📝','Questões'+(isToday?' hoje':''),qh.length+(qh.length?' · '+Math.round(qhOk/qh.length*100)+'% ✓':''),'study'],isToday?['🃏','Cards a revisar',nd,'cards']:['🃏','Cards revisados',nqDia,'cards'],['🔥','Dias seguidos',(()=>{let n=0,k=today();const ok=d=>minutesOn(d)>0||(d===today()&&T.running);if(!ok(k))k=addDays(k,-1);while(ok(k)){n++;k=addDays(k,-1)}return n+(n===1?' dia':' dias')})(),'study']];
+  const dLabel=new Date(dsel+'T12:00:00').toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
+  const dayNav=`<div class="row" style="gap:8px;align-items:center;margin:-2px 0 4px"><button class="btn sm" data-act="dashday" data-n="-1" aria-label="Dia anterior">←</button><div class="tiny muted grow" style="text-align:center">${esc(dLabel)}</div><button class="btn sm" data-act="dashday" data-n="1" ${isToday?'disabled':''} aria-label="Próximo dia">→</button></div>${!isToday?'<div style="text-align:center;margin:0 0 10px"><button class="btn sm" data-act="dashday" data-today="1">Voltar para hoje</button></div>':''}`;
   return head('Hoje',`<button class="btn sm" data-act="report">Relatório</button><button class="btn sm" data-act="widgets">Personalizar</button>`)+
-  `<div class="tiny muted" style="margin:-2px 0 12px">${new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})}</div>
-  ${restCard()}${ecoDash()}
-  <div class="kpis dk" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">${K.map(([i,l,v,t])=>`<button class="kpi" data-act="goto" data-v="${t}" data-p="{}" style="cursor:pointer"><span class="muted" style="text-transform:none;letter-spacing:0;font-weight:600">${i} ${l}</span><b style="margin-top:6px">${v}</b></button>`).join('')}</div>
-  ${homeCron()}
-  <div class="grid w2 sec">${timerCard()}${WID.filter(w=>on.includes(w[0])).map(w=>W[w[0]]()).join('')}</div>
-  ${heatDash()}
-  <div class="sec">${studyTime()}</div>`;
+  dayNav+
+  (isToday?`${restCard()}${ecoDash()}`:'')+
+  `<div class="kpis dk" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">${K.map(([i,l,v,t])=>`<button class="kpi" data-act="goto" data-v="${t}" data-p="{}" style="cursor:pointer"><span class="muted" style="text-transform:none;letter-spacing:0;font-weight:600">${i} ${l}</span><b style="margin-top:6px">${v}</b></button>`).join('')}</div>`+
+  (isToday?`${homeCron()}<div class="grid w2 sec">${timerCard()}${WID.filter(w=>on.includes(w[0])).map(w=>W[w[0]]()).join('')}</div>${heatDash()}`:`<div class="tiny muted" style="text-align:center;margin:14px 0">Resumo do dia selecionado. O cronograma e os demais painéis só aparecem em "Hoje".</div>`)+
+  `<div class="sec">${studyTime()}</div>`;
 };;
+ACT.dashday=b=>{const cur=V.dashDay||today();if(b.dataset.today){V.dashDay=today()}else{const nx=addDays(cur,+b.dataset.n||0);if(nx>today())return;V.dashDay=nx}render()};
 ACT.widgets=()=>{const on=cfg().widgets||DEF_W;sheet('Personalizar home',WID.map(([k,l])=>`<label class="chk"><input type="checkbox" name="w" value="${k}" ${on.includes(k)?'checked':''}>${esc(l)}</label>`).join(''),async(o,fd)=>{await put('settings','main',Object.assign({},strip(cfg()),{widgets:fd.getAll('w')}))})};
 
 /* ---- conhecimento ---- */
