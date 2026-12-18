@@ -5763,7 +5763,7 @@ document.addEventListener('change',e=>{const el=e.target;if(!(el&&el.dataset&&el
 ACT.crGer=async()=>{const c=cicloDoc(),pl=crBuild(c);if(!pl){toast('Escolha matérias e defina as horas por semana');return}
   const sun0=addDays(today(),-new Date(today()+'T12:00:00').getDay()),tdw0=new Date(today()+'T12:00:00').getDay();
   await cicloSave({cron:pl,cronWeek:sun0,cronRolledThru:tdw0-1});toast('Cronograma semanal gerado')};
-/* ---- empurra para o dia seguinte o que não foi estudado no dia anterior (uma vez por dia, sem recalcular a semana inteira) ---- */
+/* ---- empurra para o dia seguinte o que não foi estudado no dia anterior, em cascata e sem nunca estourar o teto de horas configurado de cada dia: o atraso entra primeiro, e o que não couber (atraso ou matéria nova que já estava prevista) continua empurrando para os dias seguintes (v236) ---- */
 let _cronRollChecked='';
 function cronRollover(){
   if(_cronRollChecked===today())return;_cronRollChecked=today();
@@ -5774,9 +5774,19 @@ function cronRollover(){
   if(from>=tdw)return;
   const cronSrc=Array.isArray(c.cron)?c.cron:[0,1,2,3,4,5,6].map(i=>c.cron[i]||c.cron[String(i)]||[]);
   const cron=cronSrc.map(day=>(day||[]).map(seg=>Object.assign({},seg)));
+  const hoje=crDone(c),capOf=i=>Math.max(0,crMin(c,i)-RV_MIN*rvOn(addDays(sun,i)).length-(i===tdw?hoje.n:0));
   for(let d=from;d<tdw;d++){
     const date=addDays(sun,d),cby=(get('sessions',date)||{}).cby||{},day=cron[d]||[];
-    day.forEach(seg=>{const rem=Math.max(0,seg.min-(cby[seg.sid]||0));if(rem>=15&&d+1<=6){const next=cron[d+1]=cron[d+1]||[],ex=next.find(x=>x.sid===seg.sid);if(ex)ex.min+=rem;else next.push({sid:seg.sid,min:rem})}});
+    let carry=[];
+    day.forEach(seg=>{const rem=Math.max(0,seg.min-(cby[seg.sid]||0));if(rem>=15)carry.push({sid:seg.sid,min:rem})});
+    let nd=d+1;
+    while(carry.length&&nd<=6){
+      const cap=capOf(nd),combined=carry.concat(cron[nd]||[]),merged=[],idx={};
+      combined.forEach(seg=>{if(idx[seg.sid]!=null)merged[idx[seg.sid]].min+=seg.min;else{idx[seg.sid]=merged.length;merged.push(Object.assign({},seg))}});
+      let acc=0;const kept=[],overflow=[];
+      merged.forEach(seg=>{if(acc>=cap){overflow.push(seg);return}const space=cap-acc;if(seg.min<=space){kept.push(seg);acc+=seg.min}else{kept.push({sid:seg.sid,min:space});overflow.push({sid:seg.sid,min:seg.min-space});acc=cap}});
+      cron[nd]=kept;carry=overflow;nd++
+    }
   }
   cicloSave({cron,cronWeek:sun,cronRolledThru:tdw-1});
 }
