@@ -5772,7 +5772,7 @@ function cronRollover(){
   if(_cronRollChecked===today())return;_cronRollChecked=today();
   const c=cicloDoc();if(!c.cron)return;
   const sun=addDays(today(),-new Date(today()+'T12:00:00').getDay()),tdw=new Date(today()+'T12:00:00').getDay();
-  if(c.cronWeek&&c.cronWeek!==sun)return;
+  if(c.cronWeek&&c.cronWeek!==sun){const pl=crBuild(c);if(pl)cicloSave({cron:pl,cronWeek:sun,cronRolledThru:tdw-1});return}
   const from=c.cronRolledThru!=null?c.cronRolledThru+1:0;
   if(from>=tdw)return;
   const cronSrc=Array.isArray(c.cron)?c.cron:[0,1,2,3,4,5,6].map(i=>c.cron[i]||c.cron[String(i)]||[]);
