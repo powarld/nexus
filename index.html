@@ -3753,14 +3753,25 @@ function schedRoll(){const t=today();if(V.rolled===t||!V.loaded.metas||!V.loaded
     if(t>prazo){const d=Math.max(1,Math.round((new Date(t+'T12:00:00')-new Date(prazo+'T12:00:00'))/864e5));patch('metas',tr.id,{proxima:t,empurrado:(tr.empurrado||0)+d})}})}
 function restAuto(){const k=hrMinDate();if(V.autoK===k||!V.loaded.settings||!V.loaded.sessions||!V.loaded.metas||PFID==='admin')return;V.autoK=k;
   const c=cfg();if(!c.restauto){put('settings','main',Object.assign({},strip(c),{restauto:today()}));return}
-  let d=c.restauto,rest=(c.rest||[]).slice(),fail=(c.fail||[]).slice(),sh=Object.assign({},c.restsh||{}),ch=0,g=0;
+  let d=c.restauto,rest=(c.rest||[]).slice(),fail=(c.fail||[]).slice(),sh=Object.assign({},c.restsh||{}),shd=(c.shd||[]).slice(),ch=0,g=0;
+  const e=ecoE();let shieldAvail=(e.inv.shield||0)>0,shieldUsed=false;
   const wr=x=>rest.find(r=>weekStart(r)===weekStart(x));
   const okd=x=>S.sessions.some(s=>s.date===x&&okDay(s.minutes||0,qAns().filter(q=>q.date===x).length,x));
   [rest,fail].forEach(L=>{for(let i=L.length-1;i>=0;i--)if(L[i]>=addDays(k,-14)&&okd(L[i])){delete sh[L[i]];L.splice(i,1);ch=1}});
   const at=(c.atest||[]).concat(c.shd||[]);while(d<k&&g++<120){const st=S.sessions.some(x=>x.date===d&&okDay(x.minutes||0,qAns().filter(q=>q.date===d).length,d));
-    if(!st&&!rest.includes(d)&&!fail.includes(d)&&!at.includes(d)){if(wr(d)){fail.push(d);schedShift(1)}else{rest.push(d);sh[d]=schedShift(1)}ch=1}
+    if(!st&&!rest.includes(d)&&!fail.includes(d)&&!at.includes(d)){
+      if(shieldAvail){shd.push(d);e.inv.shield=0;e.shu[d]=1;shieldAvail=false;shieldUsed=true;ch=1}
+      else if(wr(d)){fail.push(d);schedShift(1);ch=1}
+      else{rest.push(d);sh[d]=schedShift(1);ch=1}
+    }
     d=addDays(d,1)}
-  if(ch||d!==c.restauto)put('settings','main',Object.assign({},strip(c),{rest,fail,restsh:sh,restauto:d}))}
+  if(ch||d!==c.restauto){
+    const patch={rest,fail,restsh:sh,shd,restauto:d};
+    if(shieldUsed)patch.eco=e;
+    put('settings','main',Object.assign({},strip(c),patch));
+    if(shieldUsed){toast('Escudo usado automaticamente: um dia sem estudo não contou como falha ✅');try{rkSync(true)}catch(x){}}
+  }
+}
 setTimeout(()=>{try{schedRoll();restAuto()}catch(e){}},4000);setInterval(()=>{try{schedRoll();restAuto()}catch(e){}},30000);
 function restCard(){const t=today(),r=cfg().rest||[],wk=restOfWeek(t),on=r.includes(t);
   const inner=on?`<b>Hoje é seu dia de descanso.</b> O cronograma foi empurrado 1 dia. <button type="button" class="btn sm" data-act="restoff" style="margin-left:6px">Desfazer (só hoje)</button>`
