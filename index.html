@@ -3921,7 +3921,7 @@ ACT.atestadd=()=>{const t=today();sheet('Registrar atestado',`<p class="tiny mut
     const c=cfg(),ds=[];for(let i=0;i<n;i++)ds.push(addDays(de,i));const at=Array.from(new Set((c.atest||[]).concat(ds))).sort();
     await put('settings','main',Object.assign({},strip(c),{atest:at,fail:(c.fail||[]).filter(x=>!ds.includes(x))}));toast('Atestado registrado');try{rkSync(true)}catch(e){}},{save:'Registrar'})};
 ACT.atestdel=async b=>{const a=b.dataset.a,e=b.dataset.b,c=cfg();await put('settings','main',Object.assign({},strip(c),{atest:(c.atest||[]).filter(x=>x<a||x>e)}));toast('Atestado removido');try{rkSync(true)}catch(e2){}};
-const RK_START='2026-11-22';
+const RK_START='2026-12-23';
 function rkCh(x){const td=today(),dm=x.dm,rs=new Set(x.rest||[]),fl=new Set(x.fail||[]),at=new Set(x.atest||[]),sh=new Set(x.shd||[]),wr={},o={ok:0,fl:0,mins:0,st:[],nd:!dm};rs.forEach(r=>{if(!okDay((dm||{})[r]||0,(x.dq||{})[r]||0,r))wr[weekStart(r)]=1});
   for(let i=0;i<30;i++){const d=addDays(RK_START,i);let s='';
     if(d>td)s='fut';else if(!dm)s='nd';else{const mn=dm[d]||0,qn=(x.dq||{})[d]||0;o.mins+=mn;
